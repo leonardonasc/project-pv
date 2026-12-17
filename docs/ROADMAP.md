@@ -5,8 +5,8 @@ Cada fase exige autorização independente e aprovação antes de avançar.
 | Fase | Escopo | Critério de aceitação |
 |---|---|---|
 | 00 | Fundação | Inspecionar projeto existente; documentação e Git organizados; cena 2D mínima provisória abre com F5; verificação de inicialização sem erros. Sem gameplay. |
-| 01 | Movimentação — concluída | WASD/setas, Shift, diagonais normalizadas, colisões, câmera centralizada e zoom ajustável em mapa de teste. Velocidades provisórias aprovadas: caminhada 48 px/s e corrida 72 px/s. |
-| 02 | Integração de personagem | Integrar personagem pronto de [ASSETS.md](ASSETS.md), confirmar mapa das animações/direções e validar movimento visual. Personalização adiada; confirmar licença antes de incorporar. |
+| 01 | Movimentação — concluída | WASD/setas em quatro direções com prioridade da última tecla pressionada, Shift, colisões, câmera centralizada e zoom ajustável em mapa de teste. Velocidades provisórias aprovadas: caminhada 48 px/s e corrida 72 px/s. |
+| 02 | Integração de personagem — concluída | Personagem Kettoman integrado com idle, caminhada e corrida em quatro direções; animações e movimentação cardinal aprovadas manualmente. Personalização continua adiada. |
 | 03 | Base dos cenários | Tiles 16×16, camadas, colisões, ordenação visual e transições instantâneas demonstradas. |
 | 04 | Fazenda | Clareira compacta e plana, água, casa japonesa e acessos conforme direção aprovada; revisão visual. |
 | 05 | Casa | Dois andares, cômodos aprovados, oclusão por paredes, transição instantânea; computador não funcional. |

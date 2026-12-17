@@ -17,8 +17,13 @@ func _run() -> void:
 	var player: PlayerController = level.get_node("Player")
 	_check(player.camera.get_parent() == player and player.camera.position.is_zero_approx(), "camera is centered on the player")
 	_check(is_equal_approx(player.camera.zoom.x, player.default_camera_zoom), "camera starts at its configured zoom")
-	_check(player.sprite.region_rect.size == Vector2(32.0, 32.0), "sprite frame is 32 by 32 pixels")
+	_check(player.sprite.sprite_frames.get_frame_texture("idle_down", 0).get_size() == Vector2(32.0, 32.0), "sprite frame is 32 by 32 pixels")
 	_check(player.sprite.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "sprite texture uses nearest filtering")
+	_check(player.sprite.animation == "idle_down" and player.animation_state == "idle", "player starts in directional idle")
+	_check(player.sprite.sprite_frames.get_animation_names().size() == 12, "SpriteFrames defines idle, walk, and run in four directions")
+	for direction in ["down", "left", "right", "up"]:
+		_check(player.sprite.sprite_frames.has_animation("idle_" + direction) and player.sprite.sprite_frames.has_animation("walk_" + direction) and player.sprite.sprite_frames.has_animation("run_" + direction), "idle, walk, and run are configured for " + direction)
+	_check(player.sprite.sprite_frames.get_frame_count("idle_down") == 2 and player.sprite.sprite_frames.get_frame_count("walk_down") == 6, "idle and walk use the visually identified frame sequences")
 
 	_check(InputMap.has_action("move_left") and InputMap.has_action("move_right") and InputMap.has_action("move_up") and InputMap.has_action("move_down"), "movement actions exist in the Input Map")
 	_check(InputMap.has_action("run"), "run action exists in the Input Map")
@@ -29,12 +34,22 @@ func _run() -> void:
 	_check(_action_has_key("run", 4194325), "run action maps Shift")
 
 	var cardinal := player.calculate_velocity(Vector2.RIGHT, false)
-	var diagonal := player.calculate_velocity(Vector2(1.0, 1.0), false)
 	_check(is_equal_approx(player.walk_speed, 48.0) and is_equal_approx(player.run_speed, 72.0) and is_equal_approx(player.run_speed / player.walk_speed, 1.5) and _is_exported_property(player, "walk_speed") and _is_exported_property(player, "run_speed"), "Inspector speeds are 48 and 72 px/s with a configurable 1.5x run multiplier")
-	_check(is_equal_approx(cardinal.length(), diagonal.length()), "diagonal walking speed equals cardinal walking speed")
 	_check(is_equal_approx(cardinal.length(), player.walk_speed), "cardinal speed uses walk speed")
-	for direction in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT, Vector2(1, 1), Vector2(1, -1), Vector2(-1, 1), Vector2(-1, -1)]:
-		_check(is_equal_approx(player.calculate_velocity(direction, false).length(), player.walk_speed), "each of eight directions uses the same walking speed")
+	for direction in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
+		_check(is_equal_approx(player.calculate_velocity(direction, false).length(), player.walk_speed), "each cardinal direction uses the walking speed")
+
+	_send_key(player, 65, true)
+	_send_key(player, 87, true)
+	_check(player._get_input_direction() == Vector2.UP, "most recently pressed direction takes priority")
+	_send_key(player, 68, true)
+	_check(player._get_input_direction() == Vector2.RIGHT, "a later horizontal key takes priority over a held vertical key")
+	_send_key(player, 68, false)
+	_check(player._get_input_direction() == Vector2.UP, "releasing the latest key resumes the previous held direction")
+	_send_key(player, 87, false)
+	_check(player._get_input_direction() == Vector2.LEFT, "releasing one axis resumes the remaining held direction")
+	_send_key(player, 65, false)
+	_check(player._get_input_direction().is_zero_approx(), "releasing the final direction stops movement")
 	var running := player.calculate_velocity(Vector2.RIGHT, true)
 	var walking := player.calculate_velocity(Vector2.RIGHT, false)
 	_check(running.length() > walking.length() and is_equal_approx(running.length(), player.run_speed), "run speed is greater than walking speed")
@@ -47,13 +62,45 @@ func _run() -> void:
 	player.set_facing_from_direction(Vector2.DOWN)
 	_check(player.facing_index == 0, "down direction selects down sprite")
 	player.set_facing_from_direction(Vector2.LEFT)
+	player._update_animation(Vector2.LEFT, false)
 	_check(player.facing_index == 1, "left direction selects left sprite")
+	_check(player.sprite.flip_h, "left-facing side animation mirrors the source frames")
 	player.set_facing_from_direction(Vector2.RIGHT)
 	_check(player.facing_index == 2, "right direction selects right sprite")
 	player.set_facing_from_direction(Vector2.UP)
 	_check(player.facing_index == 3, "up direction selects up sprite")
 	player.set_facing_from_direction(Vector2.ZERO)
 	_check(player.facing_index == 3, "facing is retained when there is no input")
+	player._update_animation(Vector2.ZERO, false)
+	_check(player.sprite.animation == "idle_up", "stopping transitions to idle without changing facing")
+	player.set_facing_from_direction(Vector2.RIGHT)
+	player._update_animation(Vector2.RIGHT, false)
+	_check(player.sprite.animation == "walk_right" and player.animation_state == "walk", "movement transitions to directional walk")
+	player.sprite.frame = 3
+	player._update_animation(Vector2.RIGHT, false)
+	_check(player.sprite.frame == 3, "continuous movement does not restart the current animation")
+	player._update_animation(Vector2.RIGHT, true)
+	_check(player.sprite.animation == "run_right" and is_equal_approx(player.sprite.speed_scale, 1.5), "run reuses walk frames at 1.5x playback speed")
+	player._update_animation(Vector2.ZERO, false)
+	_check(player.sprite.animation == "idle_right" and is_equal_approx(player.sprite.speed_scale, 1.0), "releasing movement returns to idle at normal playback speed")
+	player.set_facing_from_direction(Vector2.LEFT)
+	player._update_animation(Vector2.LEFT, false)
+	_check(player._facing_name() == "left", "pure horizontal movement uses its side-facing animation")
+
+	player.global_position = Vector2(280.0, 192.0)
+	player.sprite.frame = 0
+	_send_key(player, 83, true)
+	await create_timer(0.5).timeout
+	_check(player.sprite.animation == "walk_down" and player.sprite.frame > 0, "walking advances sprite frames during actual physics input")
+	Input.action_press("run")
+	player.sprite.frame = 0
+	await create_timer(0.3).timeout
+	_check(player.sprite.animation == "run_down" and player.sprite.speed_scale == 1.5 and player.sprite.frame > 0, "running advances reused walk frames at 1.5x")
+	Input.action_release("run")
+	_send_key(player, 83, false)
+	for _i in range(2):
+		await physics_frame
+	_check(player.sprite.animation == "idle_down", "releasing movement transitions back to idle")
 
 	for _i in range(20):
 		player.adjust_camera_zoom(1)
@@ -66,22 +113,23 @@ func _run() -> void:
 	wheel_event.pressed = true
 	player._unhandled_input(wheel_event)
 	_check(is_equal_approx(player.camera.zoom.x, player.minimum_camera_zoom + player.camera_zoom_step), "mouse wheel changes camera zoom")
+	_check(player.sprite.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "nearest filtering remains enabled during zoom changes")
 	wheel_event.button_index = MOUSE_BUTTON_WHEEL_DOWN
 	player._unhandled_input(wheel_event)
 	_check(is_equal_approx(player.camera.zoom.x, player.minimum_camera_zoom), "mouse wheel down zooms back out")
 
 	player.global_position = Vector2(280.0, 192.0)
-	Input.action_press("move_right")
+	_send_key(player, 68, true)
 	for _i in range(90):
 		await physics_frame
-	Input.action_release("move_right")
+	_send_key(player, 68, false)
 	_check(player.global_position.x < 320.0, "player collides with the central obstacle")
 
 	player.global_position = Vector2(48.0, 192.0)
-	Input.action_press("move_left")
+	_send_key(player, 65, true)
 	for _i in range(90):
 		await physics_frame
-	Input.action_release("move_left")
+	_send_key(player, 65, false)
 	_check(player.global_position.x >= 22.0, "player collides with the left level boundary")
 
 	if failures.is_empty():
@@ -111,3 +159,10 @@ func _is_exported_property(object: Object, property_name: StringName) -> bool:
 		if property_info.name == property_name and (int(property_info.usage) & PROPERTY_USAGE_EDITOR) != 0:
 			return true
 	return false
+
+
+func _send_key(player: PlayerController, physical_keycode: int, pressed: bool) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = physical_keycode
+	event.pressed = pressed
+	player._input(event)

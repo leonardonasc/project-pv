@@ -2,18 +2,18 @@
 
 Inventário resumido de `assets/`, inspecionada sem alterar sua estrutura. Há 147 PNGs, 1 GIF, 1 SVG provisório da Fase 01 e 1 metadado `.import`.
 
-## Personagem candidato
+## Personagem integrado
 
-Os quatro PNGs de `assets/characters/player/` são spritesheets de um personagem humanoide em pixel art:
+Os quatro PNGs mantidos em `assets/characters/player/` são spritesheets de personagens humanoides em pixel art. `character1.png`, `character2.png` e `character3.png` foram confirmados pelo usuário como pertencentes ao pacote Kettoman. O jogo integra `kettoman/character1.png`, sem alterar o PNG original:
 
 | Arquivo | Dimensões | Grade aparente | Observação visual |
 |---|---:|---:|---|
-| `character.png` | 224×544 | 7×17 quadros de 32×32 | Maior variedade de poses; movimento e ações com ferramentas/objetos em várias orientações. |
-| `character1.png` | 192×192 | 6×6 quadros de 32×32 | Variante azul/ciano; poses e ciclos direcionais curtos. |
-| `character2.png` | 192×192 | 6×6 quadros de 32×32 | Variante clara/laranja; poses direcionais. |
-| `character3.png` | 192×192 | 6×6 quadros de 32×32 | Variante escura/violeta; poses direcionais. |
+| `bloomseed/character.png` | 224×544 | 14×34 quadros aparentes de 16×16 | Bloomseed; não integrado. |
+| `kettoman/character1.png` | 192×192 | 6×6 quadros de 32×32 | Personagem escolhido (ciano/laranja). |
+| `kettoman/character2.png` | 192×192 | 6×6 quadros de 32×32 | Variante clara/laranja, não integrada. |
+| `kettoman/character3.png` | 192×192 | 6×6 quadros de 32×32 | Variante escura/violeta, não integrada. |
 
-Visualmente há quadros de frente, costas e laterais, além de sequências de movimento. Recomendo `character.png` para primeiro candidato de integração por apresentar a maior variedade aparente. Confirmar no material de origem o mapeamento exato das linhas, direções, ações, taxa de quadros e licença antes de integrar. As variantes menores parecem relacionadas, mas isso não está confirmado por metadados.
+Na inspeção visual ampliada da folha Kettoman, as linhas 0, 2 e 4 parecem conter dois quadros de idle; as linhas 1, 3 e 5 contêm seis quadros de caminhada. A leitura implementada é: linha 0 baixo, linha 2 lateral, linha 4 costas; linhas 1/3/5 correspondem às mesmas direções para caminhada. O lateral é espelhado para esquerda/direita. Este mapeamento visual está funcional e coberto por testes de grade/estado, mas ainda precisa de conferência manual dentro do jogo.
 
 ## Ambiente e cenários
 
@@ -32,8 +32,14 @@ Também há props estáticos (árvores, arbustos, pedras, cercas, barris, móvei
 
 ## Licença e uso
 
-Não foram encontrados arquivos com nomes license/licence, README ou copyright dentro de `assets/`. Origem e licenças dos pacotes, incluindo uso no jogo, atribuição e redistribuição, permanecem **não confirmadas**. Não presumir autorização de integração, publicação ou redistribuição: confirmar a página de origem e os termos de cada pacote primeiro. O pacote Kenney foi descartado e não foi encontrado nem utilizado.
+**Kettoman — 3 Free Pixel Characters Pack (32x32):** origem confirmada pelo usuário na [página oficial](https://kettoman.itch.io/free-pixel-characters-pack-32x32). A página autoriza uso pessoal e comercial; proíbe redistribuir ou revender os assets isolados ou dentro de outro pacote. A página não exige atribuição. Os PNGs originais permanecem locais e não foram adicionados ao commit.
+
+**Bloomseed — Cocophany:** os termos da [página oficial](https://cocophany.itch.io/bloomseed) permitem produtos comerciais, exigem crédito (exemplo indicado pela autora: “Assets from Bloomseed by Cocophany”) e proíbem redistribuir/vender o pacote ou conteúdo mesmo modificado. Não integrado.
+
+**Cozy Interiors LITE — glintapps:** a página oficial informa uso pessoal/comercial sem atribuição, proíbe revenda/redistribuição dos arquivos e veda uso para treinamento de IA. Fonte: [página oficial](https://glintapps.itch.io/cozy-interiors-lite-free).
+
+Não foram encontrados arquivos locais de licença; os termos acima foram confirmados nas páginas oficiais. Não incluir os arquivos gráficos originais nos commits ou redistribuí-los separadamente. O pacote Kenney foi descartado e não foi utilizado.
 
 ## Recomendação
 
-Usar `character.png` como candidato a protagonista somente após confirmar licença e mapa de animações. Considerar tilesets e props para protótipos após confirmar a grade e a licença. Manter nomes e caminhos existentes. Animais, inimigos, ferramentas, armas e ícones ficam sem integração até autorização da fase e das mecânicas correspondentes.
+Usar o Kettoman `character1.png` para o protagonista. Validar manualmente o mapeamento visual durante jogo. Considerar tilesets e props para protótipos após confirmar a grade e a licença. Manter nomes e caminhos existentes. Animais, inimigos, ferramentas, armas e ícones ficam sem integração até autorização da fase e das mecânicas correspondentes.
