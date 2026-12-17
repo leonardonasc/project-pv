@@ -13,3 +13,7 @@
 - Computador e scanner são únicos equipamentos explicitamente aprovados; adiados.
 - Godot 4 + GDScript escolhidos; projeto local criado como pokevalley. Nome comercial não definido.
 - Regra de escopo: sugestões não são decisões; usuário aprova mudanças criativas.
+- Priorizar desenvolvimento funcional com assets gratuitos já organizados pelo usuário e preservar sua estrutura atual.
+- Personalização do protagonista e produção de arte própria adiadas. A Fase 02 passa a integrar personagem pronto e animações existentes, após confirmar mapa e licença.
+- Pacote Kenney descartado por preferência visual; não baixar nem integrar.
+- Licenças dos assets presentes não confirmadas. Não presumir autorização de uso, publicação ou redistribuição antes de verificar os termos de cada pacote.

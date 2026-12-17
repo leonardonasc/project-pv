@@ -5,8 +5,8 @@ Cada fase exige autorização independente e aprovação antes de avançar.
 | Fase | Escopo | Critério de aceitação |
 |---|---|---|
 | 00 | Fundação | Inspecionar projeto existente; documentação e Git organizados; cena 2D mínima provisória abre com F5; verificação de inicialização sem erros. Sem gameplay. |
-| 01 | Movimentação | WASD/setas, Shift, diagonais normalizadas, colisões, câmera centralizada e zoom ajustável em mapa de teste. |
-| 02 | Personagem | Personalização inicial de pele, cabelo, olhos e roupa; animações fluidas em quatro direções, sprites ~32×32. |
+| 01 | Movimentação — concluída | WASD/setas, Shift, diagonais normalizadas, colisões, câmera centralizada e zoom ajustável em mapa de teste. Velocidades provisórias aprovadas: caminhada 48 px/s e corrida 72 px/s. |
+| 02 | Integração de personagem | Integrar personagem pronto de [ASSETS.md](ASSETS.md), confirmar mapa das animações/direções e validar movimento visual. Personalização adiada; confirmar licença antes de incorporar. |
 | 03 | Base dos cenários | Tiles 16×16, camadas, colisões, ordenação visual e transições instantâneas demonstradas. |
 | 04 | Fazenda | Clareira compacta e plana, água, casa japonesa e acessos conforme direção aprovada; revisão visual. |
 | 05 | Casa | Dois andares, cômodos aprovados, oclusão por paredes, transição instantânea; computador não funcional. |
@@ -17,3 +17,6 @@ Cada fase exige autorização independente e aprovação antes de avançar.
 
 ## Fase 00 — autorização inicial sugerida
 Apenas organização e cena vazia de teste. Não criar gameplay, arte definitiva ou funcionalidades futuras. Se Godot não estiver acessível via terminal, informar e pedir teste manual F5; não alegar execução. Não instalar ferramentas ou realizar operações remotas sem aprovação. Relatar git status e arquivos alterados.
+
+## Estratégia de assets
+Priorizar desenvolvimento funcional com assets gratuitos já organizados pelo usuário e preservar a estrutura de `assets/`. Personalização do protagonista e produção de arte própria adiadas. Integração condicionada à confirmação das licenças. A disponibilidade de recursos não autoriza mecânicas. Pacote Kenney descartado por preferência visual.
