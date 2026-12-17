@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bopw3q37n21vl" path="res://scripts/farm_map.gd" id="1_1uenk"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_1kqwi"]
-[ext_resource type="Resource" path="res://resources/player/tiny_farm_visual_profile.tres" id="4_ckq0u"]
 [ext_resource type="TileSet" uid="uid://dbputuxt2bogi" path="res://resources/world/tilesets/farm_terrain.tres" id="7_lf5w2"]
 [ext_resource type="TileSet" uid="uid://dkk03r2rcnobg" path="res://resources/world/tilesets/farm_paths.tres" id="8_u3xi7"]
 [ext_resource type="TileSet" path="res://resources/world/tilesets/farm_decoration.tres" id="9_ov032"]
@@ -309,7 +308,6 @@ spawn_points = {
 
 [node name="Player" parent="." unique_id=283636605 instance=ExtResource("2_1kqwi")]
 position = Vector2(328, 168)
-visual_profile = ExtResource("4_ckq0u")
 
 [node name="Terrain" type="TileMapLayer" parent="." unique_id=390332292]
 z_index = -20
