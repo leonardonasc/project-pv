@@ -26,3 +26,10 @@ This inventory reflects the organized asset tree. PNG contents are unchanged; fi
 - Kettoman: [official pack page](https://kettoman.itch.io/free-pixel-characters-pack-32x32). The four unreferenced player PNGs were removed after explicit user authorization; no other assets were removed.
 
 The prototype remains functional-first. Third-party placeholder art can later be replaced with original art through the existing visual profiles.
+
+## Active Phase 04 farm resources
+- assets/environments/structures/tiny_farm_rpg/house.png: the manually authored House uses region Rect2(145,2.0098782,79,96.3792) from the 224x112 sheet. Credit: Maeve Devs.
+- assets/environments/tilesets/bloomseed/water_tileset.png: 320x368 sheet; its 16x16 water surface cell supplies the river and pond. Credit: Assets from Bloomseed by Cocophany.
+- assets/environments/tilesets/bloomseed/grass_tileset.png: 304x336 sheet; measured 16x16 soil cells supply dirt paths and shoreline. Credit: Assets from Bloomseed by Cocophany.
+- Existing Tiny Farm RPG maple regions and Bloomseed bushes.png remain unchanged. All third-party source assets stay local under the existing asset policy.
+- Editable map resources in `resources/world/tilesets/` reference these original sheets; reusable prop scenes in `scenes/objects/` reference the original maple, bushes, rocks, and farmhouse sprites. These `.tres` and `.tscn` files contain references and atlas regions only; no source PNG was edited or copied.

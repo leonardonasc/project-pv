@@ -34,3 +34,6 @@ Os testes aprovados verificam 57 critérios de movimentação e 51 de mapas. A v
 - [Assets, fontes e licenças](docs/ASSETS.md)
 
 Leia [AGENTS.md](AGENTS.md) antes de futuras alterações. A Fase 04 exige autorização independente.
+
+### Editar a fazenda no Godot
+Abra `scenes/levels/farm.tscn` para visualizar e editar o cenário no editor 2D. Pinte `Terrain`, `Paths` e `Water` pelas ferramentas de TileMap; mova as instâncias de `scenes/objects/` para reposicionar árvores, arbustos, pedras e casa; ajuste `CollisionShape2D` e os marcadores em `EntryPoints` no painel de cena. As edições ficam salvas na própria cena e não são reconstruídas pelo script ao iniciar o jogo. Ajuste `map_size_tiles` no nó Farm quando alterar a área do mapa para manter os limites da câmera correspondentes.

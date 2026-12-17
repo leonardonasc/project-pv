@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/props/static/bloomseed/rocks.png" id="1_2dker"]
+
+[node name="Rock" type="StaticBody2D" unique_id=460732593]
+y_sort_enabled = true
+
+[node name="RockVisual" type="Sprite2D" parent="." unique_id=774306314]
+texture_filter = 1
+texture = ExtResource("1_2dker")
+offset = Vector2(0, -8)
+region_enabled = true
+region_rect = Rect2(24, 24, 24, 16)
+region_filter_clip_enabled = true
+
+[node name="RockCollision" type="CollisionPolygon2D" parent="." unique_id=1314721521]
+polygon = PackedVector2Array(-9, -5, 9, -5, 9, 0, -9, 0)

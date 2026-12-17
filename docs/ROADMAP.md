@@ -8,7 +8,7 @@ Cada fase exige autorização independente e aprovação antes de avançar.
 | 01 | Movimentação — concluída | WASD/setas em quatro direções com prioridade da última tecla pressionada, Shift, colisões, câmera centralizada e zoom ajustável em mapa de teste. Velocidades provisórias aprovadas: caminhada 48 px/s e corrida 72 px/s. |
 | 02 | Integração de personagem — concluída | Movimentação, animações, prioridade de entrada e colisões aprovadas; o personagem provisório atual é selecionado por perfil visual. Arte original permanece como trabalho futuro. |
 | 03 | Tilesets e sistema de mapas — concluída | Infraestrutura reutilizável de mapas, camadas e atlas 16×16, colisões e Y-sort, câmera por mapa, passagens e transições instantâneas; dois mapas demonstrativos. Validação manual integral aprovada. |
-| 04 | Fazenda | Clareira compacta e plana, água, casa japonesa e acessos conforme direção aprovada; revisão visual. |
+| 04 | Fazenda — revisão visual em andamento | Propriedade compacta de 40x30 tiles (640x480 px), com casa, água, trilhas de terra e acessos; F5 inicia na fazenda. |
 | 05 | Casa | Dois andares, cômodos aprovados, oclusão por paredes, transição instantânea; computador não funcional. |
 | 06 | Caminho rural | Trilha conforme WORLD_DESIGN.md, conecta fazenda e vila. |
 | 07 | Vilarejo | Praça, rio, pavimentação e arquitetura aprovadas; sem serviços inventados. |
