@@ -22,3 +22,6 @@ Casa (térreo e segundo andar) ↔ fazenda ↔ caminho rural ↔ vilarejo. A faz
 
 ## Outros cenários futuros
 Floresta, lago, minas, ruínas e vulcão. Não produzir nesta fase. Outros biomas anteriormente sugeridos não são requisitos aprovados.
+
+## Phase 03 technical demonstration only
+The current maps are small infrastructure demonstrations: Map 01 is a clearing with a winding stone trail; Map 02 is a denser grove with a short return trail. They validate independent map scenes, passage triggers, Y-sort, collision and camera limits. These are not the final farm, house, village, rural road or wilderness layouts and do not settle their creative design.

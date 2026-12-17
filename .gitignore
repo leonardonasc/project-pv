@@ -1,3 +1,9 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Local asset packs include third-party files that must not be redistributed.
+/assets/
+
+# Personal editor workspace.
+.vscode/

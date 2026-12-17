@@ -15,7 +15,9 @@ func _run() -> void:
 	root.add_child(level)
 	await process_frame
 	var player: PlayerController = level.get_node("Player")
-	_check(player.camera.get_parent() == player and player.camera.position.is_zero_approx(), "camera is centered on the player")
+	var foot_collision := player.get_node("CollisionShape2D") as CollisionShape2D
+	var foot_rectangle := foot_collision.shape as RectangleShape2D
+	_check(player.camera.get_parent() == player and player.camera.position.is_zero_approx() and player.camera.offset == player.sprite.position and foot_rectangle.size * foot_collision.global_scale.abs() == Vector2(12, 4) and foot_collision.global_position == player.global_position + Vector2(0, -2) and foot_collision.global_scale == Vector2.ONE, "camera remains centered and the player collision stays at the feet with effective size 12x4")
 	_check(is_equal_approx(player.camera.zoom.x, player.default_camera_zoom), "camera starts at its configured zoom")
 	_check(player.sprite.sprite_frames.get_frame_texture("idle_down", 0).get_size() == Vector2(32.0, 32.0), "sprite frame is 32 by 32 pixels")
 	_check(player.sprite.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "sprite texture uses nearest filtering")
@@ -23,7 +25,9 @@ func _run() -> void:
 	_check(player.sprite.sprite_frames.get_animation_names().size() == 12, "SpriteFrames defines idle, walk, and run in four directions")
 	for direction in ["down", "left", "right", "up"]:
 		_check(player.sprite.sprite_frames.has_animation("idle_" + direction) and player.sprite.sprite_frames.has_animation("walk_" + direction) and player.sprite.sprite_frames.has_animation("run_" + direction), "idle, walk, and run are configured for " + direction)
-	_check(player.sprite.sprite_frames.get_frame_count("idle_down") == 2 and player.sprite.sprite_frames.get_frame_count("walk_down") == 6, "idle and walk use the visually identified frame sequences")
+	_check(player.sprite.sprite_frames.get_frame_count("idle_down") == 4 and player.sprite.sprite_frames.get_frame_count("walk_down") == 6, "idle and walk use the visually identified Tiny Farm frame sequences")
+	_check(player.visual_profile.idle_sheet.get_size() == Vector2(128, 96) and player.visual_profile.walk_sheet.get_size() == Vector2(192, 96), "visual profile matches the original Tiny Farm character sheets")
+	_check(player.sprite.sprite_frames.get_frame_texture("idle_up", 0).atlas == player.visual_profile.idle_sheet and player.sprite.sprite_frames.get_frame_texture("walk_right", 0).atlas == player.visual_profile.walk_sheet, "directional animation frames reference the configured idle and walk sheets")
 
 	_check(InputMap.has_action("move_left") and InputMap.has_action("move_right") and InputMap.has_action("move_up") and InputMap.has_action("move_down"), "movement actions exist in the Input Map")
 	_check(InputMap.has_action("run"), "run action exists in the Input Map")
@@ -118,12 +122,27 @@ func _run() -> void:
 	player._unhandled_input(wheel_event)
 	_check(is_equal_approx(player.camera.zoom.x, player.minimum_camera_zoom), "mouse wheel down zooms back out")
 
+	player.global_position = Vector2(144.0, 200.0)
+	_send_key(player, 87, true)
+	for _i in range(90):
+		await physics_frame
+	_send_key(player, 87, false)
+	var stopped_at_trunk := player.global_position.y >= 160.0 and player.global_position.y <= 164.0
+	_send_key(player, 68, true)
+	for _i in range(24):
+		await physics_frame
+	_send_key(player, 68, false)
+	_send_key(player, 87, true)
+	for _i in range(40):
+		await physics_frame
+	_send_key(player, 87, false)
+	var moved_around_trunk := player.global_position.x > 155.0 and player.global_position.y < 150.0
 	player.global_position = Vector2(280.0, 192.0)
 	_send_key(player, 68, true)
 	for _i in range(90):
 		await physics_frame
 	_send_key(player, 68, false)
-	_check(player.global_position.x < 320.0, "player collides with the central obstacle")
+	_check(stopped_at_trunk and moved_around_trunk and player.global_position.x < 320.0, "player stops at and circles a tree trunk while the central obstacle remains solid")
 
 	player.global_position = Vector2(48.0, 192.0)
 	_send_key(player, 65, true)

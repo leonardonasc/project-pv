@@ -1,10 +1,6 @@
 class_name PlayerController
 extends CharacterBody2D
 
-const SPRITE_FRAME_SIZE := Vector2(32.0, 32.0)
-const WALK_ROWS := {"down": 1, "side": 3, "up": 5}
-const IDLE_ROWS := {"down": 0, "side": 2, "up": 4}
-
 @export_range(1.0, 500.0, 1.0) var walk_speed: float = 48.0
 @export_range(1.0, 700.0, 1.0) var run_speed: float = 72.0
 @export_range(0.5, 4.0, 0.25) var default_camera_zoom: float = 2.0
@@ -12,7 +8,7 @@ const IDLE_ROWS := {"down": 0, "side": 2, "up": 4}
 @export_range(0.5, 8.0, 0.25) var maximum_camera_zoom: float = 4.0
 @export_range(0.05, 1.0, 0.05) var camera_zoom_step: float = 0.25
 
-@export var sprite_sheet: Texture2D
+@export var visual_profile: PlayerVisualProfile
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var camera: Camera2D = $Camera2D
@@ -25,6 +21,9 @@ var held_direction_keys: Array[int] = []
 func _ready() -> void:
 	default_camera_zoom = clampf(default_camera_zoom, minimum_camera_zoom, maximum_camera_zoom)
 	camera.zoom = Vector2(default_camera_zoom, default_camera_zoom)
+	assert(visual_profile != null, "PlayerVisualProfile is required")
+	sprite.position = visual_profile.sprite_offset
+	camera.offset = sprite.position
 	sprite.sprite_frames = _build_sprite_frames()
 	_update_animation(Vector2.ZERO, false)
 
@@ -128,31 +127,34 @@ func _facing_name() -> String:
 
 
 func _build_sprite_frames() -> SpriteFrames:
+	var frame_size := visual_profile.frame_size
+	assert(visual_profile.idle_sheet.get_size() == Vector2(frame_size.x * visual_profile.idle_frame_count, frame_size.y * 3), "Idle sheet regions do not match PlayerVisualProfile")
+	assert(visual_profile.walk_sheet.get_size() == Vector2(frame_size.x * visual_profile.walk_frame_count, frame_size.y * 3), "Walk sheet regions do not match PlayerVisualProfile")
 	var frames := SpriteFrames.new()
 	for animation_name in frames.get_animation_names():
 		frames.remove_animation(animation_name)
-	_add_directional_animation(frames, "idle_down", int(IDLE_ROWS.down), 2, 3.0)
-	_add_directional_animation(frames, "idle_up", int(IDLE_ROWS.up), 2, 3.0)
-	_add_directional_animation(frames, "idle_right", int(IDLE_ROWS.side), 2, 3.0)
-	_add_directional_animation(frames, "idle_left", int(IDLE_ROWS.side), 2, 3.0)
-	_add_directional_animation(frames, "walk_down", int(WALK_ROWS.down), 6, 8.0)
-	_add_directional_animation(frames, "walk_up", int(WALK_ROWS.up), 6, 8.0)
-	_add_directional_animation(frames, "walk_right", int(WALK_ROWS.side), 6, 8.0)
-	_add_directional_animation(frames, "walk_left", int(WALK_ROWS.side), 6, 8.0)
-	_add_directional_animation(frames, "run_down", int(WALK_ROWS.down), 6, 8.0)
-	_add_directional_animation(frames, "run_up", int(WALK_ROWS.up), 6, 8.0)
-	_add_directional_animation(frames, "run_right", int(WALK_ROWS.side), 6, 8.0)
-	_add_directional_animation(frames, "run_left", int(WALK_ROWS.side), 6, 8.0)
+	_add_directional_animation(frames, "idle_down", visual_profile.idle_sheet, visual_profile.down_row, visual_profile.idle_frame_count, visual_profile.idle_fps)
+	_add_directional_animation(frames, "idle_up", visual_profile.idle_sheet, visual_profile.up_row, visual_profile.idle_frame_count, visual_profile.idle_fps)
+	_add_directional_animation(frames, "idle_right", visual_profile.idle_sheet, visual_profile.side_row, visual_profile.idle_frame_count, visual_profile.idle_fps)
+	_add_directional_animation(frames, "idle_left", visual_profile.idle_sheet, visual_profile.side_row, visual_profile.idle_frame_count, visual_profile.idle_fps)
+	_add_directional_animation(frames, "walk_down", visual_profile.walk_sheet, visual_profile.down_row, visual_profile.walk_frame_count, visual_profile.walk_fps)
+	_add_directional_animation(frames, "walk_up", visual_profile.walk_sheet, visual_profile.up_row, visual_profile.walk_frame_count, visual_profile.walk_fps)
+	_add_directional_animation(frames, "walk_right", visual_profile.walk_sheet, visual_profile.side_row, visual_profile.walk_frame_count, visual_profile.walk_fps)
+	_add_directional_animation(frames, "walk_left", visual_profile.walk_sheet, visual_profile.side_row, visual_profile.walk_frame_count, visual_profile.walk_fps)
+	_add_directional_animation(frames, "run_down", visual_profile.walk_sheet, visual_profile.down_row, visual_profile.walk_frame_count, visual_profile.walk_fps)
+	_add_directional_animation(frames, "run_up", visual_profile.walk_sheet, visual_profile.up_row, visual_profile.walk_frame_count, visual_profile.walk_fps)
+	_add_directional_animation(frames, "run_right", visual_profile.walk_sheet, visual_profile.side_row, visual_profile.walk_frame_count, visual_profile.walk_fps)
+	_add_directional_animation(frames, "run_left", visual_profile.walk_sheet, visual_profile.side_row, visual_profile.walk_frame_count, visual_profile.walk_fps)
 	for animation_name in frames.get_animation_names():
 		frames.set_animation_loop(animation_name, true)
 	return frames
 
 
-func _add_directional_animation(frames: SpriteFrames, animation_name: StringName, row: int, frame_count: int, fps: float) -> void:
+func _add_directional_animation(frames: SpriteFrames, animation_name: StringName, sheet: Texture2D, row: int, frame_count: int, fps: float) -> void:
 	frames.add_animation(animation_name)
 	frames.set_animation_speed(animation_name, fps)
 	for column in range(frame_count):
 		var atlas_frame := AtlasTexture.new()
-		atlas_frame.atlas = sprite_sheet
-		atlas_frame.region = Rect2(column * int(SPRITE_FRAME_SIZE.x), row * int(SPRITE_FRAME_SIZE.y), SPRITE_FRAME_SIZE.x, SPRITE_FRAME_SIZE.y)
+		atlas_frame.atlas = sheet
+		atlas_frame.region = Rect2(column * visual_profile.frame_size.x, row * visual_profile.frame_size.y, visual_profile.frame_size.x, visual_profile.frame_size.y)
 		frames.add_frame(animation_name, atlas_frame)

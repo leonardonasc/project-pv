@@ -1,10 +1,28 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
-[ext_resource type="Script" path="res://scripts/test_level.gd" id="1_level"]
+[ext_resource type="Script" path="res://scripts/world_map.gd" id="1_map"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/map_transition.gd" id="3_transition"]
 
-[node name="TestLevel" type="Node2D"]
-script = ExtResource("1_level")
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(16, 48)
+
+[node name="TestMeadow" type="Node2D"]
+script = ExtResource("1_map")
+passage_direction = "right"
+passage_center_tile = 12
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
-position = Vector2(320, 192)
+position = Vector2(72, 72)
+
+[node name="ExitToSecond" type="Area2D" parent="."]
+position = Vector2(560, 192)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("3_transition")
+target_scene_path = "res://scenes/levels/test_level_second.tscn"
+target_map_id = &"test_grove"
+target_entry = &"from_first"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitToSecond"]
+shape = SubResource("RectangleShape2D_exit")

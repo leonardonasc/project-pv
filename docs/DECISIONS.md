@@ -18,3 +18,10 @@
 - Pacote Kenney descartado por preferência visual; não baixar nem integrar.
 - Licenças dos assets presentes não confirmadas. Não presumir autorização de uso, publicação ou redistribuição antes de verificar os termos de cada pacote.
 - Revisão de controle aprovada após a Fase 02: protagonista move-se em quatro direções, sem diagonal; entre direções simultâneas prevalece a última tecla pressionada e, ao soltá-la, retoma-se outra tecla direcional ainda mantida. Movimento continua livre, sem grade.
+
+## Prototype asset strategy (2026-12)
+- Use free, origin-confirmed third-party art as temporary functional placeholders and replace it with original commissioned art later.
+- Current Phase 03 demonstration uses Tiny Farm RPG by Maeve for the protagonist and selected environment sprites. Preserve attribution and no-redistribution terms; package files remain local and excluded from version control.
+- MetroCity 2.0 is reserved for possible future testing and is not used or mixed into the current prototype.
+- Use resource-based visual profiles so art replacements do not require changing movement/map logic.
+- These technical choices do not approve new game design, final art direction, or future mechanics.

@@ -6,8 +6,8 @@ Cada fase exige autorização independente e aprovação antes de avançar.
 |---|---|---|
 | 00 | Fundação | Inspecionar projeto existente; documentação e Git organizados; cena 2D mínima provisória abre com F5; verificação de inicialização sem erros. Sem gameplay. |
 | 01 | Movimentação — concluída | WASD/setas em quatro direções com prioridade da última tecla pressionada, Shift, colisões, câmera centralizada e zoom ajustável em mapa de teste. Velocidades provisórias aprovadas: caminhada 48 px/s e corrida 72 px/s. |
-| 02 | Integração de personagem — concluída | Personagem Kettoman integrado com idle, caminhada e corrida em quatro direções; animações e movimentação cardinal aprovadas manualmente. Personalização continua adiada. |
-| 03 | Base dos cenários | Tiles 16×16, camadas, colisões, ordenação visual e transições instantâneas demonstradas. |
+| 02 | Integração de personagem — concluída | Movimentação, animações, prioridade de entrada e colisões aprovadas; o personagem provisório atual é selecionado por perfil visual. Arte original permanece como trabalho futuro. |
+| 03 | Tilesets e sistema de mapas — concluída | Infraestrutura reutilizável de mapas, camadas e atlas 16×16, colisões e Y-sort, câmera por mapa, passagens e transições instantâneas; dois mapas demonstrativos. Validação manual integral aprovada. |
 | 04 | Fazenda | Clareira compacta e plana, água, casa japonesa e acessos conforme direção aprovada; revisão visual. |
 | 05 | Casa | Dois andares, cômodos aprovados, oclusão por paredes, transição instantânea; computador não funcional. |
 | 06 | Caminho rural | Trilha conforme WORLD_DESIGN.md, conecta fazenda e vila. |
@@ -20,3 +20,6 @@ Apenas organização e cena vazia de teste. Não criar gameplay, arte definitiva
 
 ## Estratégia de assets
 Priorizar desenvolvimento funcional com assets gratuitos já organizados pelo usuário e preservar a estrutura de `assets/`. Personalização do protagonista e produção de arte própria adiadas. Integração condicionada à confirmação das licenças. A disponibilidade de recursos não autoriza mecânicas. Pacote Kenney descartado por preferência visual.
+
+## Encerramento da Fase 03
+A implementação e a validação manual foram aprovadas. Os dois mapas permanecem cenários demonstrativos da infraestrutura, sem substituir os cenários definitivos. Os testes automatizados mantidos somam 57 verificações de movimentação e 51 de mapas. A próxima fase exige autorização independente.

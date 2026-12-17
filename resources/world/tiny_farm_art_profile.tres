@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WorldArtProfile" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/world_art_profile.gd" id="1_profile"]
+[ext_resource type="Texture2D" path="res://assets/environments/tilesets/tiny_farm_rpg/tileset_grass_spring.png" id="2_grass"]
+[ext_resource type="Texture2D" path="res://assets/environments/props/static/tiny_farm_rpg/road_copiar.png" id="3_road"]
+[ext_resource type="Texture2D" path="res://assets/environments/props/static/tiny_farm_rpg/maple_tree.png" id="4_tree"]
+
+[resource]
+script = ExtResource("1_profile")
+grass_tileset = ExtResource("2_grass")
+road_tileset = ExtResource("3_road")
+maple_tree_sheet = ExtResource("4_tree")
+grass_tile = Vector2i(9, 2)
+road_tiles = Array[Vector2i]([Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1)])
+tree_regions = Array[Rect2i]([Rect2i(96, 0, 32, 48), Rect2i(64, 0, 32, 48)])

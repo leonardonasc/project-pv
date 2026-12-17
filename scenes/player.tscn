@@ -1,25 +1,27 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1_controller"]
-[ext_resource type="Texture2D" path="res://assets/characters/player/kettoman/character1.png" id="2_sprite"]
+[ext_resource type="Resource" path="res://resources/player/tiny_farm_visual_profile.tres" id="2_profile"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
-size = Vector2(12, 10)
+size = Vector2(12, 4)
 
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 1
 collision_mask = 1
 script = ExtResource("1_controller")
-sprite_sheet = ExtResource("2_sprite")
+visual_profile = ExtResource("2_profile")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -10)
 texture_filter = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 9)
+position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_player")
 
 [node name="Camera2D" type="Camera2D" parent="."]
+offset = Vector2(0, -10)
 position_smoothing_enabled = false
 zoom = Vector2(2, 2)
 enabled = true

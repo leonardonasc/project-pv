@@ -11,3 +11,6 @@ Leia README.md e todos os arquivos em docs/ antes de alterar o projeto. O nome p
 - Ao concluir, execute verificações disponíveis, informe comandos, resultados, arquivos alterados, limitações e testes manuais pendentes. Não declare aprovação visual sem teste do usuário.
 - Não faça commit, push, merge, criação de PR ou instalação de ferramentas sem autorização explícita.
 - Se houver decisão criativa pendente, mantenha-a pendente. Decisões técnicas reversíveis necessárias à fase podem ser propostas, explicadas e registradas; não mude decisões aprovadas.
+
+## Prototype asset handling
+For authorized prototypes, prefer the user's locally available third-party packs with confirmed origin and terms. Keep originals unmodified and excluded from redistribution/version control when terms prohibit it. Record origin, license, dimensions, mappings, and mandatory credits in docs/ASSETS.md. Keep all art replaceable through visual profile resources. Tiny Farm RPG by Maeve is the current temporary protagonist and world-art source for Phase 03. Bloomseed may be used only as an environment supplement when explicitly selected; do not use its character as the protagonist. MetroCity is reserved for possible future testing and is not integrated. Original commissioned art remains future work, not a current requirement.

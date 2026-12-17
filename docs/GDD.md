@@ -13,3 +13,6 @@ Jogo original de fazenda e coleção de criaturas, com exploração, inspirado n
 
 ## Escopo atual
 A primeira versão prioriza desenvolvimento funcional com assets gratuitos já organizados pelo usuário. O protagonista move-se em quatro direções com prioridade da última tecla pressionada. A Fase 02 integra um personagem pronto e animações existentes. Personalização do protagonista e produção de arte própria ficam adiadas. Integração depende da confirmação das licenças. Assets de animais, inimigos, ferramentas ou armas não aprovam mecânicas correspondentes. Combate, captura, agricultura funcional, inventário, NPCs, economia, scanner, computador funcional, narrativa e coop seguem fora do escopo até autorização específica.
+
+## Prototyping asset clarification (2026-12)
+Third-party sprites in the current build are temporary functional placeholders only. They do not define the final protagonist design, setting, visual identity, or game mechanics. The Tiny Farm RPG pack by Maeve supplies the current prototype character and Phase 03 demonstration-map art. Replace these through technical art profiles when original art is produced. MetroCity is reserved and not integrated. Existing gameplay scope and approved creative decisions are unchanged.

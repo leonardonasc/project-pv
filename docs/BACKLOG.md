@@ -14,3 +14,8 @@ Não confundir ideias sugeridas anteriormente (máquinas, oficinas, equipamentos
 - Personalização do protagonista e produção de arte própria adiadas.
 - Preservar a estrutura atual da pasta `assets/`.
 - Pacote Kenney descartado por preferência visual.
+
+## Later production work
+- Replace temporary third-party prototype sprites with commissioned original art after the art direction and production scope are approved.
+- Keep MetroCity 2.0 reserved; do not integrate it into the Phase 03 scenes.
+- Before publishing a build, ensure third-party PNG packs are not redistributed in violation of their terms and include the required Maeve Devs credit for Tiny Farm RPG assets.
