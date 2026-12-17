@@ -1,0 +1,15 @@
+# Registro de decisões
+
+- Conceito: fazenda + criaturas, atmosfera aconchegante e mágica; exploração igualmente importante.
+- Universo E: interior nostálgico dos anos 90/2000.
+- Arte A+C, posteriormente refinada: estrutura clássica, visual moderno estilo Stardew, sem cópia de Pokémon.
+- Tiles 16×16 confirmados; personagens ~32×32; 8 direções de movimento, 4 de animação; controles WASD/setas, Shift; câmera centralizada e zoom ajustável.
+- Mundo B: mapas conectados e transição instantânea.
+- Criaturas A+C: animais e monstros fantásticos, elementos tradicionais; nomes genéricos provisórios.
+- Fazenda: herança familiar, abandonada, limites fixos, casa japonesa de dois andares, personalização interna/externa.
+- Revisão da fazenda: proposta anterior de colinas e cachoeiras cancelada; agora clareira plana com rios e lagoas. Colinas e cachoeiras permanecem nos campos silvestres.
+- Casa: sala/cozinha/hall; quarto/corredor; computador no quarto; oclusão inspirada em Among Us; ampliação de cômodos permitida.
+- Caminho rural, vilarejo e campos: ver WORLD_DESIGN.md.
+- Computador e scanner são únicos equipamentos explicitamente aprovados; adiados.
+- Godot 4 + GDScript escolhidos; projeto local criado como pokevalley. Nome comercial não definido.
+- Regra de escopo: sugestões não são decisões; usuário aprova mudanças criativas.
