@@ -6,7 +6,9 @@ Mapas independentes conectados, transições instantâneas. Dimensões em tiles 
 Clareira isolada na floresta, pertencente ao vilarejo; terreno compacto, plano, limites fixos, rios e lagoas, árvores e vegetação. Sem colinas, desníveis ou cachoeiras na fazenda (decisão substituída). Casa japonesa rural de dois andares, pequena/discreta, na parte superior, deteriorada; terreno descuidado. Herança familiar. Personalização interna e externa. Saídas para vilarejo e natureza na lateral direita.
 
 ## Casa
-Térreo: sala, cozinha e hall. Segundo andar: quarto e corredor. Computador no quarto. Cômodos separados por paredes; visibilidade/oclusão inspirada em Among Us. Intensidade das sombras e algoritmo não definidos. Ampliação futura dos cômodos permitida. Tamanho interno pendente. Transição instantânea entre andares.
+**Fase 05 (atual):** ambiente único de 10x6 tiles, com cama, baú, lareira, mesa, cômodas e tapete. A porta fica ao sul e a expansão está prevista para leste.
+
+**Visão futura, para expansões:** Térreo: sala, cozinha e hall. Segundo andar: quarto e corredor. Computador no quarto. Cômodos separados por paredes; visibilidade/oclusão inspirada em Among Us. Intensidade das sombras e algoritmo não definidos. Ampliação futura dos cômodos permitida. Tamanho interno pendente. Transição instantânea entre andares.
 
 ## Caminho rural
 Trilha na floresta, extensão média com espaço para exploração, curvas naturais. Floresta se abre gradualmente perto do vilarejo.

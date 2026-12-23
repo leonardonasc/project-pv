@@ -1,9 +1,13 @@
 extends Node
+## Troca de mapas: trava os controles, cobre a tela, troca a cena e a revela.
+## O mesmo jogador é levado de um mapa para o outro, com perfil visual e zoom.
+
+signal map_change_started
+signal map_change_finished
 
 const TELEPORT_DIAGNOSTIC_THRESHOLD := 64.0
 
 var _changing := false
-var _change_queued := false
 var transition_count := 0
 ## Registra trocas de mapa e saltos inesperados do jogador ou da câmera.
 ## Desligado por padrão; ligue só para investigar um problema.
@@ -16,6 +20,8 @@ var _observed_player: PlayerController
 var _last_player_position := Vector2.ZERO
 var _last_camera_center := Vector2.ZERO
 var _pending_transition_reason := ""
+
+@onready var screen_transition: ScreenTransition = $ScreenTransition
 
 
 func _ready() -> void:
@@ -50,46 +56,47 @@ func _process(_delta: float) -> void:
 	_pending_transition_reason = ""
 
 
-func request_map_change(scene: PackedScene, entry: StringName, player: PlayerController) -> void:
-	if _changing or _change_queued or scene == null or player == null:
+func is_changing_map() -> bool:
+	return _changing
+
+
+## Pedidos feitos durante uma troca são ignorados.
+func request_map_change(scene_path: String, entry: StringName, player: PlayerController) -> void:
+	if _changing or player == null:
 		return
-	_change_queued = true
-	call_deferred("_perform_map_change", scene, entry, player)
-
-
-func _perform_map_change(scene: PackedScene, entry: StringName, player: PlayerController) -> void:
-	_change_queued = false
-	if _changing or scene == null or player == null or not is_instance_valid(player):
+	if not ResourceLoader.exists(scene_path, "PackedScene"):
+		push_error("Passagem aponta para uma cena inexistente: " + scene_path)
 		return
 	_changing = true
-	var source := get_tree().current_scene
-	var source_id := StringName("none")
-	if source is WorldMap:
-		source_id = (source as WorldMap).map_id
-	var source_position := player.global_position
-	var source_camera_center := player.camera.get_screen_center_position()
-	var source_zoom := player.camera.zoom
-	var source_facing := player.facing_index
-	var destination := scene.instantiate() as WorldMap
+	player.controls_locked = true
+	map_change_started.emit()
+	ResourceLoader.load_threaded_request(scene_path, "PackedScene")
+	# A troca nunca pode acontecer dentro do callback de física que a pediu.
+	await get_tree().process_frame
+	await screen_transition.cover()
+	_swap_map(ResourceLoader.load_threaded_get(scene_path) as PackedScene, entry, player)
+	await screen_transition.reveal()
+	player.controls_locked = false
+	_changing = false
+	map_change_finished.emit()
+
+
+func _swap_map(scene: PackedScene, entry: StringName, player: PlayerController) -> void:
+	var destination := scene.instantiate() as WorldMap if scene != null else null
 	if destination == null:
-		_changing = false
+		push_error("A cena de destino não é um WorldMap.")
 		return
-	if destination.map_id == source_id:
-		destination.free()
-		_changing = false
-		return
-	get_tree().root.add_child(destination)
+	var source := get_tree().current_scene
+	var source_id: StringName = (source as WorldMap).map_id if source is WorldMap else &"none"
+	var source_position := player.global_position
 	var placeholder := destination.find_player()
 	if placeholder != null:
 		destination.remove_child(placeholder)
 		placeholder.free()
-	var old_parent := player.get_parent()
-	if old_parent != null:
-		old_parent.remove_child(player)
+	player.get_parent().remove_child(player)
+	get_tree().root.add_child(destination)
 	destination.add_child(player)
-	var target_position := destination.to_global(destination.world_spawn(entry))
-	player.global_position = target_position
-	destination.apply_camera_limits(player)
+	destination.place_player(player, entry)
 	player.camera.reset_smoothing()
 	player.camera.force_update_scroll()
 	get_tree().current_scene = destination
@@ -98,5 +105,4 @@ func _perform_map_change(scene: PackedScene, entry: StringName, player: PlayerCo
 	transition_count += 1
 	if diagnostics_enabled:
 		_pending_transition_reason = "%s -> %s at %s" % [source_id, destination.map_id, entry]
-		print("[MapTransitionDiagnostic] #%d cause=Area2D source=%s destination=%s entry=%s player=%s->%s camera=%s->%s zoom=%s facing=%d" % [transition_count, source_id, destination.map_id, entry, source_position, player.global_position, source_camera_center, player.camera.get_screen_center_position(), player.camera.zoom, player.facing_index])
-	_changing = false
+		print("[MapTransitionDiagnostic] #%d %s entry=%s player=%s->%s zoom=%s facing=%d" % [transition_count, _pending_transition_reason, entry, source_position, player.global_position, player.camera.zoom, player.facing_index])

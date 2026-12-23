@@ -1,7 +1,7 @@
 # Design técnico
 
 ## Requisitos aprovados
-Godot 4, GDScript, Windows. WASD e setas, caminhada padrão, corrida enquanto Shift estiver pressionado, movimento livre em quatro direções, animação em 4, câmera centralizada, zoom ajustável, transições instantâneas, personagem personalizável, tiles 16×16 e sprite aproximadamente 32×32. Colisões e oclusão de interiores precisam ser implementadas na fase correspondente.
+Godot 4, GDScript, Windows. WASD e setas, caminhada padrão, corrida enquanto Shift estiver pressionado, movimento livre em quatro direções, animação em 4, câmera centralizada, zoom ajustável, transições animadas (instantâneas até a Fase 04), personagem personalizável, tiles 16×16 e sprite aproximadamente 32×32. Colisões e oclusão de interiores precisam ser implementadas na fase correspondente.
 
 ## Fundação implementada — Fase 00 (baseline anterior à Fase 01)
 - Godot instalado pela Steam: `D:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe`, versão `4.8.stable.steam.6b1d9928d`.
@@ -100,3 +100,23 @@ Farm (WorldMap, Y-sort)
 
 ### Preparação para fases futuras
 Sem sistemas antecipados. `map_id` e nomes de nós estáveis servem à persistência; `ReservedAreas` marca espaço para plantio, construções e expansão; `Ground` separado dos objetos permite um CanvasModulate para dia e noite e camadas de plantio; NPCs e criaturas entram como filhos com Y-sort, com camadas de física próprias.
+
+## Fase 05 — casa, transições e áudio
+### Transição entre mapas
+- `scenes/world_manager.tscn` é o autoload e contém `ScreenTransition`. Ordem: travar controles, cobrir a tela, trocar a cena, revelar, destravar. A cena de destino carrega em segundo plano durante a cobertura.
+- O quadrado final tem lado igual à diagonal da tela, então a cobre em qualquer ângulo e resolução.
+- Pedidos feitos durante uma troca são ignorados. O mesmo nó `Player` passa de um mapa ao outro, o que preserva perfil visual e zoom.
+- `EntryPoint` define posição e orientação de chegada. `MapTransition.activation` define se a passagem abre ao encostar ou ao andar numa direção.
+- `map_change_started` e `map_change_finished` servem a sistemas futuros, como salvar ao trocar de mapa.
+
+### Superfícies e passos
+- `WorldMap.surface_at()` responde a superfície de um ponto: primeiro `SurfaceZone`, depois o tile mais alto com o dado `surface`. Tiles de abertura na grama não têm o dado, então vale a terra abaixo. Nada depende do nome do mapa.
+- `Footsteps` é um nó filho do jogador que lê o quadro da animação (contatos em 0 e 3) e o deslocamento real. `PlayerController` não o conhece.
+- `FootstepLibrary` associa cada superfície a um `AudioStreamRandomizer`, que cuida de amostra, pitch e volume.
+- Bus `SFX` em `default_bus_layout.tres`.
+
+### Casa
+`farmhouse_interior.tscn` usa a mesma estrutura da fazenda. As paredes têm colisão no tile. A área do mapa é maior que o cômodo para mantê-lo centralizado; `ReservedAreas/FutureExpansion` marca o lado previsto para crescer. Cama e baú têm um `InteractionPoint` com `interaction_id` e sinal, sem tecla ou sistema ligado.
+
+### Camadas de física
+1 cenário, 2 jogador, 3 interação, 4 superfície.

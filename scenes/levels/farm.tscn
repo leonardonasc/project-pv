@@ -37,6 +37,8 @@
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="35_aha3j"]
 [ext_resource type="PackedScene" path="res://scenes/objects/map_passage.tscn" id="36_0adxx"]
 
+[ext_resource type="Script" path="res://scripts/entry_point.gd" id="90_entry"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fwv55"]
 size = Vector2(12, 6)
 
@@ -488,8 +490,10 @@ target_entry = &"from_farm"
 
 [node name="HousePassage" parent="Passages" unique_id=487531056 instance=ExtResource("36_0adxx")]
 position = Vector2(312, 134)
+target_scene_path = "res://scenes/levels/farmhouse_interior.tscn"
 target_map_id = &"farmhouse"
 target_entry = &"from_farm"
+activation = 3
 
 [node name="CollisionShape2D" parent="Passages/HousePassage" index="0" unique_id=342465478]
 shape = SubResource("RectangleShape2D_fwv55")
@@ -498,15 +502,23 @@ shape = SubResource("RectangleShape2D_fwv55")
 
 [node name="Start" type="Marker2D" parent="EntryPoints" unique_id=1726859765]
 position = Vector2(312, 166)
+script = ExtResource("90_entry")
+facing = 0
 
 [node name="FromVillage" type="Marker2D" parent="EntryPoints" unique_id=1685636638]
 position = Vector2(600, 226)
+script = ExtResource("90_entry")
+facing = 1
 
 [node name="FromWilderness" type="Marker2D" parent="EntryPoints" unique_id=2038147939]
 position = Vector2(600, 386)
+script = ExtResource("90_entry")
+facing = 1
 
 [node name="FromHouse" type="Marker2D" parent="EntryPoints" unique_id=937533658]
 position = Vector2(312, 152)
+script = ExtResource("90_entry")
+facing = 0
 
 [node name="Boundaries" type="StaticBody2D" parent="." unique_id=1602348270 groups=["map_bounds"]]
 collision_mask = 0

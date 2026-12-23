@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/screen_transition.gd" id="1_script"]
+
+[node name="ScreenTransition" type="CanvasLayer"]
+layer = 100
+script = ExtResource("1_script")
+
+[node name="Square" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 1)

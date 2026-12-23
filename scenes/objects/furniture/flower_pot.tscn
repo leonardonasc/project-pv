@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/interiors/tiny_farm_rpg/interior.png" id="1_0i6x8"]
+
+[node name="FlowerPot" type="Node2D" unique_id=2096662609]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=803123169]
+texture = ExtResource("1_0i6x8")
+centered = false
+offset = Vector2(-4, -15)
+region_enabled = true
+region_rect = Rect2(4, 1, 8, 15)

@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/interiors/tiny_farm_rpg/interior.png" id="1_usixe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f8nmt"]
+size = Vector2(24, 10)
+
+[node name="Fireplace" type="StaticBody2D" unique_id=57671761]
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=405829244]
+texture = ExtResource("1_usixe")
+centered = false
+offset = Vector2(-13, -40)
+region_enabled = true
+region_rect = Rect2(115, 8, 26, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1050291433]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_f8nmt")

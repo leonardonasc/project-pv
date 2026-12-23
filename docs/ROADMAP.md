@@ -9,7 +9,7 @@ Cada fase exige autorização independente e aprovação antes de avançar.
 | 02 | Integração de personagem — concluída | Movimentação, animações, prioridade de entrada e colisões aprovadas; o personagem provisório atual é selecionado por perfil visual. Arte original permanece como trabalho futuro. |
 | 03 | Tilesets e sistema de mapas — concluída | Infraestrutura reutilizável de mapas, camadas e atlas 16×16, colisões e Y-sort, câmera por mapa, passagens e transições instantâneas; dois mapas demonstrativos. Validação manual integral aprovada. |
 | 04 | Fazenda — concluída e aprovada | Propriedade compacta de 40x30 tiles (640x480 px), com casa, rio, lagoa, trilhas, mata e acessos preparados; editável no Godot sem scripts; F5 inicia na fazenda. |
-| 05 | Casa | Dois andares, cômodos aprovados, oclusão por paredes, transição instantânea; computador não funcional. |
+| 05 | Casa, transições e áudio — concluída; visual e jogabilidade aprovados, com correções de orientação e áudio aplicadas | Interior de ambiente único editável, com cama e baú preparados para interação; transição animada reutilizável entre fazenda e casa; passos por superfície em bus próprio. |
 | 06 | Caminho rural | Trilha conforme WORLD_DESIGN.md, conecta fazenda e vila. |
 | 07 | Vilarejo | Praça, rio, pavimentação e arquitetura aprovadas; sem serviços inventados. |
 | 08 | Campos silvestres | Região grande conforme WORLD_DESIGN.md, múltiplos acessos previamente validados. |
@@ -23,3 +23,15 @@ Priorizar desenvolvimento funcional com assets gratuitos já organizados pelo us
 
 ## Encerramento da Fase 03
 A implementação e a validação manual foram aprovadas. Os dois mapas permanecem cenários demonstrativos da infraestrutura, sem substituir os cenários definitivos. Os testes automatizados mantidos somam 57 verificações de movimentação e 51 de mapas. A próxima fase exige autorização independente.
+
+## Prioridade atual (2026-12-23)
+Desenvolver um ciclo de vida rural jogável na fazenda. Sistemas de criaturas e combate não devem ser iniciados. A ordem das próximas fases (06 em diante) deve ser revista com o usuário à luz dessa prioridade.
+
+## Direção futura registrada, sem fase definida
+Ideias do usuário; nenhuma está implementada nem autorizada.
+- Ciclo rural: energia, ferramentas, agricultura, inventário e armazenamento.
+- Quatro estações, com regras próprias de cultivo, disponibilidade de recursos e mudanças ambientais.
+- Expansão progressiva da casa.
+- Árvores frutíferas que fornecem materiais para fabricar cápsulas de captura.
+- Vegetação alta para encontros com criaturas selvagens.
+- Combate por turnos com sistema de criaturas original.

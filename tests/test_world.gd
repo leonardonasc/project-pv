@@ -18,7 +18,9 @@ func _run() -> void:
 	await process_frame
 	var player := level.find_child("Player", true, false) as PlayerController
 	var manager := root.get_node("WorldManager")
-	manager.set("diagnostics_enabled", false)
+	# This suite checks the swap itself; test_house.gd checks the animation.
+	manager.screen_transition.cover_duration = 0.0
+	manager.screen_transition.reveal_duration = 0.0
 	var transition := level.get_node("ExitToSecond") as MapTransition
 	await physics_frame
 	if transition.has_overlapping_bodies():

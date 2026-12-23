@@ -4,7 +4,7 @@ RPG 2D de fazenda, exploração e coleção de criaturas. Projeto para Windows e
 
 ## Executar
 
-Abra `project.godot` no Godot 4 e pressione F5. A cena principal inicia na fazenda. As saídas leste (vilarejo e campos) e a porta da casa estão preparadas, mas ainda não levam a lugar nenhum. Os mapas técnicos da Fase 03 podem ser abertos por `scenes/levels/test_level.tscn` (F6).
+Abra `project.godot` no Godot 4 e pressione F5. A cena principal inicia na fazenda. Ande para cima na porta da casa para entrar e para baixo na passagem para sair. As saídas leste (vilarejo e campos) estão preparadas, mas ainda não levam a lugar nenhum. Os mapas técnicos da Fase 03 podem ser abertos por `scenes/levels/test_level.tscn` (F6).
 
 Use WASD ou as setas para mover em quatro direções. A última tecla direcional pressionada tem prioridade. Segure Shift para correr e use a roda do mouse para ajustar o zoom.
 
@@ -19,9 +19,12 @@ $godot = 'D:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.
 & $godot --headless --path . --script tests/test_movement.gd
 & $godot --headless --path . --script tests/test_world.gd
 & $godot --headless --path . --script tests/test_farm.gd
+& $godot --headless --path . --script tests/test_house.gd
+& $godot --headless --path . --script tests/test_footsteps.gd
+& $godot --headless --path . --script tests/test_orientation.gd
 ```
 
-As três suítes cobrem movimentação (57 verificações), infraestrutura de mapas (51) e fazenda (@@). A nova composição da fazenda aguarda aprovação visual com F5.
+As seis suítes cobrem movimentação (57 verificações), infraestrutura de mapas (51), fazenda (46), casa e transição (31), passos (25) e orientação do personagem (22).
 
 ## Documentação
 
@@ -34,7 +37,7 @@ As três suítes cobrem movimentação (57 verificações), infraestrutura de ma
 - [Backlog](docs/BACKLOG.md)
 - [Assets, fontes e licenças](docs/ASSETS.md)
 
-Leia [AGENTS.md](AGENTS.md) antes de futuras alterações. A Fase 04 exige autorização independente.
+Leia [AGENTS.md](AGENTS.md) antes de futuras alterações. Cada fase exige autorização própria.
 
 ### Editar a fazenda no Godot
 Abra `scenes/levels/farm.tscn` no editor 2D. Nada do cenário é gerado por script.
@@ -54,3 +57,16 @@ Abra `scenes/levels/farm.tscn` no editor 2D. Nada do cenário é gerado por scri
 | Ligar uma saída a outro mapa | Preencha `Target Scene Path` no nó em `Passages`. |
 
 Pinte aberturas e água com pelo menos 2 tiles de largura: os atlas não têm peças para faixas de 1 tile. Os retângulos em `ReservedAreas` só aparecem no editor. Ao mudar o tamanho do mapa, ajuste `Map Size Tiles` no nó `Farm` e as formas em `Boundaries`.
+
+### Editar a casa
+Abra `scenes/levels/farmhouse_interior.tscn`. Pinte `Room/Floor` com os terrains de piso e `Room/Walls` com as peças de parede, que já têm colisão. Os móveis em `Furniture`, `WallDecor`, `Rugs` e `TableTop` são cenas de `scenes/objects/furniture/`: mova, apague ou arraste novas.
+
+### Ligar dois mapas
+1. No mapa de destino, crie em `EntryPoints` um Marker2D com o script `entry_point.gd`, por exemplo `FromVillage`, e escolha `Facing`.
+2. No mapa de origem, coloque `scenes/objects/map_passage.tscn` em `Passages` e preencha `Target Scene Path` e `Target Entry` (`from_village`).
+3. Em `Activation`, use `TOUCH` para saídas abertas ou uma direção para portas.
+
+A velocidade e as voltas da animação ficam em `scenes/ui/screen_transition.tscn`.
+
+### Adicionar sons de passos
+Abra `resources/audio/footstep_library.tres`. Para mais variações, acrescente streams ao randomizer da superfície. Para uma superfície nova, crie um item com um `id` e use o mesmo texto no dado `surface` dos tiles ou em uma `SurfaceZone`.

@@ -34,3 +34,19 @@ Decisões técnicas reversíveis. As escolhas visuais aguardam aprovação do us
 - `WorldMap` passou a ser a base de mapas compostos no editor; a montagem por código ficou em `DemoMap`, só para os mapas técnicos.
 - O zoom mínimo efetivo respeita o tamanho do mapa em `farm.tscn`; a faixa 1.0–4.0 continua valendo onde o mapa cobre a tela.
 - Camadas de física: 1 = cenário, 2 = jogador.
+
+## Fase 05 (2026-12-23)
+Decisões do usuário:
+- Fase 04 aprovada visual e funcionalmente.
+- A casa é, por ora, um ambiente único. Substitui os dois andares e a oclusão por paredes, que ficam para expansões futuras.
+- A transição entre mapas é animada por um quadrado preto que gira. Substitui a transição instantânea.
+- Prioridade ao ciclo de vida rural; criaturas e combate não devem ser iniciados.
+
+Decisões técnicas reversíveis:
+- A porta exige andar na direção dela, para não abrir quando o jogador passa na frente.
+- O zoom escolhido é guardado à parte do zoom exigido pelo mapa e volta ao sair da casa.
+- WAV é o formato usado nos passos (curtos e sem custo de decodificação); os OGG equivalentes ficam guardados sem importação.
+- Terra é a superfície de fallback.
+- A arte lateral do personagem olha para a direita; só a esquerda é espelhada. Uma inversão feita durante esta fase foi desfeita após o teste do usuário.
+- Passos: o pacote WASD Sound substitui o Walrus em grama, terra, madeira, pedra e chão de mata, com seis amostras por superfície para andar e seis para correr. O tapete segue com o Walrus, porque o WASD não tem equivalente.
+- Fazenda antiga (`farm_reference.tscn` e recursos exclusivos) removida com autorização do usuário.

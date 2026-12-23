@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/interiors/tiny_farm_rpg/interior.png" id="1_g6mma"]
+[ext_resource type="Script" path="res://scripts/interaction_point.gd" id="2_8t7hs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8t7hs"]
+size = Vector2(16, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_86skm"]
+size = Vector2(34, 30)
+
+[node name="Bed" type="StaticBody2D" unique_id=571527819]
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1018153433]
+texture = ExtResource("1_g6mma")
+centered = false
+offset = Vector2(-9, -34)
+region_enabled = true
+region_rect = Rect2(87, 8, 18, 34)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1020471117]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_8t7hs")
+
+[node name="InteractionPoint" type="Area2D" parent="." unique_id=1469732327]
+position = Vector2(0, -14)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("2_8t7hs")
+interaction_id = &"bed"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionPoint" unique_id=983017070]
+shape = SubResource("RectangleShape2D_86skm")

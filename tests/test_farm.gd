@@ -78,7 +78,7 @@ func _check_editable_structure(farm: WorldMap) -> void:
 	_check(farm.is_editable_instance(house), "house parts are editable inside the farm scene")
 	_check(not house.y_sort_enabled, "house parts sort together from the house base")
 	for passage in farm.get_node("Passages").get_children():
-		_check(passage is MapTransition and passage.target_scene_path.is_empty() and passage.collision_mask == 2, passage.name + " is prepared and inactive")
+		_check(passage is MapTransition and passage.collision_mask == 2 and passage.target_scene_path.is_empty() == (passage.name != &"HousePassage"), passage.name + " is configured; only the house is connected")
 
 
 func _check_layers(farm: WorldMap) -> void:
@@ -175,12 +175,13 @@ func _check_map_edges(player: PlayerController) -> void:
 
 func _check_house_sorting(farm: WorldMap, player: PlayerController) -> void:
 	var house := farm.get_node("Buildings/Farmhouse") as Node2D
-	player.position = house.position + Vector2(12, 40)
+	# Beside the steps, so the door does not open.
+	player.position = house.position + Vector2(27, 40)
 	_send_key(player, KEY_W, true)
 	for _i in 90:
 		await physics_frame
 	_send_key(player, KEY_W, false)
-	_check(player.position.y >= house.position.y and player.position.y < house.position.y + 8.0, "player reaches the door and stops at the wall, in front of the house")
+	_check(player.position.y >= house.position.y and player.position.y < house.position.y + 8.0, "player stops at the house wall, in front of it")
 
 
 func _check_input_regressions(player: PlayerController) -> void:

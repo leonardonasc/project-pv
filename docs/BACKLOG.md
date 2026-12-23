@@ -32,3 +32,28 @@ Não confundir ideias sugeridas anteriormente (máquinas, oficinas, equipamentos
 | Baixa | Animação de caminhada contra obstáculos | O personagem continua andando no lugar quando bloqueado. Comportamento anterior preservado. |
 
 Personalização do protagonista não existe no projeto: segue adiada por decisão registrada em DECISIONS.md.
+
+## Pendências da Fase 05 (2026-12-23)
+
+| Prioridade | Item | Justificativa |
+|---|---|---|
+| Alta | Tecla de interação e aviso na tela | `InteractionPoint` já existe na cama e no baú; nada o aciona. Pré-requisito de sono, baú e agricultura. |
+| Média | Tela de opções com volume | O bus SFX está pronto para receber o controle. |
+| Baixa | Porta da casa animada | A folha `doors_wooden.png` tem os quadros, mas em outro estilo. |
+| Baixa | Segundo andar, cômodos e oclusão por paredes | Substituídos nesta fase por ambiente único; retomar com a expansão da casa. |
+
+## Sistemas futuros registrados pelo usuário
+Dependências sugeridas, a confirmar antes de cada fase.
+
+| Sistema | Depende de |
+|---|---|
+| Inventário | Interação |
+| Armazenamento (baú) | Inventário e persistência |
+| Energia e ferramentas | Inventário |
+| Agricultura | Ferramentas, calendário e persistência |
+| Sono (cama) | Calendário, energia e persistência |
+| Quatro estações | Calendário e agricultura |
+| Expansão da casa | Economia ou materiais, e persistência |
+| Árvores frutíferas e cápsulas de captura | Agricultura, inventário e fabricação |
+| Vegetação alta e encontros | Sistema de criaturas |
+| Combate por turnos | Sistema de criaturas |

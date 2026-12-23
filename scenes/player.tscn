@@ -3,6 +3,9 @@
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1_controller"]
 [ext_resource type="Resource" path="res://resources/player/tiny_farm_visual_profile.tres" id="2_profile"]
 
+[ext_resource type="Script" path="res://scripts/audio/footsteps.gd" id="3_footsteps"]
+[ext_resource type="Resource" path="res://resources/audio/footstep_library.tres" id="4_library"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
 size = Vector2(12, 4)
 
@@ -25,3 +28,9 @@ offset = Vector2(0, -10)
 position_smoothing_enabled = false
 zoom = Vector2(2, 2)
 enabled = true
+
+[node name="Footsteps" type="AudioStreamPlayer" parent="."]
+volume_db = -8.0
+bus = &"SFX"
+script = ExtResource("3_footsteps")
+library = ExtResource("4_library")

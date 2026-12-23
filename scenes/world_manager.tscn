@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world_manager.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/screen_transition.tscn" id="2_transition"]
+
+[node name="WorldManager" type="Node"]
+script = ExtResource("1_script")
+
+[node name="ScreenTransition" parent="." instance=ExtResource("2_transition")]

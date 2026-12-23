@@ -17,7 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-WorldManager="*res://scripts/world_manager.gd"
+WorldManager="*res://scenes/world_manager.tscn"
 
 [display]
 
@@ -212,6 +212,8 @@ joypads/ignore_joypad_on_unfocused_application=true
 
 2d_physics/layer_1="cenario"
 2d_physics/layer_2="jogador"
+2d_physics/layer_3="interacao"
+2d_physics/layer_4="superficie"
 
 [physics]
 

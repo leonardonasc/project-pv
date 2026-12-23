@@ -14,17 +14,51 @@ const DEFAULT_ENTRY := &"start"
 ## preenchem o terreno além dos limites.
 @export var fit_zoom_to_map := false
 
+const SURFACE_DATA := "surface"
+const SURFACE_ZONE_MASK := 1 << 3
+
+# Camadas de tiles com superfície, da mais alta para a mais baixa.
+var _surface_layers: Array[TileMapLayer] = []
+
 
 func _ready() -> void:
 	get_viewport().size_changed.connect(_on_viewport_resized)
+	for layer: TileMapLayer in find_children("*", "TileMapLayer", true, false):
+		if layer.tile_set != null and layer.tile_set.has_custom_data_layer_by_name(SURFACE_DATA):
+			_surface_layers.push_front(layer)
 	var player := find_player()
 	if player != null:
-		player.position = world_spawn(DEFAULT_ENTRY)
-		apply_camera_limits(player)
+		place_player(player, DEFAULT_ENTRY)
 
 
 func find_player() -> PlayerController:
 	return get_node_or_null("Player") as PlayerController
+
+
+func place_player(player: PlayerController, entry: StringName) -> void:
+	player.position = world_spawn(entry)
+	var point := get_node_or_null("EntryPoints/" + String(entry).to_pascal_case()) as EntryPoint
+	if point != null and point.facing != EntryPoint.Facing.KEEP:
+		player.face(point.facing)
+	apply_camera_limits(player)
+
+
+## Superfície sob um ponto, ou vazio se o mapa não a informa. SurfaceZone tem
+## prioridade; depois vale o tile mais alto com o dado "surface" preenchido.
+func surface_at(point: Vector2) -> StringName:
+	var query := PhysicsPointQueryParameters2D.new()
+	query.position = point
+	query.collision_mask = SURFACE_ZONE_MASK
+	query.collide_with_areas = true
+	query.collide_with_bodies = false
+	for hit in get_world_2d().direct_space_state.intersect_point(query):
+		if hit.collider is SurfaceZone:
+			return hit.collider.surface
+	for layer in _surface_layers:
+		var tile := layer.get_cell_tile_data(layer.local_to_map(layer.to_local(point)))
+		if tile != null and tile.get_custom_data(SURFACE_DATA) != "":
+			return StringName(tile.get_custom_data(SURFACE_DATA))
+	return &""
 
 
 ## Posição local de um ponto de chegada: um Marker2D dentro de EntryPoints com o

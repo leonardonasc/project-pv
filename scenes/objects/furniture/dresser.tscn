@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/interiors/tiny_farm_rpg/interior.png" id="1_ln8c7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5rodv"]
+size = Vector2(14, 8)
+
+[node name="Dresser" type="StaticBody2D" unique_id=1345397418]
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1358890144]
+texture = ExtResource("1_ln8c7")
+centered = false
+offset = Vector2(-8, -16)
+region_enabled = true
+region_rect = Rect2(96, 120, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=549135957]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_5rodv")

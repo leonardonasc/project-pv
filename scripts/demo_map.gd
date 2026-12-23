@@ -43,11 +43,16 @@ func _build_layers() -> void:
 	var road_source := _atlas_source(art_profile.road_tileset)
 	for layer_name in ["Terrain", "Paths", "Decoration", "Vegetation", "Solids"]:
 		var tile_set := TileSet.new()
+		tile_set.add_custom_data_layer()
+		tile_set.set_custom_data_layer_name(0, SURFACE_DATA)
+		tile_set.set_custom_data_layer_type(0, TYPE_STRING)
 		tile_set.tile_size = Vector2i(TILE, TILE)
 		if layer_name == "Terrain":
 			tile_set.add_source(grass_source, 0)
+			_set_surface(grass_source, "grass")
 		elif layer_name == "Paths":
 			tile_set.add_source(road_source, 1)
+			_set_surface(road_source, "stone")
 		(layers[layer_name] as TileMapLayer).tile_set = tile_set
 
 
@@ -61,6 +66,11 @@ func _atlas_source(texture: Texture2D) -> TileSetAtlasSource:
 		for x in range(int(size.x) / TILE):
 			source.create_tile(Vector2i(x, y))
 	return source
+
+
+func _set_surface(source: TileSetAtlasSource, surface: String) -> void:
+	for index in source.get_tiles_count():
+		source.get_tile_data(source.get_tile_id(index), 0).set_custom_data(SURFACE_DATA, surface)
 
 
 func _build_map() -> void:

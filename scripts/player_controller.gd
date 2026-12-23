@@ -25,11 +25,18 @@ var animation_state: String = "idle"
 # Teclas direcionais seguradas, da mais antiga para a mais recente. Cada item
 # guarda {"key": int, "direction": Vector2}.
 var held_directions: Array[Dictionary] = []
+## Direção pedida neste passo de física; zero quando parado ou travado.
+var move_direction := Vector2.ZERO
+## Trava movimento e zoom. As teclas seguem registradas, então soltar uma tecla
+## durante a trava não deixa o personagem andando depois.
+var controls_locked := false
 var _map_minimum_zoom := 0.0
+var _chosen_zoom := 0.0
 
 
 func _ready() -> void:
 	default_camera_zoom = clampf(default_camera_zoom, minimum_camera_zoom, maximum_camera_zoom)
+	_chosen_zoom = default_camera_zoom
 	camera.zoom = Vector2(default_camera_zoom, default_camera_zoom)
 	assert(visual_profile != null, "PlayerVisualProfile is required")
 	sprite.position = visual_profile.sprite_offset
@@ -39,7 +46,8 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	var input_direction := _get_input_direction()
+	var input_direction := Vector2.ZERO if controls_locked else _get_input_direction()
+	move_direction = input_direction
 	if not input_direction.is_zero_approx():
 		set_facing_from_direction(input_direction)
 	var is_running := Input.is_action_pressed("run") and not input_direction.is_zero_approx()
@@ -49,7 +57,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed:
+	if event is InputEventMouseButton and event.pressed and not controls_locked:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			adjust_camera_zoom(1)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
@@ -109,14 +117,32 @@ func set_facing_from_direction(direction: Vector2) -> void:
 		facing_index = 1 if direction.x < 0.0 else 2
 
 
+## Vira o personagem parado para uma direção (mesmos índices de facing_index).
+func face(index: int) -> void:
+	facing_index = index
+	_update_animation(Vector2.ZERO, false)
+
+
+## Verdadeiro só quando o corpo saiu do lugar no último passo de física. Empurrar
+## uma parede não conta.
+func is_effectively_moving() -> bool:
+	return not move_direction.is_zero_approx() and get_position_delta().length() > _minimum_step()
+
+
+func _minimum_step() -> float:
+	return walk_speed * get_physics_process_delta_time() * 0.25
+
+
 func adjust_camera_zoom(direction: int) -> void:
 	_set_camera_zoom(camera.zoom.x + camera_zoom_step * signi(direction))
+	_chosen_zoom = camera.zoom.x
 
 
-## Menor zoom permitido pelo mapa atual; 0 deixa valer só o limite do jogador.
+## Menor zoom permitido pelo mapa atual; 0 deixa valer só o limite do jogador. O
+## zoom escolhido pelo jogador volta ao sair de um mapa que exigia mais.
 func set_map_minimum_zoom(value: float) -> void:
 	_map_minimum_zoom = value
-	_set_camera_zoom(camera.zoom.x)
+	_set_camera_zoom(_chosen_zoom)
 
 
 func _set_camera_zoom(value: float) -> void:
