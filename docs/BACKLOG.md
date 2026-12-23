@@ -47,13 +47,29 @@ Dependências sugeridas, a confirmar antes de cada fase.
 
 | Sistema | Depende de |
 |---|---|
-| Inventário | Interação |
-| Armazenamento (baú) | Inventário e persistência |
-| Energia e ferramentas | Inventário |
-| Agricultura | Ferramentas, calendário e persistência |
+| Armazenamento (baú) | Interação e persistência; `Inventory` já move itens entre dois inventários |
+| Energia | Balanceamento e forma de recuperar; `PlayerEnergy` já existe, desligado |
+| Agricultura | Sementes, calendário e persistência; terra preparada e regada já existem |
 | Sono (cama) | Calendário, energia e persistência |
 | Quatro estações | Calendário e agricultura |
 | Expansão da casa | Economia ou materiais, e persistência |
-| Árvores frutíferas e cápsulas de captura | Agricultura, inventário e fabricação |
+| Árvores frutíferas e cápsulas de captura | Agricultura e fabricação |
 | Vegetação alta e encontros | Sistema de criaturas |
 | Combate por turnos | Sistema de criaturas |
+
+## Pendências das Fases 06 e 07 (2026-12-23)
+
+| Prioridade | Item | Justificativa |
+|---|---|---|
+| Alta | Save em disco | Mapas e mochila só guardam estado enquanto o jogo está aberto. `Inventory.to_data()` e `WorldMap.capture_state()` são a base. |
+| Alta | Balanceamento | Golpes, quantidades coletadas e custos de energia são provisórios. |
+| Média | Animação do personagem usando ferramentas | O pacote do personagem só tem parado e andando. A ferramenta se move, mas o corpo não acompanha. |
+| Média | Sons próprios de ferramentas | Hoje são sons de passos: terra, madeira e pedra (queda), grama (arrasto) e poça para o regador. |
+| Média | Item da foice | Cortar vegetação não dá nada: não há ícone nem item aprovado, como fibra. |
+| Média | Reabastecer o regador | O regador não tem limite de água. |
+| Média | Aviso de inventário cheio | O indicador apaga e o golpe não tem efeito, mas nenhum texto explica o motivo. |
+| Média | Renovação de árvores, pedras e arbustos | O que é coletado não volta. Depende do calendário. |
+| Média | Inventário por teclado e controle | Abrir e escolher slots funciona por teclado; mover itens exige mouse. |
+| Baixa | Fonte em pixel art | Números usam dígitos próprios; os textos usam a fonte padrão do Godot. |
+| Baixa | Cantos internos da terra preparada | A folha não tem peças para cantos côncavos; canteiros em L mostram cantos retos. |
+| Baixa | Descartar itens no chão | Soltar fora da janela devolve o item ao slot. |

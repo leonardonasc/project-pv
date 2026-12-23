@@ -22,9 +22,12 @@ $godot = 'D:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.
 & $godot --headless --path . --script tests/test_house.gd
 & $godot --headless --path . --script tests/test_footsteps.gd
 & $godot --headless --path . --script tests/test_orientation.gd
+& $godot --headless --path . --script tests/test_inventory.gd
+& $godot --headless --path . --script tests/test_hud.gd
+& $godot --headless --path . --script tests/test_tools.gd
 ```
 
-As seis suítes cobrem movimentação (57 verificações), infraestrutura de mapas (51), fazenda (46), casa e transição (31), passos (25) e orientação do personagem (22).
+As nove suítes cobrem movimentação (57 verificações), infraestrutura de mapas (51), fazenda (46), casa e transição (31), passos (25), orientação do personagem (22), inventário (47), hotbar e janela do inventário (28) e ferramentas (61).
 
 ## Documentação
 
@@ -70,3 +73,26 @@ A velocidade e as voltas da animação ficam em `scenes/ui/screen_transition.tsc
 
 ### Adicionar sons de passos
 Abra `resources/audio/footstep_library.tres`. Para mais variações, acrescente streams ao randomizer da superfície. Para uma superfície nova, crie um item com um `id` e use o mesmo texto no dado `surface` dos tiles ou em uma `SurfaceZone`.
+
+### Controles de inventário e ferramentas
+| Ação | Controle |
+|---|---|
+| Abrir e fechar o inventário | I ou Tab (Esc fecha) |
+| Escolher o slot da hotbar | 1 a 8, roda do mouse ou clique |
+| Usar a ferramenta na direção do personagem | Botão esquerdo ou Espaço |
+| Mover um item | Arrastar |
+| Mover metade da pilha | Shift + arrastar |
+| Dividir a pilha | Botão direito |
+| Zoom da câmera | Ctrl + roda do mouse |
+
+### Criar um item
+1. Em `resources/items/materials/`, crie um recurso `ItemData` com um `id` único e definitivo. Para ferramentas, use `ToolData` em `resources/items/tools/`.
+2. Acrescente-o a `resources/items/item_catalog.tres`.
+
+A capacidade da mochila, o tamanho da hotbar e os itens iniciais ficam no nó `Inventory` de `scenes/player.tscn`.
+
+### Tornar um objeto coletável
+Em `farm.tscn`, arraste `tree.tscn`, `rock.tscn` ou `bush.tscn` de `scenes/objects/harvestable/` para dentro do objeto. No Inspector, ajuste resistência, item, quantidade e o que sobra no lugar (`Leaves`). Objetos sem esse nó são decorativos.
+
+### Definir onde a enxada funciona
+Um tile é arável quando está dentro de uma forma de `Field/Zones` e o terreno dele tem o dado `tillable` no TileSet. Hoje são a grama clara e a terra escura; caminhos ficam de fora.

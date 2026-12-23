@@ -20,14 +20,9 @@ func _run() -> void:
 	player = farm.find_player()
 	inventory = player.get_node("Inventory")
 	hud = player.get_node("Hud")
-	for id: StringName in [&"hoe", &"watering_can", &"axe", &"pickaxe", &"sickle"]:
-		var item := ItemData.new()
-		item.id = id
-		item.max_stack = 1
-		inventory.bag.add(item, 1)
 	await _wait(2)
 	_check(inventory.bag.capacity == 24 and hud.inventory_slots.size() == 24 and hud.hotbar_slots.size() == 8, "24 slots in the inventory and 8 in the hotbar")
-	_check(_ids().slice(0, 5) == [&"hoe", &"watering_can", &"axe", &"pickaxe", &"sickle"], "items fill the first slots in order")
+	_check(_ids().slice(0, 5) == [&"hoe", &"watering_can", &"axe", &"pickaxe", &"sickle"], "the player starts with the five tools")
 	await _check_selection()
 	await _check_window()
 	_check_sync()

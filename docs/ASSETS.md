@@ -38,3 +38,9 @@ All regions are atlas references; no source PNG was edited or copied.
 - WASD Sound, free footstep bundle: commercial use and in-project editing allowed; redistributing the files on their own and AI training prohibited; credit appreciated: **Sound effects by WASD Sound**. 144 WAV files in `assets/audio/sfx/footsteps/wasd_sound/` (dirt, grass, stone, wood; walk, run, sneak, shuffle, jump, drop; six samples each). Walk and run are the main footsteps; the other actions are reserved. Original Unity files in `assets/audio/unused_formats/wasd_sound_unity/`, not imported. License in `assets/licenses/wasd_sound/`.
 - House interior: `interiors/tiny_farm_rpg/interior.png` (furniture and decor) and `props/animated/tiny_farm_rpg/chest.png`, credit **Maeve Devs**; `structures/bloomseed/walls_and_floors.png` (walls and floor), credit **Assets from Bloomseed by Cocophany**.
 - New files arrive through `assets/pre-assets/`; the procedure is in `AGENTS.md`.
+
+## Active Phase 06 and 07 resources
+- Tools: `equipment/tools/` (wood tier in use; iron and gold reserved) and `ui/icons/equipment/tool_icons.png`. They came with the project's existing pack; confirm their source page before publishing a build.
+- Prepared soil: `environments/tilesets/bloomseed/tilled_ground_tileset.png`. Wood and stone icons reuse `wood.png` and `rocks.png`. Credit **Assets from Bloomseed by Cocophany**.
+- Tool sounds: WASD Sound drop and shuffle samples; the watering can uses the Walrus Sound Queen puddle step.
+- `resources/ui/*.png` (panel, slots, digits) were drawn for this project and are tracked by Git.

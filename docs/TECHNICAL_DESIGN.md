@@ -120,3 +120,34 @@ Sem sistemas antecipados. `map_id` e nomes de nós estáveis servem à persistê
 
 ### Camadas de física
 1 cenário, 2 jogador, 3 interação, 4 superfície.
+
+## Fases 06 e 07 — inventário e ferramentas
+### Dependências
+Dados (`ItemData`, `ToolData`) <- `Inventory` <- `PlayerInventory` <- interface e `ToolUser`. Nada aponta no sentido contrário: o inventário não conhece a interface nem as ferramentas.
+
+### Inventário
+- `ItemData` é a definição compartilhada; `ItemStack` é a quantidade em um slot; `ItemCatalog` converte ids em itens.
+- `Inventory` é um objeto sem nó, com adicionar, remover, mover, dividir e mudar capacidade. Operações inválidas são recusadas sem alterar nada. `move()` aceita outro inventário como destino, o que serve a baús.
+- `to_data()` e `load_data()` usam tipos compatíveis com JSON.
+- `PlayerInventory` é filho do jogador, que atravessa os mapas, então a mochila vai junto.
+- `PlayerHud` cria os slots a partir da capacidade. Cada `ItemSlot` lê a mochila ao desenhar e redesenha com `slot_changed`.
+
+### Travas de controle
+`PlayerController.set_lock(origem, valor)` permite que transição, inventário e ferramenta travem ao mesmo tempo. Os controles voltam quando todos soltarem.
+
+### Ferramentas
+- `ToolUser` cuida de tempo, animação, som, energia e trava. O que cada ferramenta faz fica em um `ToolAction`: `TillAction`, `WaterAction` ou `HarvestAction`.
+- `aim()` escolhe e valida o alvo a cada passo de física, para o indicador, e de novo no impacto. `apply()` só roda com alvo válido.
+- Melhorias futuras: outro `ToolData` com `tier`, `power`, `reach` e folhas de ferro ou ouro, que já existem nos assets.
+- As folhas laterais das ferramentas apontam para a esquerda, ao contrário das do personagem.
+
+### Terreno e coletáveis
+- `FarmField` (nó `Field`) guarda terra preparada e regada em duas camadas de tiles. Para arar, exige zona, dado `tillable` no tile e célula sem objetos.
+- `Harvestable` torna coletável o objeto pai e define ferramenta, resistência, item e sobra.
+- `WorldManager` guarda `capture_state()` de cada mapa ao sair e o devolve ao voltar.
+
+### Energia
+`PlayerEnergy` começa desligado, porque ainda não há como recuperar energia. Ligado, cobra `energy_cost` só de ações com efeito e impede o uso sem saldo.
+
+### Camada de física
+5 ferramentas: coletáveis e zonas de plantio.

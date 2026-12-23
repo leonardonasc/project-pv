@@ -50,3 +50,19 @@ Decisões técnicas reversíveis:
 - A arte lateral do personagem olha para a direita; só a esquerda é espelhada. Uma inversão feita durante esta fase foi desfeita após o teste do usuário.
 - Passos: o pacote WASD Sound substitui o Walrus em grama, terra, madeira, pedra e chão de mata, com seis amostras por superfície para andar e seis para correr. O tapete segue com o Walrus, porque o WASD não tem equivalente.
 - Fazenda antiga (`farm_reference.tscn` e recursos exclusivos) removida com autorização do usuário.
+
+## Fases 06 e 07 (2026-12-23)
+Decisões do usuário:
+- A Fase 06 passa a ser inventário e hotbar; a Fase 07, ferramentas. Os mapas antes numerados assim aguardam nova ordem.
+- Enxada, regador, machado, picareta e foice são as ferramentas iniciais.
+- Sem calendário, crescimento de plantas, criaturas, combate ou balanceamento definitivo.
+
+Decisões técnicas reversíveis:
+- A roda do mouse troca o slot da hotbar; o zoom passa a exigir Ctrl.
+- A hotbar é uma vista dos primeiros slots da mochila, sem dados próprios.
+- As ferramentas miram pela direção do personagem, nunca pelo mouse.
+- Um objeto só é coletável se tiver o nó `Harvestable`; o resto é decoração.
+- Com o inventário cheio, árvore ou pedra não é destruída.
+- Golpe sem alvo mostra a animação, mas não gasta energia nem faz som.
+- Mapas visitados guardam as mudanças durante a sessão; sem isso, entrar na casa desfaria o trabalho na fazenda.
+- "Madeira" e "Pedra" foram criadas como materiais mínimos para machado e picareta terem resultado. Aprovadas pelo usuário; o balanceamento segue provisório.

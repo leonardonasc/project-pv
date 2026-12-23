@@ -1,6 +1,6 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://cm1kjrxfi3jrj"]
 
-[ext_resource type="Texture2D" path="res://assets/environments/tilesets/bloomseed/grass_tileset.png" id="1_jtd72"]
+[ext_resource type="Texture2D" uid="uid://6ddgux83r32q" path="res://assets/environments/tilesets/bloomseed/grass_tileset.png" id="1_jtd72"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i4ylh"]
 texture = ExtResource("1_jtd72")
@@ -17,6 +17,7 @@ texture = ExtResource("1_jtd72")
 1:1/0/terrains_peering_bit/top_side = 0
 1:1/0/terrains_peering_bit/top_right_corner = 0
 1:1/0/custom_data_0 = "grass"
+1:1/0/custom_data_1 = true
 1:0/0 = 0
 1:0/0/terrain_set = 0
 1:0/0/terrain = 0
@@ -29,6 +30,7 @@ texture = ExtResource("1_jtd72")
 1:0/0/terrains_peering_bit/top_side = 0
 1:0/0/terrains_peering_bit/top_right_corner = 0
 1:0/0/custom_data_0 = "grass"
+1:0/0/custom_data_1 = true
 0:1/0 = 0
 0:1/0/terrain_set = 0
 0:1/0/terrain = 0
@@ -41,6 +43,7 @@ texture = ExtResource("1_jtd72")
 0:1/0/terrains_peering_bit/top_side = 0
 0:1/0/terrains_peering_bit/top_right_corner = 0
 0:1/0/custom_data_0 = "grass"
+0:1/0/custom_data_1 = true
 5:0/0 = 0
 5:0/0/terrain_set = 0
 5:0/0/terrain = 0
@@ -54,6 +57,7 @@ texture = ExtResource("1_jtd72")
 5:0/0/terrains_peering_bit/top_side = 0
 5:0/0/terrains_peering_bit/top_right_corner = 0
 5:0/0/custom_data_0 = "grass"
+5:0/0/custom_data_1 = true
 6:0/0 = 0
 6:0/0/terrain_set = 0
 6:0/0/terrain = 0
@@ -66,6 +70,7 @@ texture = ExtResource("1_jtd72")
 6:0/0/terrains_peering_bit/top_side = 0
 6:0/0/terrains_peering_bit/top_right_corner = 0
 6:0/0/custom_data_0 = "grass"
+6:0/0/custom_data_1 = true
 5:1/0 = 0
 5:1/0/terrain_set = 0
 5:1/0/terrain = 0
@@ -79,6 +84,7 @@ texture = ExtResource("1_jtd72")
 5:1/0/terrains_peering_bit/top_side = 0
 5:1/0/terrains_peering_bit/top_right_corner = 0
 5:1/0/custom_data_0 = "grass"
+5:1/0/custom_data_1 = true
 6:1/0 = 0
 6:1/0/terrain_set = 0
 6:1/0/terrain = 0
@@ -92,6 +98,7 @@ texture = ExtResource("1_jtd72")
 6:1/0/terrains_peering_bit/top_side = 0
 6:1/0/terrains_peering_bit/top_right_corner = 0
 6:1/0/custom_data_0 = "grass"
+6:1/0/custom_data_1 = true
 8:0/next_alternative_id = 5
 8:0/0 = 0
 8:0/0/terrain_set = 0
@@ -1254,4 +1261,6 @@ terrain_set_1/terrain_1/name = "Abertura"
 terrain_set_1/terrain_1/color = Color(0.60784316, 0.9098039, 0.65882355, 1)
 custom_data_layer_0/name = "surface"
 custom_data_layer_0/type = 4
+custom_data_layer_1/name = "tillable"
+custom_data_layer_1/type = 1
 sources/0 = SubResource("TileSetAtlasSource_i4ylh")

@@ -3,8 +3,13 @@
 [ext_resource type="Script" path="res://scripts/items/item_data.gd" id="1_6ws1e"]
 [ext_resource type="Resource" path="res://resources/items/materials/wood.tres" id="2_r7w78"]
 [ext_resource type="Resource" path="res://resources/items/materials/stone.tres" id="3_3cs5a"]
+[ext_resource type="Resource" path="res://resources/items/tools/hoe.tres" id="4_nl7pa"]
+[ext_resource type="Resource" path="res://resources/items/tools/watering_can.tres" id="5_0g5aw"]
+[ext_resource type="Resource" path="res://resources/items/tools/axe.tres" id="6_tgliy"]
+[ext_resource type="Resource" path="res://resources/items/tools/pickaxe.tres" id="7_0mf5m"]
+[ext_resource type="Resource" path="res://resources/items/tools/sickle.tres" id="8_mjtix"]
 [ext_resource type="Script" path="res://scripts/items/item_catalog.gd" id="9_2q2c6"]
 
 [resource]
 script = ExtResource("9_2q2c6")
-items = Array[ExtResource("1_6ws1e")]([ExtResource("2_r7w78"), ExtResource("3_3cs5a")])
+items = Array[ExtResource("1_6ws1e")]([ExtResource("2_r7w78"), ExtResource("3_3cs5a"), ExtResource("4_nl7pa"), ExtResource("5_0g5aw"), ExtResource("6_tgliy"), ExtResource("7_0mf5m"), ExtResource("8_mjtix")])

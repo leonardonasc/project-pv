@@ -1,6 +1,6 @@
 extends SceneTree
 
-var CATALOG: ItemCatalog = preload("res://resources/items/item_catalog.tres").duplicate()
+const CATALOG := preload("res://resources/items/item_catalog.tres")
 
 var checks := 0
 var failures: Array[String] = []
@@ -12,14 +12,7 @@ var hoe: ItemData
 func _initialize() -> void:
 	wood = CATALOG.find(&"wood")
 	stone = CATALOG.find(&"stone")
-	# Stands in for any item that does not stack.
-	hoe = ItemData.new()
-	hoe.id = &"hoe"
-	hoe.display_name = "Enxada"
-	hoe.description = "Item de teste."
-	hoe.icon = wood.icon
-	hoe.max_stack = 1
-	CATALOG.items = CATALOG.items + ([hoe] as Array[ItemData])
+	hoe = CATALOG.find(&"hoe")
 	_check_catalog()
 	_check_add_and_remove()
 	_check_move()

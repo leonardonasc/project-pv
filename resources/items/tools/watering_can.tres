@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="ToolData" format=3 uid="uid://cjtghe8c3if0g"]
+
+[ext_resource type="Script" uid="uid://fen8oqowamoo" path="res://scripts/tools/water_action.gd" id="1_va5ec"]
+[ext_resource type="Texture2D" uid="uid://edxnp37u3yxd" path="res://assets/ui/icons/equipment/tool_icons.png" id="2_p5mjc"]
+[ext_resource type="AudioStream" uid="uid://tvpcr3lhmnhs" path="res://assets/audio/sfx/footsteps/walrus_sound_queen/puddle_walk_01.wav" id="3_u5ry6"]
+[ext_resource type="Script" uid="uid://cb1vreemhjiqq" path="res://scripts/tools/tool_data.gd" id="4_v28tv"]
+[ext_resource type="Texture2D" uid="uid://m2v3kji32wf2" path="res://assets/equipment/tools/watering_can/watering_can_wood_down.png" id="5_yvvxm"]
+[ext_resource type="Texture2D" uid="uid://b01ewl1sjd1yd" path="res://assets/equipment/tools/watering_can/watering_can_wood_side.png" id="6_xk2qr"]
+[ext_resource type="Texture2D" uid="uid://bqjs0gvnmcy2e" path="res://assets/equipment/tools/watering_can/watering_can_wood_up.png" id="7_g8hyo"]
+
+[sub_resource type="Resource" id="Resource_pk6vp"]
+script = ExtResource("1_va5ec")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rawm7"]
+atlas = ExtResource("2_p5mjc")
+region = Rect2(96, 48, 16, 16)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_y3e8l"]
+random_pitch = 1.06
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("3_u5ry6")
+
+[resource]
+script = ExtResource("4_v28tv")
+action = SubResource("Resource_pk6vp")
+sheet_down = ExtResource("5_yvvxm")
+sheet_side = ExtResource("6_xk2qr")
+offset_up = Vector2(-1, -8)
+sheet_up = ExtResource("7_g8hyo")
+impact_sound = SubResource("AudioStreamRandomizer_y3e8l")
+id = &"watering_can"
+display_name = "Regador"
+description = "Rega a terra preparada."
+icon = SubResource("AtlasTexture_rawm7")
+category = 0
+max_stack = 1

@@ -11,6 +11,7 @@ Cada fase exige autorização independente e aprovação antes de avançar.
 | 04 | Fazenda — concluída e aprovada | Propriedade compacta de 40x30 tiles (640x480 px), com casa, rio, lagoa, trilhas, mata e acessos preparados; editável no Godot sem scripts; F5 inicia na fazenda. |
 | 05 | Casa, transições e áudio — concluída; visual e jogabilidade aprovados, com correções de orientação e áudio aplicadas | Interior de ambiente único editável, com cama e baú preparados para interação; transição animada reutilizável entre fazenda e casa; passos por superfície em bus próprio. |
 | 06 | Inventário e hotbar — concluída e aprovada | Itens como recursos, mochila de 24 slots, hotbar de 8 slots sobre a mesma mochila, arrastar, dividir e empilhar. |
+| 07 | Ferramentas — concluída e aprovada | Enxada, regador, machado, picareta e foice; terra preparada e regada; coletáveis configuráveis; integração de energia desligada. |
 | A definir | Caminho rural | Trilha conforme WORLD_DESIGN.md, conecta fazenda e vila. |
 | A definir | Vilarejo | Praça, rio, pavimentação e arquitetura aprovadas; sem serviços inventados. |
 | A definir | Campos silvestres | Região grande conforme WORLD_DESIGN.md, múltiplos acessos previamente validados. |

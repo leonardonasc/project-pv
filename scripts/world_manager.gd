@@ -10,6 +10,8 @@ const LOCK := &"map_change"
 
 var _changing := false
 var transition_count := 0
+# Estado dos mapas já visitados, por map_id. Dura só enquanto o jogo está aberto.
+var _map_states: Dictionary = {}
 ## Registra trocas de mapa e saltos inesperados do jogador ou da câmera.
 ## Desligado por padrão; ligue só para investigar um problema.
 var diagnostics_enabled := false:
@@ -90,12 +92,15 @@ func _swap_map(scene: PackedScene, entry: StringName, player: PlayerController) 
 	var source := get_tree().current_scene
 	var source_id: StringName = (source as WorldMap).map_id if source is WorldMap else &"none"
 	var source_position := player.global_position
+	if source is WorldMap:
+		_map_states[source_id] = source.capture_state()
 	var placeholder := destination.find_player()
 	if placeholder != null:
 		destination.remove_child(placeholder)
 		placeholder.free()
 	player.get_parent().remove_child(player)
 	get_tree().root.add_child(destination)
+	destination.restore_state(_map_states.get(destination.map_id, {}))
 	destination.add_child(player)
 	destination.place_player(player, entry)
 	player.camera.reset_smoothing()

@@ -7,7 +7,16 @@
 [ext_resource type="Resource" path="res://resources/audio/footstep_library.tres" id="4_library"]
 
 [ext_resource type="Script" path="res://scripts/items/player_inventory.gd" id="5_inventory"]
+[ext_resource type="Script" path="res://scripts/player_energy.gd" id="6_energy"]
+[ext_resource type="Script" path="res://scripts/tools/tool_user.gd" id="7_tool_user"]
+[ext_resource type="Script" path="res://scripts/tools/target_indicator.gd" id="8_indicator"]
 [ext_resource type="PackedScene" path="res://scenes/ui/player_hud.tscn" id="9_hud"]
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="10_item"]
+[ext_resource type="Resource" path="res://resources/items/tools/hoe.tres" id="11_hoe"]
+[ext_resource type="Resource" path="res://resources/items/tools/watering_can.tres" id="12_watering_can"]
+[ext_resource type="Resource" path="res://resources/items/tools/axe.tres" id="13_axe"]
+[ext_resource type="Resource" path="res://resources/items/tools/pickaxe.tres" id="14_pickaxe"]
+[ext_resource type="Resource" path="res://resources/items/tools/sickle.tres" id="15_sickle"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
 size = Vector2(12, 4)
@@ -40,5 +49,25 @@ library = ExtResource("4_library")
 
 [node name="Inventory" type="Node" parent="."]
 script = ExtResource("5_inventory")
+starting_items = Array[ExtResource("10_item")]([ExtResource("11_hoe"), ExtResource("12_watering_can"), ExtResource("13_axe"), ExtResource("14_pickaxe"), ExtResource("15_sickle")])
+
+[node name="Energy" type="Node" parent="."]
+script = ExtResource("6_energy")
+
+[node name="ToolUser" type="Node2D" parent="."]
+script = ExtResource("7_tool_user")
+
+[node name="ToolSprite" type="Sprite2D" parent="ToolUser"]
+visible = false
+texture_filter = 1
+position = Vector2(0, -10)
+
+[node name="Indicator" type="Node2D" parent="ToolUser"]
+z_index = 1
+script = ExtResource("8_indicator")
+
+[node name="ImpactSound" type="AudioStreamPlayer" parent="ToolUser"]
+volume_db = -8.0
+bus = &"SFX"
 
 [node name="Hud" parent="." instance=ExtResource("9_hud")]

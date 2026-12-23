@@ -1,6 +1,6 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://c5mlgkcqjck54"]
 
-[ext_resource type="Texture2D" path="res://assets/environments/props/static/tiny_farm_rpg/fence_s_copiar.png" id="1_cuxgk"]
+[ext_resource type="Texture2D" uid="uid://dx314y1a2twlp" path="res://assets/environments/props/static/tiny_farm_rpg/fence_s_copiar.png" id="1_cuxgk"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_aq8gb"]
 texture = ExtResource("1_cuxgk")

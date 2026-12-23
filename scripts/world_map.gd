@@ -19,6 +19,8 @@ const SURFACE_ZONE_MASK := 1 << 3
 
 # Camadas de tiles com superfície, da mais alta para a mais baixa.
 var _surface_layers: Array[TileMapLayer] = []
+# Caminhos dos coletáveis já retirados deste mapa.
+var _harvested: Array[NodePath] = []
 
 
 func _ready() -> void:
@@ -54,11 +56,43 @@ func surface_at(point: Vector2) -> StringName:
 	for hit in get_world_2d().direct_space_state.intersect_point(query):
 		if hit.collider is SurfaceZone:
 			return hit.collider.surface
+	var tile := ground_tile_at(point)
+	return StringName(tile.get_custom_data(SURFACE_DATA)) if tile != null else &""
+
+
+## Tile de chão visível em um ponto: o mais alto com o dado "surface" preenchido.
+func ground_tile_at(point: Vector2) -> TileData:
 	for layer in _surface_layers:
 		var tile := layer.get_cell_tile_data(layer.local_to_map(layer.to_local(point)))
 		if tile != null and tile.get_custom_data(SURFACE_DATA) != "":
-			return StringName(tile.get_custom_data(SURFACE_DATA))
-	return &""
+			return tile
+	return null
+
+
+## Terra cultivável do mapa, se houver.
+func find_field() -> FarmField:
+	return get_node_or_null("Field") as FarmField
+
+
+func record_harvest(harvestable: Harvestable) -> void:
+	_harvested.append(get_path_to(harvestable))
+
+
+## O que o jogador mudou neste mapa desde que ele foi criado.
+func capture_state() -> Dictionary:
+	var field := find_field()
+	return {"harvested": _harvested.duplicate(), "field": field.save_state() if field != null else {}}
+
+
+func restore_state(state: Dictionary) -> void:
+	for path: NodePath in state.get("harvested", []):
+		var harvestable := get_node_or_null(path) as Harvestable
+		if harvestable != null:
+			_harvested.append(path)
+			harvestable.remove_from_map()
+	var field := find_field()
+	if field != null and state.has("field"):
+		field.load_state(state.field)
 
 
 ## Posição local de um ponto de chegada: um Marker2D dentro de EntryPoints com o
