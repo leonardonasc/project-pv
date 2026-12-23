@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemCatalog" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="1_6ws1e"]
+[ext_resource type="Resource" path="res://resources/items/materials/wood.tres" id="2_r7w78"]
+[ext_resource type="Resource" path="res://resources/items/materials/stone.tres" id="3_3cs5a"]
+[ext_resource type="Script" path="res://scripts/items/item_catalog.gd" id="9_2q2c6"]
+
+[resource]
+script = ExtResource("9_2q2c6")
+items = Array[ExtResource("1_6ws1e")]([ExtResource("2_r7w78"), ExtResource("3_3cs5a")])

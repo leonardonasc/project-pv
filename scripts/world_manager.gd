@@ -6,6 +6,7 @@ signal map_change_started
 signal map_change_finished
 
 const TELEPORT_DIAGNOSTIC_THRESHOLD := 64.0
+const LOCK := &"map_change"
 
 var _changing := false
 var transition_count := 0
@@ -68,7 +69,7 @@ func request_map_change(scene_path: String, entry: StringName, player: PlayerCon
 		push_error("Passagem aponta para uma cena inexistente: " + scene_path)
 		return
 	_changing = true
-	player.controls_locked = true
+	player.set_lock(LOCK, true)
 	map_change_started.emit()
 	ResourceLoader.load_threaded_request(scene_path, "PackedScene")
 	# A troca nunca pode acontecer dentro do callback de física que a pediu.
@@ -76,7 +77,7 @@ func request_map_change(scene_path: String, entry: StringName, player: PlayerCon
 	await screen_transition.cover()
 	_swap_map(ResourceLoader.load_threaded_get(scene_path) as PackedScene, entry, player)
 	await screen_transition.reveal()
-	player.controls_locked = false
+	player.set_lock(LOCK, false)
 	_changing = false
 	map_change_finished.emit()
 

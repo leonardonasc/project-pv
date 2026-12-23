@@ -161,6 +161,8 @@ func _check(condition: bool, message: String) -> void:
 
 
 func _finish() -> void:
+	# Lets the audio server release the last footstep before quitting.
+	await create_timer(0.2).timeout
 	if failures.is_empty():
 		print("PASS: world tests (" + str(checks) + " checks)")
 		quit(0)

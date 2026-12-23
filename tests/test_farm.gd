@@ -204,7 +204,8 @@ func _check_input_regressions(player: PlayerController) -> void:
 func _describe(node: Node) -> Array:
 	var result := []
 	for child in node.find_children("*", "Node2D", true, false):
-		if child.name != "Player" and not (child.get_parent() is PlayerController):
+		var player := node.get_node("Player")
+		if child != player and not player.is_ancestor_of(child):
 			result.append([node.get_path_to(child), child.transform])
 	return result
 

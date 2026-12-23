@@ -6,6 +6,9 @@
 [ext_resource type="Script" path="res://scripts/audio/footsteps.gd" id="3_footsteps"]
 [ext_resource type="Resource" path="res://resources/audio/footstep_library.tres" id="4_library"]
 
+[ext_resource type="Script" path="res://scripts/items/player_inventory.gd" id="5_inventory"]
+[ext_resource type="PackedScene" path="res://scenes/ui/player_hud.tscn" id="9_hud"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
 size = Vector2(12, 4)
 
@@ -34,3 +37,8 @@ volume_db = -8.0
 bus = &"SFX"
 script = ExtResource("3_footsteps")
 library = ExtResource("4_library")
+
+[node name="Inventory" type="Node" parent="."]
+script = ExtResource("5_inventory")
+
+[node name="Hud" parent="." instance=ExtResource("9_hud")]

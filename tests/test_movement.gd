@@ -115,6 +115,7 @@ func _run() -> void:
 	var wheel_event := InputEventMouseButton.new()
 	wheel_event.button_index = MOUSE_BUTTON_WHEEL_UP
 	wheel_event.pressed = true
+	wheel_event.ctrl_pressed = true
 	player._unhandled_input(wheel_event)
 	_check(is_equal_approx(player.camera.zoom.x, player.minimum_camera_zoom + player.camera_zoom_step), "mouse wheel changes camera zoom")
 	_check(player.sprite.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "nearest filtering remains enabled during zoom changes")

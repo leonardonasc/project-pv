@@ -1,0 +1,28 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="Texture2D" path="res://resources/ui/panel.png" id="1_5h5mt"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d65nk"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+texture = ExtResource("1_5h5mt")
+texture_margin_left = 18.0
+texture_margin_top = 18.0
+texture_margin_right = 18.0
+texture_margin_bottom = 18.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bprtt"]
+
+[resource]
+HeaderLabel/base_type = &"Label"
+HeaderLabel/colors/font_color = Color(1, 0.81960785, 0.4, 1)
+HeaderLabel/font_sizes/font_size = 22
+HintLabel/base_type = &"Label"
+HintLabel/colors/font_color = Color(0.8784314, 0.6392157, 0.4862745, 1)
+HintLabel/font_sizes/font_size = 14
+Label/colors/font_color = Color(0.9843137, 0.8392157, 0.627451, 1)
+Label/font_sizes/font_size = 16
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_d65nk")
+TooltipPanel/styles/panel = SubResource("StyleBoxEmpty_bprtt")

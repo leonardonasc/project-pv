@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c1j0h2d58amh"]
+
+[ext_resource type="Texture2D" uid="uid://kgj8udadksxv" path="res://assets/environments/props/static/bloomseed/rocks.png" id="1_h6ory"]
+[ext_resource type="Script" uid="uid://cw2aj3im3hyuf" path="res://scripts/items/item_data.gd" id="2_w240a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_faoq6"]
+atlas = ExtResource("1_h6ory")
+region = Rect2(32, 19, 16, 11)
+
+[resource]
+script = ExtResource("2_w240a")
+id = &"stone"
+display_name = "Pedra"
+description = "Obtida ao quebrar pedras."
+icon = SubResource("AtlasTexture_faoq6")

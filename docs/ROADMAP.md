@@ -10,10 +10,11 @@ Cada fase exige autorização independente e aprovação antes de avançar.
 | 03 | Tilesets e sistema de mapas — concluída | Infraestrutura reutilizável de mapas, camadas e atlas 16×16, colisões e Y-sort, câmera por mapa, passagens e transições instantâneas; dois mapas demonstrativos. Validação manual integral aprovada. |
 | 04 | Fazenda — concluída e aprovada | Propriedade compacta de 40x30 tiles (640x480 px), com casa, rio, lagoa, trilhas, mata e acessos preparados; editável no Godot sem scripts; F5 inicia na fazenda. |
 | 05 | Casa, transições e áudio — concluída; visual e jogabilidade aprovados, com correções de orientação e áudio aplicadas | Interior de ambiente único editável, com cama e baú preparados para interação; transição animada reutilizável entre fazenda e casa; passos por superfície em bus próprio. |
-| 06 | Caminho rural | Trilha conforme WORLD_DESIGN.md, conecta fazenda e vila. |
-| 07 | Vilarejo | Praça, rio, pavimentação e arquitetura aprovadas; sem serviços inventados. |
-| 08 | Campos silvestres | Região grande conforme WORLD_DESIGN.md, múltiplos acessos previamente validados. |
-| 09 | Integração | Percurso pelos seis mapas (contando andares separadamente), teste de colisões e transições, exportação Windows. |
+| 06 | Inventário e hotbar — concluída e aprovada | Itens como recursos, mochila de 24 slots, hotbar de 8 slots sobre a mesma mochila, arrastar, dividir e empilhar. |
+| A definir | Caminho rural | Trilha conforme WORLD_DESIGN.md, conecta fazenda e vila. |
+| A definir | Vilarejo | Praça, rio, pavimentação e arquitetura aprovadas; sem serviços inventados. |
+| A definir | Campos silvestres | Região grande conforme WORLD_DESIGN.md, múltiplos acessos previamente validados. |
+| A definir | Integração | Percurso pelos seis mapas (contando andares separadamente), teste de colisões e transições, exportação Windows. |
 
 ## Fase 00 — autorização inicial sugerida
 Apenas organização e cena vazia de teste. Não criar gameplay, arte definitiva ou funcionalidades futuras. Se Godot não estiver acessível via terminal, informar e pedir teste manual F5; não alegar execução. Não instalar ferramentas ou realizar operações remotas sem aprovação. Relatar git status e arquivos alterados.
@@ -25,11 +26,11 @@ Priorizar desenvolvimento funcional com assets gratuitos já organizados pelo us
 A implementação e a validação manual foram aprovadas. Os dois mapas permanecem cenários demonstrativos da infraestrutura, sem substituir os cenários definitivos. Os testes automatizados mantidos somam 57 verificações de movimentação e 51 de mapas. A próxima fase exige autorização independente.
 
 ## Prioridade atual (2026-12-23)
-Desenvolver um ciclo de vida rural jogável na fazenda. Sistemas de criaturas e combate não devem ser iniciados. A ordem das próximas fases (06 em diante) deve ser revista com o usuário à luz dessa prioridade.
+Desenvolver um ciclo de vida rural jogável na fazenda. Sistemas de criaturas e combate não devem ser iniciados. As fases 06 e 07 passaram a ser inventário e ferramentas; os mapas antes numerados de 06 a 09 aguardam nova ordem. A Fase 08 não está definida nem autorizada.
 
 ## Direção futura registrada, sem fase definida
 Ideias do usuário; nenhuma está implementada nem autorizada.
-- Ciclo rural: energia, ferramentas, agricultura, inventário e armazenamento.
+- Ciclo rural: energia, agricultura (plantio e crescimento) e armazenamento em baú.
 - Quatro estações, com regras próprias de cultivo, disponibilidade de recursos e mudanças ambientais.
 - Expansão progressiva da casa.
 - Árvores frutíferas que fornecem materiais para fabricar cápsulas de captura.

@@ -27,9 +27,13 @@ var animation_state: String = "idle"
 var held_directions: Array[Dictionary] = []
 ## Direção pedida neste passo de física; zero quando parado ou travado.
 var move_direction := Vector2.ZERO
-## Trava movimento e zoom. As teclas seguem registradas, então soltar uma tecla
-## durante a trava não deixa o personagem andando depois.
-var controls_locked := false
+## Verdadeiro enquanto algum sistema travar movimento, zoom e ferramentas. As teclas
+## seguem registradas, então soltar uma tecla durante a trava não deixa o
+## personagem andando depois.
+var controls_locked: bool:
+	get:
+		return not _locks.is_empty()
+var _locks: Dictionary = {}
 var _map_minimum_zoom := 0.0
 var _chosen_zoom := 0.0
 
@@ -57,7 +61,8 @@ func _physics_process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed and not controls_locked:
+	# Sem Ctrl a roda troca o item da hotbar.
+	if event is InputEventMouseButton and event.pressed and event.ctrl_pressed and not controls_locked:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			adjust_camera_zoom(1)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
@@ -115,6 +120,15 @@ func set_facing_from_direction(direction: Vector2) -> void:
 		facing_index = 3 if direction.y < 0.0 else 0
 	else:
 		facing_index = 1 if direction.x < 0.0 else 2
+
+
+## Trava ou destrava os controles em nome de um sistema. Eles só voltam quando
+## todos os sistemas soltarem a própria trava.
+func set_lock(source: StringName, locked: bool) -> void:
+	if locked:
+		_locks[source] = true
+	else:
+		_locks.erase(source)
 
 
 ## Vira o personagem parado para uma direção (mesmos índices de facing_index).

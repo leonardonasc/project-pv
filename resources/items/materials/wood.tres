@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dqk5cmp13ppw3"]
+
+[ext_resource type="Texture2D" uid="uid://qbel4pcqrq5y" path="res://assets/environments/props/static/bloomseed/wood.png" id="1_24xix"]
+[ext_resource type="Script" uid="uid://cw2aj3im3hyuf" path="res://scripts/items/item_data.gd" id="2_pynu4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4c7g7"]
+atlas = ExtResource("1_24xix")
+region = Rect2(16, 18, 16, 12)
+
+[resource]
+script = ExtResource("2_pynu4")
+id = &"wood"
+display_name = "Madeira"
+description = "Obtida ao derrubar árvores."
+icon = SubResource("AtlasTexture_4c7g7")
