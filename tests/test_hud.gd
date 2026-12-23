@@ -20,6 +20,7 @@ func _run() -> void:
 	player = farm.find_player()
 	inventory = player.get_node("Inventory")
 	hud = player.get_node("Hud")
+	inventory.bag.remove(&"potato_seeds", 5)
 	await _wait(2)
 	_check(inventory.bag.capacity == 24 and hud.inventory_slots.size() == 24 and hud.hotbar_slots.size() == 8, "24 slots in the inventory and 8 in the hotbar")
 	_check(_ids().slice(0, 5) == [&"hoe", &"watering_can", &"axe", &"pickaxe", &"sickle"], "the player starts with the five tools")

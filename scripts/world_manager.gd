@@ -10,8 +10,8 @@ const LOCK := &"map_change"
 
 var _changing := false
 var transition_count := 0
-# Estado dos mapas já visitados, por map_id. Dura só enquanto o jogo está aberto.
-var _map_states: Dictionary = {}
+## Estado dos mapas já visitados, por map_id. GameSession o grava no save.
+var map_states: Dictionary = {}
 ## Registra trocas de mapa e saltos inesperados do jogador ou da câmera.
 ## Desligado por padrão; ligue só para investigar um problema.
 var diagnostics_enabled := false:
@@ -63,8 +63,9 @@ func is_changing_map() -> bool:
 	return _changing
 
 
-## Pedidos feitos durante uma troca são ignorados.
-func request_map_change(scene_path: String, entry: StringName, player: PlayerController) -> void:
+## Pedidos feitos durante uma troca são ignorados. while_covered roda com a tela
+## coberta, quando todos os mapas são só estado guardado em map_states.
+func request_map_change(scene_path: String, entry: StringName, player: PlayerController, while_covered := Callable()) -> void:
 	if _changing or player == null:
 		return
 	if not ResourceLoader.exists(scene_path, "PackedScene"):
@@ -77,14 +78,30 @@ func request_map_change(scene_path: String, entry: StringName, player: PlayerCon
 	# A troca nunca pode acontecer dentro do callback de física que a pediu.
 	await get_tree().process_frame
 	await screen_transition.cover()
-	_swap_map(ResourceLoader.load_threaded_get(scene_path) as PackedScene, entry, player)
+	_swap_map(ResourceLoader.load_threaded_get(scene_path) as PackedScene, entry, player, while_covered)
 	await screen_transition.reveal()
 	player.set_lock(LOCK, false)
 	_changing = false
 	map_change_finished.emit()
 
 
-func _swap_map(scene: PackedScene, entry: StringName, player: PlayerController) -> void:
+## Abre o primeiro mapa da partida, sem animação, no lugar da cena atual.
+func open_first_map(scene_path: String, entry: StringName, appearance: PlayerVisualProfile = null) -> PlayerController:
+	var map := (load(scene_path) as PackedScene).instantiate() as WorldMap
+	var player := map.find_player()
+	if appearance != null:
+		player.visual_profile = appearance
+	var previous := get_tree().current_scene
+	get_tree().root.add_child(map)
+	get_tree().current_scene = map
+	map.restore_state(map_states.get(String(map.map_id), {}))
+	map.place_player(player, entry)
+	if previous != null:
+		previous.queue_free()
+	return player
+
+
+func _swap_map(scene: PackedScene, entry: StringName, player: PlayerController, while_covered: Callable) -> void:
 	var destination := scene.instantiate() as WorldMap if scene != null else null
 	if destination == null:
 		push_error("A cena de destino não é um WorldMap.")
@@ -93,14 +110,16 @@ func _swap_map(scene: PackedScene, entry: StringName, player: PlayerController) 
 	var source_id: StringName = (source as WorldMap).map_id if source is WorldMap else &"none"
 	var source_position := player.global_position
 	if source is WorldMap:
-		_map_states[source_id] = source.capture_state()
+		map_states[String(source_id)] = source.capture_state()
+	if while_covered.is_valid():
+		while_covered.call()
 	var placeholder := destination.find_player()
 	if placeholder != null:
 		destination.remove_child(placeholder)
 		placeholder.free()
 	player.get_parent().remove_child(player)
 	get_tree().root.add_child(destination)
-	destination.restore_state(_map_states.get(destination.map_id, {}))
+	destination.restore_state(map_states.get(String(destination.map_id), {}))
 	destination.add_child(player)
 	destination.place_player(player, entry)
 	player.camera.reset_smoothing()

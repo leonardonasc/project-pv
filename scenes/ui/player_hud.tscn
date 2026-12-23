@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" path="res://scripts/ui/player_hud.gd" id="1_hud"]
 [ext_resource type="Theme" path="res://resources/ui/pokevalley_theme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://scripts/ui/status_panel.gd" id="3_status"]
+[ext_resource type="Script" path="res://scripts/ui/energy_bar.gd" id="4_energy"]
+[ext_resource type="Script" path="res://scripts/ui/notice_feed.gd" id="5_feed"]
+[ext_resource type="Script" path="res://scripts/ui/confirm_dialog.gd" id="6_dialog"]
 
 [node name="Hud" type="CanvasLayer"]
 layer = 10
@@ -15,6 +19,101 @@ anchor_bottom = 1.0
 mouse_filter = 2
 theme = ExtResource("2_theme")
 
+[node name="Status" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -12.0
+offset_top = 12.0
+offset_right = -12.0
+grow_horizontal = 0
+theme_type_variation = &"CompactPanel"
+script = ExtResource("3_status")
+
+[node name="Lines" type="VBoxContainer" parent="Root/Status"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Date" type="Label" parent="Root/Status/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="Root/Status/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+horizontal_alignment = 1
+
+[node name="EnergyBar" type="Control" parent="Root/Status/Lines"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 15)
+layout_mode = 2
+script = ExtResource("4_energy")
+
+[node name="Feed" type="Control" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("5_feed")
+
+[node name="Pickups" type="VBoxContainer" parent="Root/Feed"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -16.0
+offset_bottom = -16.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Center" type="VBoxContainer" parent="Root/Feed"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -130.0
+offset_bottom = -130.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Notice" type="Label" parent="Root/Feed/Center"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NoticeLabel"
+horizontal_alignment = 1
+
+[node name="Prompt" type="PanelContainer" parent="Root/Feed/Center"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_type_variation = &"CompactPanel"
+
+[node name="Line" type="HBoxContainer" parent="Root/Feed/Center/Prompt"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Key" type="Label" parent="Root/Feed/Center/Prompt/Line"]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "E"
+
+[node name="PromptText" type="Label" parent="Root/Feed/Center/Prompt/Line"]
+unique_name_in_owner = true
+layout_mode = 2
+
 [node name="Shade" type="ColorRect" parent="Root"]
 unique_name_in_owner = true
 visible = false
@@ -25,6 +124,7 @@ anchor_bottom = 1.0
 color = Color(0.08, 0.03, 0.07, 0.4)
 
 [node name="Hotbar" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -50,14 +150,37 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_top = -40.0
-offset_bottom = -40.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Content" type="VBoxContainer" parent="Root/InventoryWindow"]
 layout_mode = 2
 theme_override_constants/separation = 9
+
+[node name="Storage" type="VBoxContainer" parent="Root/InventoryWindow/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="StorageTitle" type="Label" parent="Root/InventoryWindow/Content/Storage"]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "Baú"
+horizontal_alignment = 1
+
+[node name="StorageSlots" type="GridContainer" parent="Root/InventoryWindow/Content/Storage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 3
+theme_override_constants/v_separation = 3
+columns = 8
+
+[node name="StorageHint" type="Label" parent="Root/InventoryWindow/Content/Storage"]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "Clique duplo passa a pilha para o outro lado  •  E ou Esc fecha"
+horizontal_alignment = 1
 
 [node name="Title" type="Label" parent="Root/InventoryWindow/Content"]
 layout_mode = 2
@@ -77,3 +200,54 @@ layout_mode = 2
 theme_type_variation = &"HintLabel"
 text = "Arraste para mover  •  Shift + arrastar leva metade  •  Botão direito divide"
 horizontal_alignment = 1
+
+[node name="Dialog" type="Control" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("6_dialog")
+
+[node name="Shade" type="ColorRect" parent="Root/Dialog"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.08, 0.03, 0.07, 0.4)
+
+[node name="Panel" type="PanelContainer" parent="Root/Dialog"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="Root/Dialog/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Question" type="Label" parent="Root/Dialog/Panel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Root/Dialog/Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Accept" type="Button" parent="Root/Dialog/Panel/Content/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+
+[node name="Cancel" type="Button" parent="Root/Dialog/Panel/Content/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2

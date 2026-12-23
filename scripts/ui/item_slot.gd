@@ -4,6 +4,8 @@ class_name ItemSlot
 ## itens: lê sempre do Inventory que recebeu.
 
 signal pressed(index: int)
+## Clique duplo: passar a pilha para o outro inventário aberto.
+signal transfer_requested(index: int)
 
 const PIXEL := 3
 const SIDE := 20 * PIXEL
@@ -72,6 +74,8 @@ func _gui_input(event: InputEvent) -> void:
 		return
 	if click.button_index == MOUSE_BUTTON_LEFT:
 		pressed.emit(_index)
+		if click.double_click:
+			transfer_requested.emit(_index)
 	elif click.button_index == MOUSE_BUTTON_RIGHT:
 		_inventory.split(_index)
 

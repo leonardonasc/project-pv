@@ -110,9 +110,10 @@ tile_map_data = PackedByteArray("AAD+//7/AAANAAEAAAD///7/AAANAAEAAAAAAP7/AAANAAE
 tile_set = ExtResource("4_dndyr")
 collision_enabled = false
 
-[node name="Field" type="Node2D" parent="."]
+[node name="Field" type="Node2D" parent="." node_paths=PackedStringArray("plants_parent")]
 z_index = -9
 script = ExtResource("91_field")
+plants_parent = NodePath("../Crops")
 
 [node name="TilledSoil" type="TileMapLayer" parent="Field"]
 tile_set = ExtResource("92_tilled")
@@ -128,6 +129,9 @@ monitoring = false
 [node name="CropArea" type="CollisionShape2D" parent="Field/Zones"]
 position = Vector2(288, 312)
 shape = SubResource("RectangleShape2D_crops")
+
+[node name="Crops" type="Node2D" parent="."]
+y_sort_enabled = true
 
 [node name="Buildings" type="Node2D" parent="." unique_id=858291313]
 y_sort_enabled = true

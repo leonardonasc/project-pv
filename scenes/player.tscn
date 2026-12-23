@@ -18,6 +18,21 @@
 [ext_resource type="Resource" path="res://resources/items/tools/pickaxe.tres" id="14_pickaxe"]
 [ext_resource type="Resource" path="res://resources/items/tools/sickle.tres" id="15_sickle"]
 
+[ext_resource type="Script" path="res://scripts/interactor.gd" id="16_interactor"]
+[ext_resource type="Resource" path="res://resources/items/seeds/potato_seeds.tres" id="17_potato"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/grass_shuffle_01.wav" id="g1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/grass_shuffle_02.wav" id="g2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/grass_shuffle_03.wav" id="g3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/grass_shuffle_04.wav" id="g4"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_harvest"]
+random_pitch = 1.06
+streams_count = 4
+stream_0/stream = ExtResource("g1")
+stream_1/stream = ExtResource("g2")
+stream_2/stream = ExtResource("g3")
+stream_3/stream = ExtResource("g4")
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
 size = Vector2(12, 4)
 
@@ -50,6 +65,9 @@ library = ExtResource("4_library")
 [node name="Inventory" type="Node" parent="."]
 script = ExtResource("5_inventory")
 starting_items = Array[ExtResource("10_item")]([ExtResource("11_hoe"), ExtResource("12_watering_can"), ExtResource("13_axe"), ExtResource("14_pickaxe"), ExtResource("15_sickle")])
+starting_supplies = Dictionary[ExtResource("10_item"), int]({
+ExtResource("17_potato"): 5
+})
 
 [node name="Energy" type="Node" parent="."]
 script = ExtResource("6_energy")
@@ -68,6 +86,14 @@ script = ExtResource("8_indicator")
 
 [node name="ImpactSound" type="AudioStreamPlayer" parent="ToolUser"]
 volume_db = -8.0
+bus = &"SFX"
+
+[node name="Interactor" type="Node2D" parent="."]
+script = ExtResource("16_interactor")
+
+[node name="HarvestSound" type="AudioStreamPlayer" parent="Interactor"]
+stream = SubResource("AudioStreamRandomizer_harvest")
+volume_db = -6.0
 bus = &"SFX"
 
 [node name="Hud" parent="." instance=ExtResource("9_hud")]

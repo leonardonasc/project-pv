@@ -3,9 +3,9 @@ class_name ItemData
 ## Definição de um item. Compartilhada por todas as pilhas dele: nunca guarde
 ## aqui estado de jogo, como quantidade ou desgaste.
 
-enum Category { TOOL, MATERIAL }
+enum Category { TOOL, MATERIAL, PRODUCE, SEED }
 
-const CATEGORY_NAMES := { Category.TOOL: "Ferramenta", Category.MATERIAL: "Material" }
+const CATEGORY_NAMES := { Category.TOOL: "Ferramenta", Category.MATERIAL: "Material", Category.PRODUCE: "Colheita", Category.SEED: "Semente" }
 
 ## Único e definitivo: é o que os saves guardam. Não mude depois de publicado.
 @export var id: StringName

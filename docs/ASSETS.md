@@ -44,3 +44,9 @@ All regions are atlas references; no source PNG was edited or copied.
 - Prepared soil: `environments/tilesets/bloomseed/tilled_ground_tileset.png`. Wood and stone icons reuse `wood.png` and `rocks.png`. Credit **Assets from Bloomseed by Cocophany**.
 - Tool sounds: WASD Sound drop and shuffle samples; the watering can uses the Walrus Sound Queen puddle step.
 - `resources/ui/*.png` (panel, slots, digits) were drawn for this project and are tracked by Git.
+
+## Active Phase 08 resources
+- `items/crops/tiny_farm_rpg/spring_crops.png` (Tiny Farm RPG): growth stages, seed packets and produce for potato, onion and strawberry. The fourth crop on the sheet (white root) is unused.
+- `environments/props/animated/tiny_farm_rpg/chest.png` (Tiny Farm RPG): closed and open chest.
+- WASD Sound samples reused for planting (`dirt_shuffle`), harvesting (`grass_shuffle`) and the chest (`wood_drop`).
+- Status panel, energy bar and buttons are drawn by the project.

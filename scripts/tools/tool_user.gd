@@ -6,10 +6,13 @@ class_name ToolUser
 signal use_started(tool: ToolData)
 ## applied é falso quando o golpe não encontrou alvo válido.
 signal use_finished(tool: ToolData, applied: bool)
+## A ação não pôde ser feita, com o motivo para mostrar ao jogador.
+signal use_refused(reason: String)
 
 const LOCK := &"tool"
 const DIRECTIONS := [Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP]
 const FEET := Vector2(0, -2)
+const NO_ENERGY := "Sem energia. Durma para recuperar."
 
 ## Alvo atual da ferramenta equipada, ou null sem ferramenta.
 var current_aim: ToolAim
@@ -56,7 +59,10 @@ func equipped_tool() -> ToolData:
 ## se os controles estiverem travados ou se faltar energia.
 func try_use() -> bool:
 	var tool := equipped_tool()
-	if tool == null or tool.action == null or is_using() or _player.controls_locked or not _energy.can_spend(tool.energy_cost):
+	if tool == null or tool.action == null or is_using() or _player.controls_locked:
+		return false
+	if not _energy.can_spend(tool.energy_cost):
+		_refuse(NO_ENERGY)
 		return false
 	_tool = tool
 	_elapsed = 0.0
@@ -74,6 +80,10 @@ func map() -> WorldMap:
 
 func field() -> FarmField:
 	return map().find_field()
+
+
+func season_id() -> StringName:
+	return (get_node("/root/GameSession").clock as GameClock).season().id
 
 
 func bag() -> Inventory:
@@ -125,13 +135,23 @@ func _advance(delta: float) -> void:
 func _impact() -> void:
 	var aim := _tool.action.aim(self, _tool)
 	# Só um golpe com efeito gasta energia e faz som.
-	if not aim.valid or not _energy.spend(_tool.energy_cost):
+	if not aim.valid:
+		_refuse(aim.reason)
+		return
+	if not _energy.spend(_tool.energy_cost):
+		_refuse(NO_ENERGY)
 		return
 	_tool.action.apply(self, _tool, aim)
 	_applied = true
 	if _tool.impact_sound != null:
 		_sound.stream = _tool.impact_sound
 		_sound.play()
+
+
+func _refuse(reason: String) -> void:
+	if not reason.is_empty():
+		_indicator.flash_refusal()
+		use_refused.emit(reason)
 
 
 func _update_sprite() -> void:

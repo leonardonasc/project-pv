@@ -66,3 +66,21 @@ Decisões técnicas reversíveis:
 - Golpe sem alvo mostra a animação, mas não gasta energia nem faz som.
 - Mapas visitados guardam as mudanças durante a sessão; sem isso, entrar na casa desfaria o trabalho na fazenda.
 - "Madeira" e "Pedra" foram criadas como materiais mínimos para machado e picareta terem resultado. Aprovadas pelo usuário; o balanceamento segue provisório.
+
+## Fase 08 — primeiro ciclo jogável (2026-12-23)
+Decisões do usuário:
+- Dia das 06:00 à 00:00 em cerca de 15 minutos reais, quatro estações de 14 dias, início na primavera, energia máxima de 100. Valores provisórios.
+- Salvamento automático ao fim de cada dia. Personalização do protagonista segue adiada.
+- Sementes iniciais, sem lojas: parte com o personagem, parte no baú.
+
+Escolhas provisórias, a confirmar:
+- Culturas: batata (5 dias), cebola (6 dias) e morango (7 dias, depois a cada 3). Todas crescem em qualquer estação.
+- Sem rega a planta não cresce, mas não morre. Cada colheita rende uma unidade.
+- Cada uso com efeito de ferramenta gasta 1 de energia; plantar e colher não gastam.
+- À meia-noite o personagem volta para a cama, sem penalidade.
+
+Decisões técnicas reversíveis:
+- O dia só muda em `GameSession.end_day`, com a tela coberta e todos os mapas reduzidos a dados. As plantas crescem nesse ponto e em nenhum outro.
+- O save tem versão e verificação de conteúdo, é gravado em arquivo temporário e guarda a cópia anterior. Arquivos ilegíveis são renomeados, nunca apagados.
+- A cena principal passou a iniciar a partida em casa, em vez de abrir a fazenda.
+- Ao meio-dia a cor do cenário é exatamente a aprovada; a luz só muda no começo da manhã e a partir do fim da tarde.

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CropData" format=3]
+
+[ext_resource type="Script" path="res://scripts/farming/crop_data.gd" id="1_crop"]
+[ext_resource type="Resource" path="res://resources/items/produce/strawberry.tres" id="2_product"]
+[ext_resource type="Texture2D" path="res://assets/items/crops/tiny_farm_rpg/spring_crops.png" id="3_sheet"]
+
+[resource]
+script = ExtResource("1_crop")
+id = &"strawberry"
+display_name = "Morango"
+days_to_mature = 7
+regrow_days = 3
+product = ExtResource("2_product")
+sheet = ExtResource("3_sheet")
+first_frame = Vector2i(0, 0)
+frames = 6

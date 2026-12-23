@@ -14,13 +14,16 @@ const DEFAULT_ENTRY := &"start"
 ## preenchem o terreno além dos limites.
 @export var fit_zoom_to_map := false
 
+## Quanto a hora do dia escurece este mapa: 1 ao ar livre, menos em interiores.
+@export_range(0.0, 1.0, 0.05) var daylight_strength := 1.0
+
 const SURFACE_DATA := "surface"
 const SURFACE_ZONE_MASK := 1 << 3
 
 # Camadas de tiles com superfície, da mais alta para a mais baixa.
 var _surface_layers: Array[TileMapLayer] = []
 # Caminhos dos coletáveis já retirados deste mapa.
-var _harvested: Array[NodePath] = []
+var _harvested: Array[String] = []
 
 
 func _ready() -> void:
@@ -75,24 +78,38 @@ func find_field() -> FarmField:
 
 
 func record_harvest(harvestable: Harvestable) -> void:
-	_harvested.append(get_path_to(harvestable))
+	_harvested.append(String(get_path_to(harvestable)))
 
 
-## O que o jogador mudou neste mapa desde que ele foi criado.
+## O que o jogador mudou neste mapa desde que ele foi criado, em tipos simples
+## compatíveis com JSON. Coletáveis são identificados pelo caminho na cena: não os
+## renomeie depois de publicar.
 func capture_state() -> Dictionary:
 	var field := find_field()
-	return {"harvested": _harvested.duplicate(), "field": field.save_state() if field != null else {}}
+	var chests := {}
+	for chest in _chests():
+		chests[String(chest.storage_id)] = chest.contents.to_data()
+	return {"harvested": _harvested.duplicate(), "field": field.save_state() if field != null else {}, "chests": chests}
 
 
 func restore_state(state: Dictionary) -> void:
-	for path: NodePath in state.get("harvested", []):
+	for path: String in state.get("harvested", []):
 		var harvestable := get_node_or_null(path) as Harvestable
-		if harvestable != null:
+		if harvestable != null and path not in _harvested:
 			_harvested.append(path)
 			harvestable.remove_from_map()
 	var field := find_field()
 	if field != null and state.has("field"):
 		field.load_state(state.field)
+	for chest in _chests():
+		if state.get("chests", {}).has(String(chest.storage_id)):
+			chest.restore(state.chests[String(chest.storage_id)])
+
+
+func _chests() -> Array[StorageChest]:
+	var found: Array[StorageChest] = []
+	found.assign(find_children("*", "StorageChest", true, false))
+	return found
 
 
 ## Posição local de um ponto de chegada: um Marker2D dentro de EntryPoints com o

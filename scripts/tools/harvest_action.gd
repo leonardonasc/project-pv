@@ -12,7 +12,8 @@ func aim(user: ToolUser, tool: ToolData) -> ToolAim:
 	if found != null:
 		result.target = found
 		result.rect = found.highlight_rect()
-		result.valid = found.accepts(tool, user.bag())
+		result.reason = found.refusal(tool, user.bag())
+		result.valid = result.reason.is_empty()
 	return result
 
 

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game_session.gd" id="1_session"]
+[ext_resource type="Script" path="res://scripts/time/game_clock.gd" id="2_clock"]
+[ext_resource type="Resource" path="res://resources/world/calendar.tres" id="3_calendar"]
+[ext_resource type="Resource" path="res://resources/items/item_catalog.tres" id="4_catalog"]
+[ext_resource type="Script" path="res://scripts/time/daylight.gd" id="5_daylight"]
+[ext_resource type="Gradient" path="res://resources/world/daylight.tres" id="6_colors"]
+
+[node name="GameSession" type="Node"]
+script = ExtResource("1_session")
+item_catalog = ExtResource("4_catalog")
+
+[node name="Clock" type="Node" parent="."]
+script = ExtResource("2_clock")
+settings = ExtResource("3_calendar")
+
+[node name="Daylight" type="CanvasModulate" parent="." node_paths=PackedStringArray("clock")]
+script = ExtResource("5_daylight")
+colors = ExtResource("6_colors")
+clock = NodePath("../Clock")

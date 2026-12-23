@@ -170,8 +170,7 @@ func _check_harvest() -> void:
 
 func _check_energy() -> void:
 	await _equip(&"hoe")
-	_check(not energy.enabled and is_equal_approx(energy.current, energy.maximum), "energy is off by default and nothing was spent")
-	energy.enabled = true
+	_check(energy.enabled and is_equal_approx(energy.maximum, 100.0) and energy.current < 100.0, "energy starts at 100 and was spent by the tools")
 	energy.maximum = 10.0
 	energy.current = 2.0
 	var tool := inventory.selected_item() as ToolData
@@ -182,7 +181,8 @@ func _check_energy() -> void:
 	await _stand(Vector2(20 * 16 + 8, 19 * 16 + 10), UP)
 	_check(not tools.try_use() and is_equal_approx(energy.current, 0.5), "without enough energy the tool is not used")
 	tool.energy_cost = cost
-	energy.enabled = false
+	energy.restore()
+	_check(is_equal_approx(energy.current, energy.maximum), "energy can be restored")
 
 
 func _check_other_maps() -> void:

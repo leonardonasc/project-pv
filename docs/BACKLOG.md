@@ -37,7 +37,6 @@ Personalização do protagonista não existe no projeto: segue adiada por decis�
 
 | Prioridade | Item | Justificativa |
 |---|---|---|
-| Alta | Tecla de interação e aviso na tela | `InteractionPoint` já existe na cama e no baú; nada o aciona. Pré-requisito de sono, baú e agricultura. |
 | Média | Tela de opções com volume | O bus SFX está pronto para receber o controle. |
 | Baixa | Porta da casa animada | A folha `doors_wooden.png` tem os quadros, mas em outro estilo. |
 | Baixa | Segundo andar, cômodos e oclusão por paredes | Substituídos nesta fase por ambiente único; retomar com a expansão da casa. |
@@ -47,13 +46,9 @@ Dependências sugeridas, a confirmar antes de cada fase.
 
 | Sistema | Depende de |
 |---|---|
-| Armazenamento (baú) | Interação e persistência; `Inventory` já move itens entre dois inventários |
-| Energia | Balanceamento e forma de recuperar; `PlayerEnergy` já existe, desligado |
-| Agricultura | Sementes, calendário e persistência; terra preparada e regada já existem |
-| Sono (cama) | Calendário, energia e persistência |
-| Quatro estações | Calendário e agricultura |
 | Expansão da casa | Economia ou materiais, e persistência |
-| Árvores frutíferas e cápsulas de captura | Agricultura e fabricação |
+| Árvores frutíferas | Arte de árvores com frutos e colisão da planta; `CropData` já aceita culturas sem terra arada e sem rega |
+| Cápsulas de captura | Árvores frutíferas e fabricação |
 | Vegetação alta e encontros | Sistema de criaturas |
 | Combate por turnos | Sistema de criaturas |
 
@@ -61,15 +56,27 @@ Dependências sugeridas, a confirmar antes de cada fase.
 
 | Prioridade | Item | Justificativa |
 |---|---|---|
-| Alta | Save em disco | Mapas e mochila só guardam estado enquanto o jogo está aberto. `Inventory.to_data()` e `WorldMap.capture_state()` são a base. |
 | Alta | Balanceamento | Golpes, quantidades coletadas e custos de energia são provisórios. |
 | Média | Animação do personagem usando ferramentas | O pacote do personagem só tem parado e andando. A ferramenta se move, mas o corpo não acompanha. |
 | Média | Sons próprios de ferramentas | Hoje são sons de passos: terra, madeira e pedra (queda), grama (arrasto) e poça para o regador. |
 | Média | Item da foice | Cortar vegetação não dá nada: não há ícone nem item aprovado, como fibra. |
 | Média | Reabastecer o regador | O regador não tem limite de água. |
-| Média | Aviso de inventário cheio | O indicador apaga e o golpe não tem efeito, mas nenhum texto explica o motivo. |
 | Média | Renovação de árvores, pedras e arbustos | O que é coletado não volta. Depende do calendário. |
 | Média | Inventário por teclado e controle | Abrir e escolher slots funciona por teclado; mover itens exige mouse. |
 | Baixa | Fonte em pixel art | Números usam dígitos próprios; os textos usam a fonte padrão do Godot. |
 | Baixa | Cantos internos da terra preparada | A folha não tem peças para cantos côncavos; canteiros em L mostram cantos retos. |
 | Baixa | Descartar itens no chão | Soltar fora da janela devolve o item ao slot. |
+
+## Pendências da Fase 08 (2026-12-23)
+
+| Prioridade | Item | Justificativa |
+|---|---|---|
+| Alta | Aprovação visual, sonora e funcional | Interface, luz do dia e sons foram conferidos em capturas e testes, não pelo usuário. |
+| Alta | Balanceamento | Dias de crescimento, sementes iniciais, energia e duração do dia são provisórios. |
+| Alta | Fonte de sementes | Só existem as iniciais. Sem comércio, batata e cebola acabam; o morango se mantém. |
+| Média | Menu inicial | Não há como criar um jogo novo ou escolher save sem mexer nos arquivos. |
+| Média | Salvar no meio do dia | Fechar o jogo perde o que foi feito desde o último sono. |
+| Média | Regras e visual das estações | As estações passam, mas nenhuma cultura as usa e o cenário não muda. Só há arte de culturas de primavera. |
+| Baixa | Desfazer terra preparada ou remover planta | Terra arada fica para sempre e uma semente plantada errada só sai na colheita. |
+| Baixa | Sons próprios de baú, plantio e colheita | Usam amostras do pacote de passos. |
+| Baixa | Nome estável para coletáveis | O save identifica árvores e pedras pelo caminho na cena; renomeá-las faz voltarem. |

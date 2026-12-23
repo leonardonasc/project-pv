@@ -9,7 +9,7 @@ class_name ToolData
 @export_range(0.1, 3.0, 0.05, "suffix:s") var use_time := 0.45
 ## Momento do uso em que o efeito acontece (0 = início, 1 = fim).
 @export_range(0.0, 1.0, 0.05) var impact_moment := 0.4
-## Sem balanceamento: só tem efeito com PlayerEnergy ligado.
+## Gasta só quando a ação tem efeito. Valor provisório.
 @export_range(0.0, 100.0, 0.5) var energy_cost := 1.0
 ## Quanto cada golpe desgasta um objeto coletável.
 @export_range(1, 20, 1) var power := 1

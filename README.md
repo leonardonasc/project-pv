@@ -4,9 +4,9 @@ RPG 2D de fazenda, exploração e coleção de criaturas. Projeto para Windows e
 
 ## Executar
 
-Abra `project.godot` no Godot 4 e pressione F5. A cena principal inicia na fazenda. Ande para cima na porta da casa para entrar e para baixo na passagem para sair. As saídas leste (vilarejo e campos) estão preparadas, mas ainda não levam a lugar nenhum. Os mapas técnicos da Fase 03 podem ser abertos por `scenes/levels/test_level.tscn` (F6).
+Abra `project.godot` no Godot 4 e pressione F5. O jogo começa dentro da casa, ao lado da cama, com o progresso salvo ou em um jogo novo. Ande para baixo na passagem para sair e para cima na porta da casa para entrar. As saídas leste (vilarejo e campos) estão preparadas, mas ainda não levam a lugar nenhum. Os mapas técnicos da Fase 03 podem ser abertos por `scenes/levels/test_level.tscn` (F6).
 
-Use WASD ou as setas para mover em quatro direções. A última tecla direcional pressionada tem prioridade. Segure Shift para correr e use a roda do mouse para ajustar o zoom.
+Use WASD ou as setas para mover em quatro direções. A última tecla direcional pressionada tem prioridade. Segure Shift para correr e use Ctrl + roda do mouse para ajustar o zoom. **E** interage com o que estiver por perto: baú, cama e plantas maduras.
 
 O personagem e os cenários usam assets provisórios locais do Tiny Farm RPG. Os PNGs de terceiros permanecem fora do Git. MetroCity está preservado localmente para uso futuro. Consulte [ASSETS.md](docs/ASSETS.md) para autoria, créditos, licenças e organização.
 
@@ -25,9 +25,14 @@ $godot = 'D:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.
 & $godot --headless --path . --script tests/test_inventory.gd
 & $godot --headless --path . --script tests/test_hud.gd
 & $godot --headless --path . --script tests/test_tools.gd
+& $godot --headless --path . --script tests/test_clock.gd
+& $godot --headless --path . --script tests/test_farming.gd
+& $godot --headless --path . --script tests/test_storage.gd
+& $godot --headless --path . --script tests/test_save.gd
+& $godot --headless --fixed-fps 60 --path . --script tests/test_cycle.gd
 ```
 
-As nove suítes cobrem movimentação (57 verificações), infraestrutura de mapas (51), fazenda (46), casa e transição (31), passos (25), orientação do personagem (22), inventário (47), hotbar e janela do inventário (28) e ferramentas (61).
+As catorze suítes cobrem movimentação, mapas, fazenda, casa e transição, passos, orientação, inventário, hotbar, ferramentas, relógio e estações, cultivo, baú, arquivos de save e o ciclo rural inteiro jogado por teclado durante 15 dias. As suítes nunca usam o save do jogador.
 
 ## Documentação
 
@@ -80,7 +85,10 @@ Abra `resources/audio/footstep_library.tres`. Para mais variações, acrescente 
 | Abrir e fechar o inventário | I ou Tab (Esc fecha) |
 | Escolher o slot da hotbar | 1 a 8, roda do mouse ou clique |
 | Usar a ferramenta na direção do personagem | Botão esquerdo ou Espaço |
+| Plantar | Semente na hotbar + usar |
+| Colher, abrir o baú, dormir | E, com o aviso na tela |
 | Mover um item | Arrastar |
+| Passar a pilha entre baú e inventário | Clique duplo |
 | Mover metade da pilha | Shift + arrastar |
 | Dividir a pilha | Botão direito |
 | Zoom da câmera | Ctrl + roda do mouse |
@@ -96,3 +104,18 @@ Em `farm.tscn`, arraste `tree.tscn`, `rock.tscn` ou `bush.tscn` de `scenes/objec
 
 ### Definir onde a enxada funciona
 Um tile é arável quando está dentro de uma forma de `Field/Zones` e o terreno dele tem o dado `tillable` no TileSet. Hoje são a grama clara e a terra escura; caminhos ficam de fora.
+
+### O ciclo do dia
+O dia vai das 06:00 à 00:00 em 15 minutos reais. À meia-noite o personagem volta para casa sozinho. O relógio para com janelas abertas e durante transições. Duração do dia, das estações e a lista de estações ficam em `resources/world/calendar.tres`; as cores do dia, em `resources/world/daylight.tres`; quanto cada mapa escurece, em `Daylight Strength` no nó do mapa.
+
+### Criar uma cultura
+1. Crie o item da colheita em `resources/items/produce/`.
+2. Crie um `CropData` em `resources/crops/`, com dias, folha de sprites e, se quiser, estações. `Regrow Days` maior que 0 torna a colheita recorrente.
+3. Crie um `SeedData` em `resources/items/seeds/` que aponte para a cultura (duplique uma semente existente).
+4. Acrescente a cultura a `crop_catalog.tres` e os dois itens a `item_catalog.tres`.
+
+### Criar um baú
+Coloque `scenes/objects/furniture/storage_chest.tscn` no mapa e dê a ele um `Storage Id` único. `Capacity` e `Starting Items` são configuráveis.
+
+### Save
+O jogo salva ao fim de cada dia em `%APPDATA%\Godot\app_userdata\pokevalley\save_1.json`, com a cópia do dia anterior em `.bak`. Para começar de novo, feche o jogo e mova ou apague os dois arquivos. Um mapa aberto direto com F6 não lê nem grava saves.

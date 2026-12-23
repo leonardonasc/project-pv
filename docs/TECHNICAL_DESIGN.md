@@ -147,7 +147,31 @@ Dados (`ItemData`, `ToolData`) <- `Inventory` <- `PlayerInventory` <- interface 
 - `WorldManager` guarda `capture_state()` de cada mapa ao sair e o devolve ao voltar.
 
 ### Energia
-`PlayerEnergy` começa desligado, porque ainda não há como recuperar energia. Ligado, cobra `energy_cost` só de ações com efeito e impede o uso sem saldo.
+`PlayerEnergy` guarda o valor e emite `changed`. `ToolUser` só gasta quando a ação tem efeito; ações recusadas emitem `use_refused` com o motivo.
 
 ### Camada de física
 5 ferramentas: coletáveis e zonas de plantio.
+
+## Fase 08 — ciclo rural
+### Quem faz o quê
+| Parte | Responsabilidade |
+|---|---|
+| `GameSession` (autoload) | Começo da partida, encerramento do dia e save |
+| `GameClock` | Hora, dia e estação; pausas por sistema; sinais `day_changed`, `season_changed` e `day_time_over` |
+| `WorldManager` | Troca de mapas e `map_states`, o estado de todos os mapas visitados |
+| `FarmField` | Terra preparada, regada e plantada de um mapa |
+| `CropData`, `SeedData` | Definição de culturas e sementes |
+| `Interactor`, `InteractionPoint` | Tecla de interação e objetos que respondem a ela |
+| `StorageChest` | Um `Inventory` próprio, salvo com o mapa pelo `storage_id` |
+| `SaveFile` | Leitura e gravação seguras; não conhece o conteúdo |
+
+### Passagem do dia
+1. `end_day` recusa pedidos enquanto outro estiver em andamento ou houver troca de mapa.
+2. `WorldManager` trava o jogador, cobre a tela e guarda o estado do mapa atual.
+3. Com a tela coberta, `_turn_day` aplica `FarmField.pass_day` a cada mapa, recupera a energia, avança o calendário e grava o save.
+4. A casa é montada a partir do estado já atualizado e a tela é revelada.
+
+Como o crescimento opera sobre dados, mapas que não estão abertos crescem igual, e carregar um mapa ou um save nunca faz crescer.
+
+### Formato do save
+Duas linhas de JSON: cabeçalho (`format`, `version`, `checksum`) e dados (`clock`, `player`, `maps`). A ordem de leitura é save, temporário completo e cópia `.bak`. Ao mudar a estrutura, aumente `SaveFile.VERSION` e converta as versões antigas em `_parse`; sem isso elas são tratadas como ilegíveis.

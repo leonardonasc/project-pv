@@ -15,8 +15,13 @@ class_name Harvestable
 @onready var _remaining := durability
 
 
-func accepts(tool: ToolData, bag: Inventory) -> bool:
-	return tool.tier >= minimum_tier and (not _gives_items() or bag.can_add(drop, drop_quantity))
+## Por que a ferramenta não pode agir, ou vazio se pode.
+func refusal(tool: ToolData, bag: Inventory) -> String:
+	if tool.tier < minimum_tier:
+		return "Esta ferramenta não é forte o bastante"
+	if _gives_items() and not bag.can_add(drop, drop_quantity):
+		return "Inventário cheio"
+	return ""
 
 
 func highlight_rect() -> Rect2:

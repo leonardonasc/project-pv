@@ -43,6 +43,7 @@ script = ExtResource("1_3bbyq")
 map_id = &"farmhouse"
 map_size_tiles = Vector2i(24, 14)
 fit_zoom_to_map = true
+daylight_strength = 0.45
 
 [node name="Room" type="Node2D" parent="." unique_id=1971531852]
 z_index = -10
@@ -160,6 +161,11 @@ shape = SubResource("RectangleShape2D_suu5b")
 
 [node name="Start" type="Marker2D" parent="EntryPoints" unique_id=1675424643]
 position = Vector2(192, 166)
+script = ExtResource("24_mno10")
+facing = 0
+
+[node name="WakeUp" type="Marker2D" parent="EntryPoints"]
+position = Vector2(142, 100)
 script = ExtResource("24_mno10")
 facing = 0
 

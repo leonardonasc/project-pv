@@ -2,15 +2,39 @@
 
 [ext_resource type="Texture2D" path="res://assets/environments/props/animated/tiny_farm_rpg/chest.png" id="1_rmoh7"]
 [ext_resource type="Script" path="res://scripts/interaction_point.gd" id="2_vc838"]
+[ext_resource type="Script" path="res://scripts/objects/storage_chest.gd" id="3_chest"]
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="4_item"]
+[ext_resource type="Resource" path="res://resources/items/seeds/potato_seeds.tres" id="potato"]
+[ext_resource type="Resource" path="res://resources/items/seeds/onion_seeds.tres" id="onion"]
+[ext_resource type="Resource" path="res://resources/items/seeds/strawberry_seeds.tres" id="strawberry"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/wood_drop_01.wav" id="w1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/wood_drop_02.wav" id="w2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/wood_drop_03.wav" id="w3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/wood_drop_04.wav" id="w4"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_open"]
+random_pitch = 1.06
+streams_count = 4
+stream_0/stream = ExtResource("w1")
+stream_1/stream = ExtResource("w2")
+stream_2/stream = ExtResource("w3")
+stream_3/stream = ExtResource("w4")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vc838"]
 size = Vector2(14, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sic7m"]
-size = Vector2(26, 20)
+size = Vector2(34, 26)
 
 [node name="StorageChest" type="StaticBody2D" unique_id=1628306174]
 collision_mask = 0
+script = ExtResource("3_chest")
+storage_id = &"house_chest"
+starting_items = Dictionary[ExtResource("4_item"), int]({
+ExtResource("potato"): 5,
+ExtResource("onion"): 5,
+ExtResource("strawberry"): 5
+})
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2138386844]
 texture = ExtResource("1_rmoh7")
@@ -29,6 +53,12 @@ collision_layer = 4
 collision_mask = 2
 script = ExtResource("2_vc838")
 interaction_id = &"storage_chest"
+prompt = "Abrir baú"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionPoint" unique_id=822798530]
 shape = SubResource("RectangleShape2D_sic7m")
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_open")
+volume_db = -8.0
+bus = &"SFX"

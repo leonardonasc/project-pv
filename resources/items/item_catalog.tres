@@ -9,7 +9,13 @@
 [ext_resource type="Resource" path="res://resources/items/tools/pickaxe.tres" id="7_0mf5m"]
 [ext_resource type="Resource" path="res://resources/items/tools/sickle.tres" id="8_mjtix"]
 [ext_resource type="Script" path="res://scripts/items/item_catalog.gd" id="9_2q2c6"]
+[ext_resource type="Resource" path="res://resources/items/seeds/potato_seeds.tres" id="potato_seeds"]
+[ext_resource type="Resource" path="res://resources/items/produce/potato.tres" id="potato"]
+[ext_resource type="Resource" path="res://resources/items/seeds/onion_seeds.tres" id="onion_seeds"]
+[ext_resource type="Resource" path="res://resources/items/produce/onion.tres" id="onion"]
+[ext_resource type="Resource" path="res://resources/items/seeds/strawberry_seeds.tres" id="strawberry_seeds"]
+[ext_resource type="Resource" path="res://resources/items/produce/strawberry.tres" id="strawberry"]
 
 [resource]
 script = ExtResource("9_2q2c6")
-items = Array[ExtResource("1_6ws1e")]([ExtResource("2_r7w78"), ExtResource("3_3cs5a"), ExtResource("4_nl7pa"), ExtResource("5_0g5aw"), ExtResource("6_tgliy"), ExtResource("7_0mf5m"), ExtResource("8_mjtix")])
+items = Array[ExtResource("1_6ws1e")]([ExtResource("2_r7w78"), ExtResource("3_3cs5a"), ExtResource("4_nl7pa"), ExtResource("5_0g5aw"), ExtResource("6_tgliy"), ExtResource("7_0mf5m"), ExtResource("8_mjtix"), ExtResource("potato_seeds"), ExtResource("potato"), ExtResource("onion_seeds"), ExtResource("onion"), ExtResource("strawberry_seeds"), ExtResource("strawberry")])

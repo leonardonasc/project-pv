@@ -2,15 +2,17 @@
 
 [ext_resource type="Texture2D" path="res://assets/environments/interiors/tiny_farm_rpg/interior.png" id="1_g6mma"]
 [ext_resource type="Script" path="res://scripts/interaction_point.gd" id="2_8t7hs"]
+[ext_resource type="Script" path="res://scripts/objects/bed.gd" id="3_bed"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8t7hs"]
 size = Vector2(16, 28)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_86skm"]
-size = Vector2(34, 30)
+size = Vector2(40, 34)
 
 [node name="Bed" type="StaticBody2D" unique_id=571527819]
 collision_mask = 0
+script = ExtResource("3_bed")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1018153433]
 texture = ExtResource("1_g6mma")
@@ -29,6 +31,7 @@ collision_layer = 4
 collision_mask = 2
 script = ExtResource("2_8t7hs")
 interaction_id = &"bed"
+prompt = "Dormir"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionPoint" unique_id=983017070]
 shape = SubResource("RectangleShape2D_86skm")

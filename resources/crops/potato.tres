@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CropData" format=3]
+
+[ext_resource type="Script" path="res://scripts/farming/crop_data.gd" id="1_crop"]
+[ext_resource type="Resource" path="res://resources/items/produce/potato.tres" id="2_product"]
+[ext_resource type="Texture2D" path="res://assets/items/crops/tiny_farm_rpg/spring_crops.png" id="3_sheet"]
+
+[resource]
+script = ExtResource("1_crop")
+id = &"potato"
+display_name = "Batata"
+days_to_mature = 5
+regrow_days = 0
+product = ExtResource("2_product")
+sheet = ExtResource("3_sheet")
+first_frame = Vector2i(0, 64)
+frames = 7

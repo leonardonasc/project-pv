@@ -41,7 +41,7 @@ func _run() -> void:
 	_check_input_regressions(player)
 
 	var main := MAIN.instantiate()
-	_check(main is WorldMap and (main as WorldMap).map_id == &"farm", "main scene launches the farm")
+	_check(main.has_method("_ready") and not main is WorldMap, "main scene hands over to the game session (covered by the cycle tests)")
 	main.free()
 	_finish(farm)
 

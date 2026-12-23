@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CalendarSettings" format=3]
+
+[ext_resource type="Script" path="res://scripts/time/calendar_settings.gd" id="1_settings"]
+[ext_resource type="Script" path="res://scripts/time/season_data.gd" id="2_season"]
+
+[sub_resource type="Resource" id="Season_spring"]
+script = ExtResource("2_season")
+id = &"spring"
+display_name = "Primavera"
+
+[sub_resource type="Resource" id="Season_summer"]
+script = ExtResource("2_season")
+id = &"summer"
+display_name = "Verão"
+
+[sub_resource type="Resource" id="Season_autumn"]
+script = ExtResource("2_season")
+id = &"autumn"
+display_name = "Outono"
+
+[sub_resource type="Resource" id="Season_winter"]
+script = ExtResource("2_season")
+id = &"winter"
+display_name = "Inverno"
+
+[resource]
+script = ExtResource("1_settings")
+seasons = Array[ExtResource("2_season")]([SubResource("Season_spring"), SubResource("Season_summer"), SubResource("Season_autumn"), SubResource("Season_winter")])

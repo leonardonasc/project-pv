@@ -4,6 +4,8 @@ class_name Inventory
 ## então serve igualmente para mochila, baú ou loja.
 
 signal slot_changed(index: int)
+## Itens novos entraram por add(), e não por arrastar ou carregar.
+signal items_added(item: ItemData, quantity: int)
 
 var capacity: int:
 	get:
@@ -61,6 +63,8 @@ func add(item: ItemData, quantity: int) -> int:
 			var moved := mini(left, item.max_stack)
 			left -= moved
 			_set_slot(index, item, moved)
+	if left < quantity:
+		items_added.emit(item, quantity - left)
 	return left
 
 

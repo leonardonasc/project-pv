@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="SeedData" format=3]
+
+[ext_resource type="Script" path="res://scripts/farming/seed_data.gd" id="1_seed"]
+[ext_resource type="Script" path="res://scripts/farming/plant_action.gd" id="2_action"]
+[ext_resource type="Resource" path="res://resources/crops/strawberry.tres" id="3_crop"]
+[ext_resource type="Texture2D" path="res://assets/items/crops/tiny_farm_rpg/spring_crops.png" id="4_sheet"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/dirt_shuffle_01.wav" id="s1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/dirt_shuffle_02.wav" id="s2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/dirt_shuffle_03.wav" id="s3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/dirt_shuffle_04.wav" id="s4"]
+
+[sub_resource type="Resource" id="Resource_action"]
+script = ExtResource("2_action")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("4_sheet")
+region = Rect2(112, 16, 16, 16)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_plant"]
+random_pitch = 1.06
+streams_count = 4
+stream_0/stream = ExtResource("s1")
+stream_1/stream = ExtResource("s2")
+stream_2/stream = ExtResource("s3")
+stream_3/stream = ExtResource("s4")
+
+[resource]
+script = ExtResource("1_seed")
+crop = ExtResource("3_crop")
+action = SubResource("Resource_action")
+use_time = 0.25
+energy_cost = 0.0
+impact_sound = SubResource("AudioStreamRandomizer_plant")
+id = &"strawberry_seeds"
+display_name = "Semente de morango"
+description = "Plante em terra preparada. Leva 7 dias regados para amadurecer e volta a dar frutos a cada 3."
+icon = SubResource("AtlasTexture_icon")
+category = 3
+max_stack = 99

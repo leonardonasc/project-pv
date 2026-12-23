@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CropCatalog" format=3]
+
+[ext_resource type="Script" path="res://scripts/farming/crop_catalog.gd" id="1_catalog"]
+[ext_resource type="Script" path="res://scripts/farming/crop_data.gd" id="2_crop"]
+[ext_resource type="Resource" path="res://resources/crops/potato.tres" id="potato"]
+[ext_resource type="Resource" path="res://resources/crops/onion.tres" id="onion"]
+[ext_resource type="Resource" path="res://resources/crops/strawberry.tres" id="strawberry"]
+
+[resource]
+script = ExtResource("1_catalog")
+crops = Array[ExtResource("2_crop")]([ExtResource("potato"), ExtResource("onion"), ExtResource("strawberry")])
