@@ -1,6 +1,13 @@
 class_name PlayerController
 extends CharacterBody2D
 
+const DIRECTION_ACTIONS := {
+	&"move_left": Vector2.LEFT,
+	&"move_right": Vector2.RIGHT,
+	&"move_up": Vector2.UP,
+	&"move_down": Vector2.DOWN,
+}
+
 @export_range(1.0, 500.0, 1.0) var walk_speed: float = 48.0
 @export_range(1.0, 700.0, 1.0) var run_speed: float = 72.0
 @export_range(0.5, 4.0, 0.25) var default_camera_zoom: float = 2.0
@@ -15,7 +22,10 @@ extends CharacterBody2D
 
 var facing_index: int = 0
 var animation_state: String = "idle"
-var held_direction_keys: Array[int] = []
+# Teclas direcionais seguradas, da mais antiga para a mais recente. Cada item
+# guarda {"key": int, "direction": Vector2}.
+var held_directions: Array[Dictionary] = []
+var _map_minimum_zoom := 0.0
 
 
 func _ready() -> void:
@@ -47,38 +57,41 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not event is InputEventKey:
-		return
 	var key_event := event as InputEventKey
-	if key_event.echo or _direction_for_key(key_event.physical_keycode).is_zero_approx():
+	if key_event == null or key_event.echo:
 		return
-	if key_event.pressed:
-		held_direction_keys.erase(key_event.physical_keycode)
-		held_direction_keys.append(key_event.physical_keycode)
-	else:
-		held_direction_keys.erase(key_event.physical_keycode)
+	var key := key_event.physical_keycode if key_event.physical_keycode != KEY_NONE else key_event.keycode
+	if not key_event.pressed:
+		_release_key(key)
+		return
+	var direction := _direction_for_event(key_event)
+	if not direction.is_zero_approx():
+		_release_key(key)
+		held_directions.append({"key": key, "direction": direction})
+
+
+func _notification(what: int) -> void:
+	# Sem foco a janela não recebe o evento de soltar a tecla; sem esta limpeza o
+	# personagem continuaria andando sozinho.
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		held_directions.clear()
+
+
+func _release_key(key: int) -> void:
+	for index in range(held_directions.size() - 1, -1, -1):
+		if held_directions[index].key == key:
+			held_directions.remove_at(index)
 
 
 func _get_input_direction() -> Vector2:
-	for index in range(held_direction_keys.size() - 1, -1, -1):
-		var direction := _direction_for_key(held_direction_keys[index])
-		if not direction.is_zero_approx():
-			return direction
+	return Vector2.ZERO if held_directions.is_empty() else held_directions.back().direction
+
+
+func _direction_for_event(event: InputEvent) -> Vector2:
+	for action: StringName in DIRECTION_ACTIONS:
+		if event.is_action(action):
+			return DIRECTION_ACTIONS[action]
 	return Vector2.ZERO
-
-
-func _direction_for_key(physical_keycode: int) -> Vector2:
-	match physical_keycode:
-		65, 4194319:
-			return Vector2.LEFT
-		68, 4194321:
-			return Vector2.RIGHT
-		87, 4194320:
-			return Vector2.UP
-		83, 4194322:
-			return Vector2.DOWN
-		_:
-			return Vector2.ZERO
 
 
 func calculate_velocity(input_direction: Vector2, is_running: bool) -> Vector2:
@@ -90,7 +103,6 @@ func calculate_velocity(input_direction: Vector2, is_running: bool) -> Vector2:
 func set_facing_from_direction(direction: Vector2) -> void:
 	if direction.is_zero_approx():
 		return
-	# Diagonals use the vertical-facing art; only pure horizontal input uses side frames.
 	if absf(direction.y) > 0.001:
 		facing_index = 3 if direction.y < 0.0 else 0
 	else:
@@ -98,8 +110,18 @@ func set_facing_from_direction(direction: Vector2) -> void:
 
 
 func adjust_camera_zoom(direction: int) -> void:
-	var next_zoom := camera.zoom.x + camera_zoom_step * signi(direction)
-	var bounded_zoom := clampf(next_zoom, minimum_camera_zoom, maximum_camera_zoom)
+	_set_camera_zoom(camera.zoom.x + camera_zoom_step * signi(direction))
+
+
+## Menor zoom permitido pelo mapa atual; 0 deixa valer só o limite do jogador.
+func set_map_minimum_zoom(value: float) -> void:
+	_map_minimum_zoom = value
+	_set_camera_zoom(camera.zoom.x)
+
+
+func _set_camera_zoom(value: float) -> void:
+	var lowest := maxf(minimum_camera_zoom, _map_minimum_zoom)
+	var bounded_zoom := clampf(value, lowest, maxf(maximum_camera_zoom, lowest))
 	camera.zoom = Vector2(bounded_zoom, bounded_zoom)
 
 

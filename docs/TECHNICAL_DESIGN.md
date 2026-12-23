@@ -65,18 +65,38 @@ The current character scene references PlayerVisualProfile, which maps Tiny Farm
 
 WorldMap references WorldArtProfile. Terrain has the Tiny Farm spring grass atlas; paths have a distinct atlas source from the pack's road sheet. Every playable cell is filled with the measured opaque grass region. Mature and small maple trees use measured 32x48 regions from the category sheet and retain 11x3 px base collisions. The former temporary rock sprite and Bloomseed map crops are not used by the demo maps. Two distinct temporary demo layouts, their labels, and the existing Area2D transitions remain. Camera limits, player instance reuse, zoom/orientation preservation, boundaries and transition diagnostics remain covered by tests/test_world.gd.
 
-## Phase 04 - playable farm
-- scenes/main.tscn starts scenes/levels/farm.tscn, a FarmMap based on WorldMap. The two Phase 03 demo scenes remain intact.
-- Footprint: 40x30 tiles (640x480 px), 30 percent less map area than the first farm draft. The scene uses a separate 16x16 Bloomseed grass atlas for dirt paths and shoreline, with sparse Tiny Farm spring grass variations.
-- Bloomseed water uses the inspected 16x16 surface cell and matching soil cells define one-cell banks. Water collisions use the blue-pixel bounds within each surface cell. The manually authored `House` uses region Rect2(145,2.0098782,79,96.3792) and its existing 59x32 collider; Y-sort origin is at the visual bottom center.
-- Two east boundary gaps lead from the organic dirt trail to the prepared village and wilderness exits. The prepared house doorway and gates have Area2D shapes and destination metadata but no scene paths or active transition scripts.
-- Forest-edge maples use the approved 11x3 px trunk hitboxes at offset (+0.5,-4.5). Bushes are decorative and non-solid. No other decorative solid bodies are present. Player collision, animations, speeds, camera zoom, and Y-sort remain unchanged.
-- tests/test_farm.gd verifies the single player sprite, hitbox and camera, movement values, farm camera bounds, marker-based spawn, persisted map layers, the manual house transform and collider, and that startup does not overwrite the scene. The 57 movement and 51 world checks remain separate suites.
-- The new composition still requires manual visual review. No house interior or destination maps are included.
+## Fase 04 — fazenda
+Substitui as descrições anteriores desta fase. Nas seções da Fase 03, a montagem por código agora está em `scripts/demo_map.gd` (`DemoMap`).
 
-### Editor-authored farm scene
-`scenes/levels/farm.tscn` now stores its `TileMapLayer` cell data, object instances, collisions, map limits, transition Areas and `EntryPoints` markers directly. `FarmMap` no longer generates terrain or objects at runtime; it reads `EntryPoints/PlayerSpawn` to place the player and applies camera limits from the scene's serialized `map_size_tiles`. This keeps edits made in the 2D editor when launching the game. `scenes/levels/farm_reference.tscn` is the static snapshot of the composition before manual editing.
+### Estrutura de `scenes/levels/farm.tscn`
+```
+Farm (WorldMap, Y-sort)
+|- Ground (z -10): Soil, Water, WaterDepth, WaterDetails, Grass, ForestFloor
+|- Buildings / Trees / Bushes / Rocks / Props (Y-sort, instâncias de scenes/objects/)
+|- Fences (TileMapLayer com Y-sort)
+|- Player
+|- Passages (MapTransition sem destino)
+|- EntryPoints (Marker2D)
+|- Boundaries (um corpo, várias formas)
+`- ReservedAreas (ReferenceRect, só no editor)
+```
+- `farm_soil.tres`, `farm_grass.tres`, `farm_waterways.tres` e `farm_fences.tres` definem terrains. Os tiles de borda têm alternativas para as 47 combinações de vizinhança.
+- Água e cercas têm colisão no próprio tile; substituem um corpo por célula de água.
+- A origem de cada objeto fica na base, que é o ponto de Y-sort. Arbustos continuam sem colisão.
+- A casa ordena pela base das paredes: a raiz não usa Y-sort, para que as peças sejam desenhadas juntas.
 
-Reusable TileSets live in `resources/world/tilesets/`: `farm_terrain.tres`, `farm_paths.tres`, and `farm_water.tres` provide the grass, dirt and water atlases. The six map layers are direct children of Farm and can be painted with Godot's TileMap tools. Reusable object scenes are in `scenes/objects/` (`maple_tree_large.tscn`, `maple_tree_small.tscn`, `farmhouse.tscn`, three bush variants, and `rock.tscn`). Their Sprite2D regions, StaticBody2D nodes and collision shapes are available for editing; tree base hitboxes remain 11x3 px at (+0.5,-4.5) px.
+### Mapas e passagens
+- `WorldMap` posiciona o jogador, aplica limites e zoom mínimo e resolve chegadas pelo nome: `from_village` procura `EntryPoints/FromVillage`. Novos pontos não exigem código.
+- `MapTransition` com `target_scene_path` vazio não faz nada. Para conectar um mapa, preencha a cena e a entrada no Inspector.
+- `WorldManager.diagnostics_enabled` começa desligado; ligado, volta a registrar trocas e saltos.
 
-For manual edits, open `scenes/levels/farm.tscn` in the 2D editor. Select `Terrain`, `Paths`, or `Water` and use the TileMap painting controls; drag object scene instances in the scene tree or instantiate another scene from `scenes/objects/`. Select each object's `CollisionShape2D` or polygon in the scene tree to adjust its shape. Move the markers under `EntryPoints` to change the player spawn or return positions, and resize the Area2D collision shapes to adjust passages. When the map footprint changes, edit the Farm root's `map_size_tiles` property; this controls the camera limits at runtime. The boundary bodies remain visible/editable under the Farm root.
+### Problemas corrigidos
+- O jogador saía do mapa pelas saídas leste.
+- Perder o foco da janela com uma direção pressionada deixava o personagem andando sozinho.
+- O movimento ignorava o Input Map por comparar códigos de tecla fixos.
+- O zoom mínimo mostrava a área fora do mapa.
+- O diagnóstico buscava o jogador na árvore inteira a cada frame e imprimia em toda transição.
+- Sprites novos nasciam borrados: o filtro nearest agora é o padrão do projeto.
+
+### Preparação para fases futuras
+Sem sistemas antecipados. `map_id` e nomes de nós estáveis servem à persistência; `ReservedAreas` marca espaço para plantio, construções e expansão; `Ground` separado dos objetos permite um CanvasModulate para dia e noite e camadas de plantio; NPCs e criaturas entram como filhos com Y-sort, com camadas de física próprias.

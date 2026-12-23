@@ -25,3 +25,12 @@
 - MetroCity 2.0 is reserved for possible future testing and is not used or mixed into the current prototype.
 - Use resource-based visual profiles so art replacements do not require changing movement/map logic.
 - These technical choices do not approve new game design, final art direction, or future mechanics.
+
+## Revisão da Fase 04 (2026-12-22)
+Decisões técnicas reversíveis. As escolhas visuais aguardam aprovação do usuário.
+- Mantida a área compacta de 40x30 tiles e a clareira plana, sem colinas ou cachoeiras.
+- Chão, água, mata e objetos naturais usam Bloomseed; casa, cercas, bordos e personagem seguem do Tiny Farm RPG. Motivo: só o Bloomseed tem bordas de grama com dois tons, barranco e água animada que combinam entre si. Uma árvore rosa marca a casa como ponto de referência.
+- Caminhos são aberturas na grama sobre uma camada de terra, em vez de tiles de terra por cima da grama.
+- `WorldMap` passou a ser a base de mapas compostos no editor; a montagem por código ficou em `DemoMap`, só para os mapas técnicos.
+- O zoom mínimo efetivo respeita o tamanho do mapa em `farm.tscn`; a faixa 1.0–4.0 continua valendo onde o mapa cobre a tela.
+- Camadas de física: 1 = cenário, 2 = jogador.

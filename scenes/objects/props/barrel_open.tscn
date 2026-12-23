@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/props/static/bloomseed/all_props.png" id="1_yd3g8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sa1ld"]
+size = Vector2(12, 6)
+
+[node name="BarrelOpen" type="StaticBody2D" unique_id=390816315]
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1396497505]
+texture = ExtResource("1_yd3g8")
+centered = false
+offset = Vector2(-8, -21)
+region_enabled = true
+region_rect = Rect2(48, 59, 16, 21)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=54989280]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_sa1ld")

@@ -12,7 +12,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	var level := FIRST.instantiate() as WorldMap
+	var level := FIRST.instantiate() as DemoMap
 	root.add_child(level)
 	current_scene = level
 	await process_frame
@@ -40,12 +40,12 @@ func _run() -> void:
 	var path_source := level.layers.Paths.tile_set.get_source(1) as TileSetAtlasSource
 	_check(path_source.texture == level.art_profile.road_tileset and path_source.texture_region_size == Vector2i(16, 16), "path layer uses the separate 16px road atlas")
 	var road_regions_valid := true
-	for road_cell in WorldMap.ROAD_CELLS:
+	for road_cell in DemoMap.ROAD_CELLS:
 		road_regions_valid = road_regions_valid and path_source.has_tile(road_cell) and _region_has_opaque_pixels(path_source.texture, Rect2(Vector2(road_cell * 16), Vector2(16, 16)))
 	_check(road_regions_valid and path_source.texture.get_size() == Vector2(80, 64), "selected road cells are within the inspected 80x64 sprite sheet")
 	var used_paths_valid := true
 	for path_cell in level.layers.Paths.get_used_cells():
-		used_paths_valid = used_paths_valid and level.layers.Paths.get_cell_source_id(path_cell) == 1 and level.layers.Paths.get_cell_atlas_coords(path_cell) in WorldMap.ROAD_CELLS
+		used_paths_valid = used_paths_valid and level.layers.Paths.get_cell_source_id(path_cell) == 1 and level.layers.Paths.get_cell_atlas_coords(path_cell) in DemoMap.ROAD_CELLS
 	_check(used_paths_valid, "every placed path cell references a measured road atlas region")
 	_check(level.layers.Paths.get_used_cells().size() >= 50, "the road atlas fills a continuous visible path")
 	var missing_ground := 0
@@ -78,7 +78,7 @@ func _run() -> void:
 	_check(level.get_node_or_null("TreeTrunk_12_14") is StaticBody2D, "small tree instance also has a base collision")
 	_check(level.find_children("*", "StaticBody2D", true, false).filter(func(node: Node): return node.is_in_group("map_bounds")).size() >= 4, "solid map boundaries surround the scene with a passage gap")
 	_check(level.get_children().filter(func(child: Node): return child is StaticBody2D and child.name == "SolidObstacle").size() > 0, "test map contains solid obstacles")
-	var grove_preview := SECOND.instantiate() as WorldMap
+	var grove_preview := SECOND.instantiate() as DemoMap
 	root.add_child(grove_preview)
 	await process_frame
 	var grove_tree_count := grove_preview.find_children("Tree_*", "Sprite2D", true, false).size()

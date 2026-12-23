@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/props/static/bloomseed/trees.png" id="1_6nxwu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fjdi7"]
+size = Vector2(16, 5)
+
+[node name="TreeBlossom" type="StaticBody2D" unique_id=89828238]
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2030636775]
+texture = ExtResource("1_6nxwu")
+centered = false
+offset = Vector2(-28, -58)
+region_enabled = true
+region_rect = Rect2(132, 3, 56, 58)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=423139936]
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_fjdi7")

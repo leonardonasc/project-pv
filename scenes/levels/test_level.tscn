@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3]
 
-[ext_resource type="Script" path="res://scripts/world_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://scripts/demo_map.gd" id="1_map"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
 [ext_resource type="Script" path="res://scripts/map_transition.gd" id="3_transition"]
 
@@ -18,7 +18,7 @@ position = Vector2(72, 72)
 [node name="ExitToSecond" type="Area2D" parent="."]
 position = Vector2(560, 192)
 collision_layer = 0
-collision_mask = 1
+collision_mask = 2
 script = ExtResource("3_transition")
 target_scene_path = "res://scenes/levels/test_level_second.tscn"
 target_map_id = &"test_grove"

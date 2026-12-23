@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/props/static/bloomseed/stumps.png" id="1_fhmd6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mt3sk"]
+size = Vector2(24, 8)
+
+[node name="StumpA" type="StaticBody2D" unique_id=2034537913]
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1466427592]
+texture = ExtResource("1_fhmd6")
+centered = false
+offset = Vector2(-16, -23)
+region_enabled = true
+region_rect = Rect2(16, 9, 32, 23)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1610577151]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_mt3sk")

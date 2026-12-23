@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/structures/tiny_farm_rpg/house.png" id="1_hpsik"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_56bry"]
+size = Vector2(60, 32)
+
+[node name="Farmhouse" type="StaticBody2D" unique_id=1456927805 groups=["farmhouse"]]
+collision_mask = 0
+
+[node name="Body" type="Sprite2D" parent="." unique_id=322020850]
+position = Vector2(-36, -86)
+texture = ExtResource("1_hpsik")
+centered = false
+region_enabled = true
+region_rect = Rect2(4, 3, 72, 86)
+
+[node name="Chimney" type="Sprite2D" parent="." unique_id=378042425]
+position = Vector2(-30, -73)
+texture = ExtResource("1_hpsik")
+centered = false
+region_enabled = true
+region_rect = Rect2(90, 64, 13, 30)
+
+[node name="AtticWindow" type="Sprite2D" parent="." unique_id=1787910346]
+position = Vector2(-7, -46)
+texture = ExtResource("1_hpsik")
+centered = false
+region_enabled = true
+region_rect = Rect2(81, 8, 14, 13)
+
+[node name="FlowerWindow" type="Sprite2D" parent="." unique_id=55537789]
+position = Vector2(-21, -22)
+texture = ExtResource("1_hpsik")
+centered = false
+region_enabled = true
+region_rect = Rect2(97, 33, 14, 14)
+
+[node name="Door" type="Sprite2D" parent="." unique_id=804603787]
+position = Vector2(4, -22)
+texture = ExtResource("1_hpsik")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 3, 16, 23)
+
+[node name="Steps" type="Sprite2D" parent="." unique_id=2144389136]
+position = Vector2(4, 0)
+texture = ExtResource("1_hpsik")
+centered = false
+region_enabled = true
+region_rect = Rect2(112, 41, 16, 9)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2045253895]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_56bry")
+
+[node name="DoorMarker" type="Marker2D" parent="." unique_id=1614282713]
+position = Vector2(12, 12)

@@ -208,12 +208,18 @@ run={
 
 joypads/ignore_joypad_on_unfocused_application=true
 
+[layer_names]
+
+2d_physics/layer_1="cenario"
+2d_physics/layer_2="jogador"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"

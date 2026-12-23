@@ -1,10 +1,11 @@
 extends Area2D
 class_name MapTransition
+## Passagem para outro mapa. Enquanto target_scene_path estiver vazio, a passagem
+## fica preparada mas não faz nada.
 
 @export_file("*.tscn") var target_scene_path: String
 @export var target_map_id: StringName
 @export var target_entry: StringName = &"start"
-var _locked := false
 
 
 func _ready() -> void:
@@ -12,11 +13,11 @@ func _ready() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if _locked or not body is PlayerController or target_scene_path.is_empty():
+	if not body is PlayerController or target_scene_path.is_empty():
 		return
-	_locked = true
 	var target_scene := load(target_scene_path) as PackedScene
-	if target_scene != null:
-		get_node("/root/WorldManager").call("request_map_change", target_scene, target_entry, body as PlayerController)
-	else:
-		_locked = false
+	if target_scene == null:
+		push_error("Passagem '%s' aponta para uma cena inválida: %s" % [name, target_scene_path])
+		return
+	# Acesso pelo caminho: os testes com --script compilam antes dos autoloads.
+	get_node("/root/WorldManager").request_map_change(target_scene, target_entry, body as PlayerController)

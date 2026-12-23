@@ -4,7 +4,7 @@ RPG 2D de fazenda, exploração e coleção de criaturas. Projeto para Windows e
 
 ## Executar
 
-Abra `project.godot` no Godot 4 e pressione F5. A cena principal inicia o mapa de demonstração da clareira. A saída leste leva ao segundo mapa de testes; a passagem oeste retorna.
+Abra `project.godot` no Godot 4 e pressione F5. A cena principal inicia na fazenda. As saídas leste (vilarejo e campos) e a porta da casa estão preparadas, mas ainda não levam a lugar nenhum. Os mapas técnicos da Fase 03 podem ser abertos por `scenes/levels/test_level.tscn` (F6).
 
 Use WASD ou as setas para mover em quatro direções. A última tecla direcional pressionada tem prioridade. Segure Shift para correr e use a roda do mouse para ajustar o zoom.
 
@@ -18,9 +18,10 @@ $godot = 'D:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.
 & $godot --headless --path . --scene res://scenes/main.tscn --quit-after 2
 & $godot --headless --path . --script tests/test_movement.gd
 & $godot --headless --path . --script tests/test_world.gd
+& $godot --headless --path . --script tests/test_farm.gd
 ```
 
-Os testes aprovados verificam 57 critérios de movimentação e 51 de mapas. A validação visual integral com F5 também foi aprovada.
+As três suítes cobrem movimentação (57 verificações), infraestrutura de mapas (51) e fazenda (@@). A nova composição da fazenda aguarda aprovação visual com F5.
 
 ## Documentação
 
@@ -36,4 +37,20 @@ Os testes aprovados verificam 57 critérios de movimentação e 51 de mapas. A v
 Leia [AGENTS.md](AGENTS.md) antes de futuras alterações. A Fase 04 exige autorização independente.
 
 ### Editar a fazenda no Godot
-Abra `scenes/levels/farm.tscn` para visualizar e editar o cenário no editor 2D. Pinte `Terrain`, `Paths` e `Water` pelas ferramentas de TileMap; mova as instâncias de `scenes/objects/` para reposicionar árvores, arbustos, pedras e casa; ajuste `CollisionShape2D` e os marcadores em `EntryPoints` no painel de cena. As edições ficam salvas na própria cena e não são reconstruídas pelo script ao iniciar o jogo. Ajuste `map_size_tiles` no nó Farm quando alterar a área do mapa para manter os limites da câmera correspondentes.
+Abra `scenes/levels/farm.tscn` no editor 2D. Nada do cenário é gerado por script.
+
+| Quero... | Como fazer |
+|---|---|
+| Abrir um caminho | Selecione `Ground/Grass`, aba TileMap > Terrains > **Abertura**, e pinte. A terra já está embaixo; as bordas se ajustam sozinhas. |
+| Fechar um caminho | Mesma camada, terrain **Grama clara**. |
+| Criar água | Pinte **Agua** em `Ground/Water` e **Abertura** nas mesmas células de `Ground/Grass`. A colisão vem do tile. |
+| Trocar a cor da terra | `Ground/Soil`, terrains **Terra clara** / **Terra escura**. |
+| Escurecer o chão da mata | `Ground/ForestFloor`, terrain **Grama escura**; **Abertura** desfaz. |
+| Mudar cercas | `Fences`, terrain **Cerca**. O mourão quebrado fica na aba Tiles. |
+| Mover ou apagar árvore, arbusto, pedra, objeto | Selecione a instância em `Trees`, `Bushes`, `Rocks` ou `Props`. |
+| Adicionar um objeto | Arraste uma cena de `scenes/objects/` para dentro do grupo correspondente. |
+| Mudar porta, janelas, chaminé, degraus | Expanda `Buildings/Farmhouse`: cada peça é um Sprite2D. Para mudar todas as casas, edite `scenes/objects/buildings/farmhouse.tscn`. |
+| Mudar pontos de chegada | Mova os marcadores em `EntryPoints`. |
+| Ligar uma saída a outro mapa | Preencha `Target Scene Path` no nó em `Passages`. |
+
+Pinte aberturas e água com pelo menos 2 tiles de largura: os atlas não têm peças para faixas de 1 tile. Os retângulos em `ReservedAreas` só aparecem no editor. Ao mudar o tamanho do mapa, ajuste `Map Size Tiles` no nó `Farm` e as formas em `Boundaries`.

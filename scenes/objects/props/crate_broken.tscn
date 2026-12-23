@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/props/static/bloomseed/all_props.png" id="1_037y0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_go1c5"]
+size = Vector2(18, 9)
+
+[node name="CrateBroken" type="StaticBody2D" unique_id=2005162180]
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1761223300]
+texture = ExtResource("1_037y0")
+centered = false
+offset = Vector2(-10, -25)
+region_enabled = true
+region_rect = Rect2(118, 196, 20, 25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=57482307]
+position = Vector2(0, -5.5)
+shape = SubResource("RectangleShape2D_go1c5")

@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/props/static/bloomseed/rocks.png" id="1_b6qeq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_02yr8"]
+size = Vector2(20, 8)
+
+[node name="RockLargeC" type="StaticBody2D" unique_id=113100826]
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1342654962]
+texture = ExtResource("1_b6qeq")
+centered = false
+offset = Vector2(-12, -20)
+region_enabled = true
+region_rect = Rect2(84, 39, 24, 20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=936050099]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_02yr8")

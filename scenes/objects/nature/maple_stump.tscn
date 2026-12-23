@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/props/static/tiny_farm_rpg/maple_tree.png" id="1_xck2b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pqkc6"]
+size = Vector2(11, 4)
+
+[node name="MapleStump" type="StaticBody2D" unique_id=1353291510]
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=394183550]
+texture = ExtResource("1_xck2b")
+centered = false
+offset = Vector2(-7, -10)
+region_enabled = true
+region_rect = Rect2(137, 35, 14, 12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1957716589]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_pqkc6")

@@ -19,3 +19,16 @@ Não confundir ideias sugeridas anteriormente (máquinas, oficinas, equipamentos
 - Replace temporary third-party prototype sprites with commissioned original art after the art direction and production scope are approved.
 - Keep MetroCity 2.0 reserved; do not integrate it into the Phase 03 scenes.
 - Before publishing a build, ensure third-party PNG packs are not redistributed in violation of their terms and include the required Maeve Devs credit for Tiny Farm RPG assets.
+
+## Pendências técnicas das fases 00 a 04 (revisão de 2026-12-22)
+
+| Prioridade | Item | Justificativa |
+|---|---|---|
+| Média | Casa japonesa de dois andares | GDD e WORLD_DESIGN pedem; nenhum asset disponível representa isso. A casa atual é provisória. |
+| Média | Suavidade em monitores acima de 60 Hz | A física roda a 60 Hz sem interpolação. Ativar `physics_interpolation` muda a sensação aprovada e exige reset nos teleportes; testar antes. |
+| Média | Suporte a controle | O jogador já lê o Input Map para teclas, mas eixos e botões de gamepad não estão mapeados nem tratados. |
+| Baixa | Personagem invisível no editor | As animações são montadas ao iniciar, a partir de PlayerVisualProfile. O marcador `EntryPoints/Start` indica a posição. |
+| Baixa | Peças de borda para faixas de 1 tile | Os atlas Bloomseed só cobrem aberturas de 2 tiles ou mais. |
+| Baixa | Animação de caminhada contra obstáculos | O personagem continua andando no lugar quando bloqueado. Comportamento anterior preservado. |
+
+Personalização do protagonista não existe no projeto: segue adiada por decisão registrada em DECISIONS.md.
