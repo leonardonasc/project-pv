@@ -3,25 +3,58 @@
 [ext_resource type="Script" path="res://scripts/time/calendar_settings.gd" id="1_settings"]
 [ext_resource type="Script" path="res://scripts/time/season_data.gd" id="2_season"]
 
+[sub_resource type="Gradient" id="Leaf_summer"]
+offsets = PackedFloat32Array(0.2, 0.45, 0.7, 0.95)
+colors = PackedColorArray(0.220, 0.400, 0.330, 1, 0.330, 0.560, 0.350, 1, 0.480, 0.700, 0.360, 1, 0.740, 0.850, 0.480, 1)
+
+[sub_resource type="Gradient" id="Leaf_autumn"]
+offsets = PackedFloat32Array(0.2, 0.42, 0.65, 0.95)
+colors = PackedColorArray(0.480, 0.250, 0.250, 1, 0.710, 0.400, 0.290, 1, 0.870, 0.590, 0.350, 1, 0.965, 0.810, 0.530, 1)
+
+[sub_resource type="Gradient" id="Grass_winter"]
+offsets = PackedFloat32Array(0.2, 0.5, 0.72, 0.95)
+colors = PackedColorArray(0.720, 0.790, 0.870, 1, 0.900, 0.935, 0.970, 1, 0.965, 0.980, 0.995, 1, 1.000, 1.000, 1.000, 1)
+
+[sub_resource type="Gradient" id="Leaf_winter"]
+offsets = PackedFloat32Array(0.2, 0.42, 0.62, 0.85)
+colors = PackedColorArray(0.184, 0.353, 0.345, 1, 0.365, 0.541, 0.533, 1, 0.725, 0.812, 0.847, 1, 0.984, 0.992, 1.000, 1)
+
 [sub_resource type="Resource" id="Season_spring"]
 script = ExtResource("2_season")
 id = &"spring"
 display_name = "Primavera"
+rain_chance = 0.35
+storm_chance = 0.1
+snow_chance = 0
 
 [sub_resource type="Resource" id="Season_summer"]
 script = ExtResource("2_season")
 id = &"summer"
 display_name = "Verão"
+rain_chance = 0.2
+storm_chance = 0.15
+snow_chance = 0
+foliage = SubResource("Leaf_summer")
 
 [sub_resource type="Resource" id="Season_autumn"]
 script = ExtResource("2_season")
 id = &"autumn"
 display_name = "Outono"
+rain_chance = 0.4
+storm_chance = 0.1
+snow_chance = 0
+foliage = SubResource("Leaf_autumn")
 
 [sub_resource type="Resource" id="Season_winter"]
 script = ExtResource("2_season")
 id = &"winter"
 display_name = "Inverno"
+rain_chance = 0
+storm_chance = 0
+snow_chance = 0.5
+grass = SubResource("Grass_winter")
+foliage = SubResource("Leaf_winter")
+recolors_blossoms = true
 
 [resource]
 script = ExtResource("1_settings")

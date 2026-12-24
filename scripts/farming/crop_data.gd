@@ -16,8 +16,10 @@ class_name CropData
 
 @export_group("Condições")
 @export var needs_tilled_soil := true
-## Sem água no dia, a planta não cresce, mas também não morre.
+## Sem água no dia, a planta não cresce.
 @export var needs_water := true
+## Dias seguidos sem água até a planta morrer. 0 = nunca morre.
+@export_range(0, 112, 1) var days_without_water_limit := 7
 ## Estações em que pode ser plantada e cresce. Vazio = todas.
 @export var seasons: Array[StringName]
 
@@ -45,8 +47,20 @@ func growth_after_day(growth: int, watered: bool, season: StringName) -> int:
 	return mini(growth + 1, days_to_mature)
 
 
+## Verdadeiro se a planta não resiste a tantos dias seguidos sem água.
+func dies_after(dry_days: int) -> bool:
+	return needs_water and days_without_water_limit > 0 and dry_days >= days_without_water_limit
+
+
 func growth_after_harvest() -> int:
 	return maxi(days_to_mature - regrow_days, 0)
+
+
+## Dias crescidos (x) e necessários (y) até a próxima colheita. Depois da primeira,
+## uma cultura recorrente conta só o novo ciclo.
+func progress(growth: int, harvests: int) -> Vector2i:
+	var start := growth_after_harvest() if harvests > 0 and regrow_days > 0 else 0
+	return Vector2i(clampi(growth - start, 0, days_to_mature - start), days_to_mature - start)
 
 
 ## O último estágio só aparece quando já dá para colher.

@@ -1,7 +1,13 @@
 extends Area2D
 class_name MapTransition
-## Passagem para outro mapa. Enquanto target_scene_path estiver vazio, a passagem
-## fica preparada mas não faz nada.
+## Passagem para outro mapa, ativada quando o personagem chega à área de detecção (a
+## forma filha CollisionShape2D, ajustável no editor). Enquanto target_scene_path
+## estiver vazio, a passagem fica preparada mas não faz nada.
+##
+## Quem chega ao mapa já dentro da área precisa sair e voltar para ativá-la, então
+## uma passagem nunca devolve o jogador sozinha.
+
+const CLOSED := "Caminho fechado por enquanto"
 
 enum Activation { TOUCH = -1, MOVING_DOWN = 0, MOVING_LEFT = 1, MOVING_RIGHT = 2, MOVING_UP = 3 }
 
@@ -28,7 +34,10 @@ func _physics_process(_delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	var player := body as PlayerController
-	if player == null or target_scene_path.is_empty():
+	if player == null or target_scene_path.is_empty() or _worlds().is_changing_map():
+		return
+	if not _worlds().is_open(target_map_id):
+		(player.get_node("Hud") as PlayerHud).feed.notify(CLOSED)
 		return
 	if activation == Activation.TOUCH:
 		_activate(player)
@@ -44,5 +53,9 @@ func _on_body_exited(body: Node2D) -> void:
 
 
 func _activate(player: PlayerController) -> void:
-	# Acesso pelo caminho: os testes com --script compilam antes dos autoloads.
-	get_node("/root/WorldManager").request_map_change(target_scene_path, target_entry, player)
+	_worlds().request_map_change(target_scene_path, target_entry, player)
+
+
+# Acesso pelo caminho: os testes com --script compilam antes dos autoloads.
+func _worlds() -> Node:
+	return get_node("/root/WorldManager")

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/npc_data.gd" id="1_npc"]
+[ext_resource type="Script" path="res://scripts/npc/npc_service.gd" id="2_service"]
+[ext_resource type="Script" path="res://scripts/npc/shop_service.gd" id="3_shop"]
+[ext_resource type="Resource" path="res://resources/economy/general_store.tres" id="4_catalog"]
+[ext_resource type="Texture2D" path="res://assets/characters/npcs/provisional/general_merchant.png" id="5_sheet"]
+
+[sub_resource type="Resource" id="Resource_service"]
+script = ExtResource("3_shop")
+shop = ExtResource("4_catalog")
+label = "Comprar e vender"
+
+[resource]
+script = ExtResource("1_npc")
+id = &"general_merchant"
+display_name = "Comerciante do armazém"
+idle_sheet = ExtResource("5_sheet")
+lines = Array[String](["Olá! Compro o que você colher e o que juntar por aí.", "Também tenho um pouco de madeira, pedra e fibra, renovado todo dia."])
+services = Array[ExtResource("2_service")]([SubResource("Resource_service")])

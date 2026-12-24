@@ -18,6 +18,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	root.get_node("GameSession/Ambience").process_mode = Node.PROCESS_MODE_DISABLED
 	var farm := (load("res://scenes/levels/farm.tscn") as PackedScene).instantiate() as WorldMap
 	root.add_child(farm)
 	current_scene = farm

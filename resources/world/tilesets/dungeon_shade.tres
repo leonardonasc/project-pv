@@ -1,0 +1,20 @@
+[gd_resource type="TileSet" format=3]
+
+[sub_resource type="Gradient" id="Gradient_shade"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.3334, 0.6667)
+colors = PackedColorArray(0.11, 0.07, 0.13, 0.4, 0.11, 0.07, 0.13, 0.75, 0.11, 0.07, 0.13, 1)
+
+[sub_resource type="GradientTexture2D" id="Texture_shade"]
+gradient = SubResource("Gradient_shade")
+width = 48
+height = 16
+
+[sub_resource type="TileSetAtlasSource" id="Atlas_0"]
+texture = SubResource("Texture_shade")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+
+[resource]
+sources/0 = SubResource("Atlas_0")

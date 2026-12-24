@@ -65,6 +65,22 @@ func start_next_day() -> void:
 		season_changed.emit(season())
 
 
+## Põe o relógio em uma hora do dia de hoje, sem encerrá-lo.
+func set_time(value: float) -> void:
+	minutes = clampf(value, settings.day_start(), settings.day_end() - 1.0)
+	time_changed.emit(int(minutes))
+
+
+## Vai para o mesmo dia de outra estação deste ano.
+func set_season(index: int) -> void:
+	var year := settings.days_per_season * settings.seasons.size()
+	@warning_ignore("integer_division")
+	day = (day - 1) / year * year + index * settings.days_per_season + day_of_season()
+	day_changed.emit(day)
+	time_changed.emit(int(minutes))
+	season_changed.emit(season())
+
+
 func season() -> SeasonData:
 	@warning_ignore("integer_division")
 	return settings.seasons[((day - 1) / settings.days_per_season) % settings.seasons.size()]

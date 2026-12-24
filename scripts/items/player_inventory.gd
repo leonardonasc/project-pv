@@ -30,6 +30,20 @@ func select(index: int) -> void:
 		selection_changed.emit(next)
 
 
+## Põe um objeto da mochila em um slot da hotbar e o seleciona: no que ele já ocupa, no
+## primeiro livre ou, sem nenhum, no último, trocando com o que está lá.
+func bring_to_hand(uid: String) -> void:
+	var slot := bag.slot_of(uid)
+	if slot == -1:
+		return
+	if slot >= hotbar_size:
+		var free := bag.first_empty()
+		var target := free if free != -1 and free < hotbar_size else hotbar_size - 1
+		bag.move(slot, target)
+		slot = target
+	select(slot)
+
+
 func selected_item() -> ItemData:
 	var stack := bag.stack_at(selected_index)
 	return stack.item if stack != null else null

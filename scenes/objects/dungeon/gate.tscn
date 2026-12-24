@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/dungeon/cup_nooble/dungeon_walls_decor_gates.png" id="1_tex"]
+[ext_resource type="Script" path="res://scripts/dungeon/dungeon_gate.gd" id="2_gate"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/stone_run_01.wav" id="3_sound"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(48, 10)
+
+[node name="DungeonGate" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("2_gate")
+
+[node name="Panels" type="Node2D" parent="."]
+
+[node name="Left" type="Sprite2D" parent="Panels"]
+texture_filter = 1
+position = Vector2(-24, -33)
+texture = ExtResource("1_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 79, 16, 33)
+
+[node name="Middle" type="Sprite2D" parent="Panels"]
+texture_filter = 1
+position = Vector2(-8, -33)
+texture = ExtResource("1_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 79, 16, 33)
+
+[node name="Right" type="Sprite2D" parent="Panels"]
+texture_filter = 1
+position = Vector2(8, -33)
+texture = ExtResource("1_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 79, 16, 33)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_sound")
+volume_db = 0.0
+pitch_scale = 0.55
+bus = &"SFX"

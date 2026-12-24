@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/nature/maple_stump.tscn" id="1_stump"]
+[ext_resource type="PackedScene" path="res://scenes/objects/harvestable/stump.tscn" id="2_harvestable"]
+
+[node name="MapleStumpFresh" instance=ExtResource("1_stump")]
+
+[node name="Harvestable" parent="." instance=ExtResource("2_harvestable")]
+regrow_days = 0

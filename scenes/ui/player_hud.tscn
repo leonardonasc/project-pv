@@ -1,11 +1,29 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/ui/gui/sprout_lands/derived/bar_upright.png" id="20_frame"]
+[ext_resource type="Texture2D" path="res://assets/ui/gui/sprout_lands/derived/vital_health.png" id="20_health"]
+[ext_resource type="Texture2D" path="res://assets/ui/gui/sprout_lands/derived/vital_stamina.png" id="20_stamina"]
+[ext_resource type="Texture2D" path="res://assets/ui/gui/sprout_lands/derived/vital_water.png" id="20_water"]
+[ext_resource type="Script" path="res://scripts/ui/vitals_panel.gd" id="20_vitals"]
+[ext_resource type="Script" path="res://scripts/ui/coin_icon.gd" id="20_coin"]
+[ext_resource type="PackedScene" path="res://scenes/ui/map_window.tscn" id="18_map"]
 [ext_resource type="Script" path="res://scripts/ui/player_hud.gd" id="1_hud"]
 [ext_resource type="Theme" path="res://resources/ui/pokevalley_theme.tres" id="2_theme"]
 [ext_resource type="Script" path="res://scripts/ui/status_panel.gd" id="3_status"]
 [ext_resource type="Script" path="res://scripts/ui/energy_bar.gd" id="4_energy"]
 [ext_resource type="Script" path="res://scripts/ui/notice_feed.gd" id="5_feed"]
 [ext_resource type="Script" path="res://scripts/ui/confirm_dialog.gd" id="6_dialog"]
+[ext_resource type="Texture2D" path="res://assets/ui/gui/sprout_lands/derived/gear.png" id="7_gear"]
+[ext_resource type="Script" path="res://scripts/ui/ui_root.gd" id="8_root"]
+[ext_resource type="Script" path="res://scripts/ui/sky_clock.gd" id="10_sky"]
+[ext_resource type="Texture2D" path="res://assets/ui/gui/sprout_lands/emoji/weather_icons_smal_freel.png" id="11_icons"]
+[ext_resource type="Texture2D" path="res://assets/ui/gui/sprout_lands/emoji/weather_ui_free.png" id="11_frame"]
+[ext_resource type="Script" path="res://scripts/ui/input_hint.gd" id="12_hint"]
+[ext_resource type="Script" path="res://scripts/ui/hint_tooltip.gd" id="13_tooltip"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="9_settings"]
+[ext_resource type="Script" path="res://scripts/ui/dialogue_box.gd" id="14_talk"]
+[ext_resource type="Script" path="res://scripts/ui/shop_window.gd" id="15_shop"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/walrus_sound_queen/concrete_walk_01.wav" id="16_coin"]
 
 [node name="Hud" type="CanvasLayer"]
 layer = 10
@@ -13,11 +31,12 @@ script = ExtResource("1_hud")
 
 [node name="Root" type="Control" parent="."]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
 mouse_filter = 2
 theme = ExtResource("2_theme")
+script = ExtResource("8_root")
 
 [node name="Status" type="PanelContainer" parent="Root"]
 unique_name_in_owner = true
@@ -32,26 +51,89 @@ grow_horizontal = 0
 theme_type_variation = &"CompactPanel"
 script = ExtResource("3_status")
 
-[node name="Lines" type="VBoxContainer" parent="Root/Status"]
+[node name="Column" type="VBoxContainer" parent="Root/Status"]
 layout_mode = 2
-theme_override_constants/separation = 4
+mouse_filter = 2
+theme_override_constants/separation = 3
 
-[node name="Date" type="Label" parent="Root/Status/Lines"]
+[node name="Row" type="HBoxContainer" parent="Root/Status/Column"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Sky" type="Control" parent="Root/Status/Column/Row"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(192, 102)
 layout_mode = 2
-horizontal_alignment = 1
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("10_sky")
+pictures = ExtResource("11_icons")
+frame = ExtResource("11_frame")
 
-[node name="Time" type="Label" parent="Root/Status/Lines"]
+[node name="Lines" type="VBoxContainer" parent="Root/Status/Column/Row"]
+custom_minimum_size = Vector2(126, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Time" type="Label" parent="Root/Status/Column/Row/Lines"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"HeaderLabel"
-horizontal_alignment = 1
 
-[node name="EnergyBar" type="Control" parent="Root/Status/Lines"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 15)
+[node name="Purse" type="HBoxContainer" parent="Root/Status/Column/Row/Lines"]
 layout_mode = 2
-script = ExtResource("4_energy")
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Coin" type="TextureRect" parent="Root/Status/Column/Row/Lines/Purse"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("20_coin")
+
+[node name="Money" type="Label" parent="Root/Status/Column/Row/Lines/Purse"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Bottom" type="HBoxContainer" parent="Root/Status/Column"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Date" type="Label" parent="Root/Status/Column/Bottom"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MoneyChange" type="Label" parent="Root/Status/Column/Bottom"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CoinSound" type="AudioStreamPlayer" parent="Root/Status"]
+unique_name_in_owner = true
+stream = ExtResource("16_coin")
+volume_db = -6.0
+pitch_scale = 2.4
+bus = &"SFX"
+
+[node name="SettingsButton" type="Button" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+metadata/hint = "Configurações"
+focus_mode = 0
+theme_type_variation = &"IconButton"
+icon = ExtResource("7_gear")
 
 [node name="Feed" type="Control" parent="Root"]
 unique_name_in_owner = true
@@ -81,8 +163,8 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_top = -130.0
-offset_bottom = -130.0
+offset_top = -110.0
+offset_bottom = -110.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
@@ -101,27 +183,11 @@ size_flags_horizontal = 4
 mouse_filter = 2
 theme_type_variation = &"CompactPanel"
 
-[node name="Line" type="HBoxContainer" parent="Root/Feed/Center/Prompt"]
-layout_mode = 2
-theme_override_constants/separation = 9
-
-[node name="Key" type="Label" parent="Root/Feed/Center/Prompt/Line"]
-layout_mode = 2
-theme_type_variation = &"HeaderLabel"
-text = "E"
-
-[node name="PromptText" type="Label" parent="Root/Feed/Center/Prompt/Line"]
+[node name="Hints" type="HBoxContainer" parent="Root/Feed/Center/Prompt"]
 unique_name_in_owner = true
 layout_mode = 2
-
-[node name="Shade" type="ColorRect" parent="Root"]
-unique_name_in_owner = true
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-color = Color(0.08, 0.03, 0.07, 0.4)
+mouse_filter = 2
+theme_override_constants/separation = 18
 
 [node name="Hotbar" type="PanelContainer" parent="Root"]
 unique_name_in_owner = true
@@ -135,13 +201,83 @@ offset_top = -12.0
 offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_type_variation = &"HotbarPanel"
 
 [node name="HotbarSlots" type="HBoxContainer" parent="Root/Hotbar"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 3
 
-[node name="InventoryWindow" type="PanelContainer" parent="Root"]
+[node name="Vitals" type="Control" parent="Root"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(102, 126)
+layout_mode = 0
+offset_right = 102.0
+offset_bottom = 126.0
+mouse_filter = 2
+script = ExtResource("20_vitals")
+
+[node name="WaterBar" type="Control" parent="Root/Vitals"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 0.0
+offset_right = 30.0
+offset_bottom = 126.0
+script = ExtResource("4_energy")
+frame = ExtResource("20_frame")
+symbol = ExtResource("20_water")
+color = Color(0.2471, 0.6078, 0.902, 1)
+label = "Água"
+shows_below = 1.0
+
+[node name="HealthBar" type="Control" parent="Root/Vitals"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 36.0
+offset_right = 66.0
+offset_bottom = 126.0
+script = ExtResource("4_energy")
+frame = ExtResource("20_frame")
+symbol = ExtResource("20_health")
+color = Color(0.8471, 0.2, 0.251, 1)
+label = "Vida"
+shows_below = 1.0
+
+[node name="EnergyBar" type="Control" parent="Root/Vitals"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 72.0
+offset_right = 102.0
+offset_bottom = 126.0
+script = ExtResource("4_energy")
+frame = ExtResource("20_frame")
+symbol = ExtResource("20_stamina")
+color = Color(0.9647, 0.7843, 0.1804, 1)
+label = "Stamina"
+shows_below = 0.25
+
+[node name="Menus" type="Control" parent="." node_paths=PackedStringArray("fitted")]
+z_index = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+theme = ExtResource("2_theme")
+script = ExtResource("8_root")
+part = 1
+fitted = [NodePath("InventoryWindow"), NodePath("Dialog/Panel"), NodePath("SettingsMenu/Panel"), NodePath("Dialogue/Panel"), NodePath("Shop/Panel"), NodePath("MapWindow/Panel")]
+
+[node name="Shade" type="ColorRect" parent="Menus"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.08, 0.03, 0.07, 0.4)
+
+[node name="InventoryWindow" type="PanelContainer" parent="Menus"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -153,55 +289,88 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Content" type="VBoxContainer" parent="Root/InventoryWindow"]
+[node name="Content" type="VBoxContainer" parent="Menus/InventoryWindow"]
 layout_mode = 2
-theme_override_constants/separation = 9
+theme_override_constants/separation = 6
 
-[node name="Storage" type="VBoxContainer" parent="Root/InventoryWindow/Content"]
+[node name="Storage" type="VBoxContainer" parent="Menus/InventoryWindow/Content"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-theme_override_constants/separation = 9
+theme_override_constants/separation = 6
 
-[node name="StorageTitle" type="Label" parent="Root/InventoryWindow/Content/Storage"]
+[node name="StorageTitle" type="Label" parent="Menus/InventoryWindow/Content/Storage"]
 layout_mode = 2
-theme_type_variation = &"HeaderLabel"
+size_flags_horizontal = 4
+theme_type_variation = &"TitleLabel"
 text = "Baú"
 horizontal_alignment = 1
 
-[node name="StorageSlots" type="GridContainer" parent="Root/InventoryWindow/Content/Storage"]
+[node name="StorageSlots" type="GridContainer" parent="Menus/InventoryWindow/Content/Storage"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_constants/h_separation = 3
 theme_override_constants/v_separation = 3
 columns = 8
 
-[node name="StorageHint" type="Label" parent="Root/InventoryWindow/Content/Storage"]
+[node name="StorageHints" type="HBoxContainer" parent="Menus/InventoryWindow/Content/Storage"]
 layout_mode = 2
-theme_type_variation = &"HintLabel"
-text = "Clique duplo passa a pilha para o outro lado  •  E ou Esc fecha"
-horizontal_alignment = 1
+theme_override_constants/separation = 24
+alignment = 1
 
-[node name="Title" type="Label" parent="Root/InventoryWindow/Content"]
+[node name="Pass" type="HBoxContainer" parent="Menus/InventoryWindow/Content/Storage/StorageHints"]
 layout_mode = 2
-theme_type_variation = &"HeaderLabel"
+script = ExtResource("12_hint")
+text = "Clique duplo: passar a pilha"
+button = 1
+
+[node name="Close" type="HBoxContainer" parent="Menus/InventoryWindow/Content/Storage/StorageHints"]
+layout_mode = 2
+script = ExtResource("12_hint")
+action = &"inventory_toggle"
+text = "Fechar"
+
+[node name="Title" type="Label" parent="Menus/InventoryWindow/Content"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"TitleLabel"
 text = "Inventário"
 horizontal_alignment = 1
 
-[node name="InventorySlots" type="GridContainer" parent="Root/InventoryWindow/Content"]
+[node name="InventorySlots" type="GridContainer" parent="Menus/InventoryWindow/Content"]
 unique_name_in_owner = true
+size_flags_horizontal = 4
 layout_mode = 2
 theme_override_constants/h_separation = 3
 theme_override_constants/v_separation = 3
 columns = 8
 
-[node name="Hint" type="Label" parent="Root/InventoryWindow/Content"]
+[node name="Hints" type="HBoxContainer" parent="Menus/InventoryWindow/Content"]
 layout_mode = 2
-theme_type_variation = &"HintLabel"
-text = "Arraste para mover  •  Shift + arrastar leva metade  •  Botão direito divide"
-horizontal_alignment = 1
+theme_override_constants/separation = 24
+alignment = 1
 
-[node name="Dialog" type="Control" parent="Root"]
+[node name="Move" type="HBoxContainer" parent="Menus/InventoryWindow/Content/Hints"]
+layout_mode = 2
+script = ExtResource("12_hint")
+text = "Arrastar: mover"
+button = 1
+
+[node name="Half" type="HBoxContainer" parent="Menus/InventoryWindow/Content/Hints"]
+layout_mode = 2
+script = ExtResource("12_hint")
+text = "Levar metade"
+keys = Array[int]([4194325])
+button = 1
+
+[node name="Split" type="HBoxContainer" parent="Menus/InventoryWindow/Content/Hints"]
+layout_mode = 2
+script = ExtResource("12_hint")
+text = "Dividir"
+button = 2
+
+[node name="Dialog" type="Control" parent="Menus"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -210,14 +379,14 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("6_dialog")
 
-[node name="Shade" type="ColorRect" parent="Root/Dialog"]
+[node name="Shade" type="ColorRect" parent="Menus/Dialog"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0.08, 0.03, 0.07, 0.4)
 
-[node name="Panel" type="PanelContainer" parent="Root/Dialog"]
+[node name="Panel" type="PanelContainer" parent="Menus/Dialog"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -227,27 +396,287 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Content" type="VBoxContainer" parent="Root/Dialog/Panel"]
+[node name="Content" type="VBoxContainer" parent="Menus/Dialog/Panel"]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="Question" type="Label" parent="Root/Dialog/Panel/Content"]
+[node name="Question" type="Label" parent="Menus/Dialog/Panel/Content"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"HeaderLabel"
 horizontal_alignment = 1
 
-[node name="Buttons" type="HBoxContainer" parent="Root/Dialog/Panel/Content"]
+[node name="Buttons" type="HBoxContainer" parent="Menus/Dialog/Panel/Content"]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="Accept" type="Button" parent="Root/Dialog/Panel/Content/Buttons"]
+[node name="Accept" type="Button" parent="Menus/Dialog/Panel/Content/Buttons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 
-[node name="Cancel" type="Button" parent="Root/Dialog/Panel/Content/Buttons"]
+[node name="Cancel" type="Button" parent="Menus/Dialog/Panel/Content/Buttons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
+
+[node name="SettingsMenu" parent="Menus" instance=ExtResource("9_settings")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="Dialogue" type="Control" parent="Menus"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("14_talk")
+
+[node name="Panel" type="PanelContainer" parent="Menus/Dialogue"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Sides" type="HBoxContainer" parent="Menus/Dialogue/Panel"]
+custom_minimum_size = Vector2(840, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SpeakerFrame" type="PanelContainer" parent="Menus/Dialogue/Panel/Sides"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"PortraitFrame"
+
+[node name="SpeakerPicture" type="TextureRect" parent="Menus/Dialogue/Panel/Sides/SpeakerFrame"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Content" type="VBoxContainer" parent="Menus/Dialogue/Panel/Sides"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="SpeakerName" type="Label" parent="Menus/Dialogue/Panel/Sides/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+
+[node name="Speech" type="PanelContainer" parent="Menus/Dialogue/Panel/Sides/Content"]
+layout_mode = 2
+theme_type_variation = &"SpeechPanel"
+
+[node name="SpeakerText" type="Label" parent="Menus/Dialogue/Panel/Sides/Content/Speech"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 72)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Answers" type="HBoxContainer" parent="Menus/Dialogue/Panel/Sides/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="MapWindow" parent="Menus" instance=ExtResource("18_map")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="Shop" type="Control" parent="Menus"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("15_shop")
+
+[node name="Shade" type="ColorRect" parent="Menus/Shop"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.08, 0.03, 0.07, 0.4)
+
+[node name="Panel" type="PanelContainer" parent="Menus/Shop"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="Menus/Shop/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Menus/Shop/Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="ShopTitle" type="Label" parent="Menus/Shop/Panel/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"HeaderLabel"
+
+[node name="ShopCoin" type="TextureRect" parent="Menus/Shop/Panel/Content/Header"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("20_coin")
+
+[node name="ShopBalance" type="Label" parent="Menus/Shop/Panel/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+
+[node name="Tabs" type="HBoxContainer" parent="Menus/Shop/Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BuyTab" type="Button" parent="Menus/Shop/Panel/Content/Tabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Comprar"
+
+[node name="SellTab" type="Button" parent="Menus/Shop/Panel/Content/Tabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+toggle_mode = true
+text = "Vender"
+
+[node name="Sides" type="HBoxContainer" parent="Menus/Shop/Panel/Content"]
+custom_minimum_size = Vector2(0, 324)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Scroll" type="ScrollContainer" parent="Menus/Shop/Panel/Content/Sides"]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="ShopItems" type="VBoxContainer" parent="Menus/Shop/Panel/Content/Sides/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Card" type="PanelContainer" parent="Menus/Shop/Panel/Content/Sides"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Right" type="VBoxContainer" parent="Menus/Shop/Panel/Content/Sides/Card"]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+
+[node name="ShopEmpty" type="Label" parent="Menus/Shop/Panel/Content/Sides/Card/Right"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+text = "Você não tem nada que esta loja compre."
+autowrap_mode = 3
+
+[node name="ShopDetails" type="VBoxContainer" parent="Menus/Shop/Panel/Content/Sides/Card/Right"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="ShopItemName" type="Label" parent="Menus/Shop/Panel/Content/Sides/Card/Right/ShopDetails"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+
+[node name="ShopItemText" type="Label" parent="Menus/Shop/Panel/Content/Sides/Card/Right/ShopDetails"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="ShopItemFacts" type="Label" parent="Menus/Shop/Panel/Content/Sides/Card/Right/ShopDetails"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"HintLabel"
+
+[node name="Quantity" type="HBoxContainer" parent="Menus/Shop/Panel/Content/Sides/Card/Right/ShopDetails"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="ShopLess" type="Button" parent="Menus/Shop/Panel/Content/Sides/Card/Right/ShopDetails/Quantity"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 0)
+layout_mode = 2
+text = "-"
+
+[node name="ShopAmount" type="Label" parent="Menus/Shop/Panel/Content/Sides/Card/Right/ShopDetails/Quantity"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="ShopMore" type="Button" parent="Menus/Shop/Panel/Content/Sides/Card/Right/ShopDetails/Quantity"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 0)
+layout_mode = 2
+text = "+"
+
+[node name="ShopMost" type="Button" parent="Menus/Shop/Panel/Content/Sides/Card/Right/ShopDetails/Quantity"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Máx."
+
+[node name="ShopConfirm" type="Button" parent="Menus/Shop/Panel/Content/Sides/Card/Right/ShopDetails"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Footer" type="HBoxContainer" parent="Menus/Shop/Panel/Content"]
+layout_mode = 2
+
+[node name="ShopMessage" type="Label" parent="Menus/Shop/Panel/Content/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ShopClose" type="Button" parent="Menus/Shop/Panel/Content/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Fechar"
+
+[node name="Tooltip" type="PanelContainer" parent="Menus"]
+unique_name_in_owner = true
+visible = false
+z_index = 1
+layout_mode = 0
+mouse_filter = 2
+theme_type_variation = &"TipPanel"
+script = ExtResource("13_tooltip")

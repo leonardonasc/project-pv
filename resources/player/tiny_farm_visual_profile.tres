@@ -3,8 +3,14 @@
 [ext_resource type="Script" uid="uid://ctkxeala6ldp2" path="res://scripts/player_visual_profile.gd" id="1_profile"]
 [ext_resource type="Texture2D" uid="uid://cx8poegcdgwii" path="res://assets/characters/player/tiny_farm_rpg/idle.png" id="2_idle"]
 [ext_resource type="Texture2D" uid="uid://ngckgbifuxpk" path="res://assets/characters/player/tiny_farm_rpg/walk.png" id="3_walk"]
+[ext_resource type="Texture2D" path="res://assets/characters/player/tiny_farm_rpg/carry_idle.png" id="4_cidle"]
+[ext_resource type="Texture2D" path="res://assets/characters/player/tiny_farm_rpg/carry_walk.png" id="5_cwalk"]
 
 [resource]
 script = ExtResource("1_profile")
 idle_sheet = ExtResource("2_idle")
 walk_sheet = ExtResource("3_walk")
+carry_idle_sheet = ExtResource("4_cidle")
+carry_walk_sheet = ExtResource("5_cwalk")
+carry_idle_hands = PackedInt32Array(7, 8, 8, 8)
+carry_walk_hands = PackedInt32Array(8, 8, 7, 8, 8, 7)

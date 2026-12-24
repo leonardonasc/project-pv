@@ -1,0 +1,164 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/world_map.gd" id="1_ymdwo"]
+[ext_resource type="TileSet" path="res://resources/world/tilesets/village_interior.tres" id="2_b3ty5"]
+[ext_resource type="PackedScene" path="res://scenes/objects/interior/rug_large.tscn" id="3_l45ja"]
+[ext_resource type="PackedScene" path="res://scenes/objects/interior/drawers.tscn" id="4_e3oui"]
+[ext_resource type="PackedScene" path="res://scenes/objects/interior/mirror.tscn" id="5_v8vqg"]
+[ext_resource type="PackedScene" path="res://scenes/objects/interior/bookcase_dark.tscn" id="6_1v8bh"]
+[ext_resource type="PackedScene" path="res://scenes/objects/interior/coat_rack.tscn" id="7_3rajq"]
+[ext_resource type="PackedScene" path="res://scenes/objects/interior/long_table.tscn" id="8_6bjhc"]
+[ext_resource type="PackedScene" path="res://scenes/objects/interior/chair_white.tscn" id="9_jc5lx"]
+[ext_resource type="PackedScene" path="res://scenes/objects/interior/plant.tscn" id="10_cq2x5"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="11_fydkc"]
+[ext_resource type="PackedScene" path="res://scenes/objects/map_passage.tscn" id="12_sxmbc"]
+[ext_resource type="Script" path="res://scripts/entry_point.gd" id="13_m0c0m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ttgqo"]
+size = Vector2(28, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uik7j"]
+size = Vector2(192, 82)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pi782"]
+size = Vector2(16, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3uufr"]
+size = Vector2(16, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ltx2v"]
+size = Vector2(80, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f3efn"]
+size = Vector2(80, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r3ffu"]
+size = Vector2(64, 12)
+
+[node name="VillageHouseD" type="Node2D" unique_id=319151690]
+y_sort_enabled = true
+script = ExtResource("1_ymdwo")
+map_id = &"village_house_d"
+map_size_tiles = Vector2i(24, 14)
+daylight_strength = 0.45
+
+[node name="Outside" type="ColorRect" parent="." unique_id=748837801]
+z_index = -20
+offset_left = -608.0
+offset_top = -488.0
+offset_right = 992.0
+offset_bottom = 712.0
+mouse_filter = 2
+color = Color(0.078431375, 0.050980393, 0.08627451, 1)
+
+[node name="Room" type="Node2D" parent="." unique_id=35966071]
+z_index = -10
+
+[node name="Frame" type="ColorRect" parent="Room" unique_id=2101650243]
+offset_left = 108.0
+offset_top = 28.0
+offset_right = 276.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.36862746, 0.20392157, 0.09411765, 1)
+
+[node name="DoorFrame" type="ColorRect" parent="Room" unique_id=1010620874]
+offset_left = 172.0
+offset_top = 176.0
+offset_right = 212.0
+offset_bottom = 196.0
+mouse_filter = 2
+color = Color(0.36862746, 0.20392157, 0.09411765, 1)
+
+[node name="Floor" type="TileMapLayer" parent="Room" unique_id=1069873045]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAHAAIAAAABAAIAAAAHAAMAAAABAAMAAAAHAAQAAAABAAQAAAAHAAUAAAABAAUAAAAHAAYAAAABAAYAAAAHAAcAAAABAAYAAAAHAAgAAAABAAYAAAAHAAkAAAABAAYAAAAHAAoAAAABAAcAAAAIAAIAAAACAAIAAAAIAAMAAAACAAMAAAAIAAQAAAACAAQAAAAIAAUAAAACAAUAAAAIAAYAAAACAAYAAAAIAAcAAAACAAYAAAAIAAgAAAACAAYAAAAIAAkAAAACAAYAAAAIAAoAAAACAAcAAAAJAAIAAAADAAIAAAAJAAMAAAADAAMAAAAJAAQAAAADAAQAAAAJAAUAAAADAAUAAAAJAAYAAAADAAYAAAAJAAcAAAADAAYAAAAJAAgAAAADAAYAAAAJAAkAAAADAAYAAAAJAAoAAAADAAcAAAAKAAIAAAACAAIAAAAKAAMAAAACAAMAAAAKAAQAAAACAAQAAAAKAAUAAAACAAUAAAAKAAYAAAACAAYAAAAKAAcAAAACAAYAAAAKAAgAAAACAAYAAAAKAAkAAAACAAYAAAAKAAoAAAACAAcAAAALAAIAAAADAAIAAAALAAMAAAADAAMAAAALAAQAAAADAAQAAAALAAUAAAADAAUAAAALAAYAAAADAAYAAAALAAcAAAADAAYAAAALAAgAAAADAAYAAAALAAkAAAADAAYAAAALAAoAAAADAAcAAAAMAAIAAAACAAIAAAAMAAMAAAACAAMAAAAMAAQAAAACAAQAAAAMAAUAAAACAAUAAAAMAAYAAAACAAYAAAAMAAcAAAACAAYAAAAMAAgAAAACAAYAAAAMAAkAAAACAAYAAAAMAAoAAAACAAcAAAANAAIAAAADAAIAAAANAAMAAAADAAMAAAANAAQAAAADAAQAAAANAAUAAAADAAUAAAANAAYAAAADAAYAAAANAAcAAAADAAYAAAANAAgAAAADAAYAAAANAAkAAAADAAYAAAANAAoAAAADAAcAAAAOAAIAAAACAAIAAAAOAAMAAAACAAMAAAAOAAQAAAACAAQAAAAOAAUAAAACAAUAAAAOAAYAAAACAAYAAAAOAAcAAAACAAYAAAAOAAgAAAACAAYAAAAOAAkAAAACAAYAAAAOAAoAAAACAAcAAAAPAAIAAAADAAIAAAAPAAMAAAADAAMAAAAPAAQAAAADAAQAAAAPAAUAAAADAAUAAAAPAAYAAAADAAYAAAAPAAcAAAADAAYAAAAPAAgAAAADAAYAAAAPAAkAAAADAAYAAAAPAAoAAAADAAcAAAAQAAIAAAAEAAIAAAAQAAMAAAAEAAMAAAAQAAQAAAAEAAQAAAAQAAUAAAAEAAUAAAAQAAYAAAAEAAYAAAAQAAcAAAAEAAYAAAAQAAgAAAAEAAYAAAAQAAkAAAAEAAYAAAAQAAoAAAAEAAcAAAALAAsAAAADAAYAAAAMAAsAAAACAAYAAAA=")
+tile_set = ExtResource("2_b3ty5")
+
+[node name="WallDecor" type="Node2D" parent="." unique_id=64338183]
+z_index = -9
+
+[node name="Rugs" type="Node2D" parent="." unique_id=468824969]
+z_index = -5
+
+[node name="RugLarge5" parent="Rugs" unique_id=1591475832 instance=ExtResource("3_l45ja")]
+position = Vector2(212, 148)
+
+[node name="Furniture" type="Node2D" parent="." unique_id=1326025911]
+y_sort_enabled = true
+
+[node name="Drawers1" parent="Furniture" unique_id=372400701 instance=ExtResource("4_e3oui")]
+position = Vector2(130, 94)
+
+[node name="Mirror2" parent="Furniture" unique_id=232958774 instance=ExtResource("5_v8vqg")]
+position = Vector2(166, 92)
+
+[node name="BookcaseDark3" parent="Furniture" unique_id=1132285591 instance=ExtResource("6_1v8bh")]
+position = Vector2(224, 92)
+
+[node name="CoatRack4" parent="Furniture" unique_id=1164085788 instance=ExtResource("7_3rajq")]
+position = Vector2(262, 92)
+
+[node name="LongTable6" parent="Furniture" unique_id=1465970775 instance=ExtResource("8_6bjhc")]
+position = Vector2(160, 140)
+
+[node name="ChairWhite7" parent="Furniture" unique_id=413216727 instance=ExtResource("9_jc5lx")]
+position = Vector2(126, 136)
+
+[node name="Plant8" parent="Furniture" unique_id=115060961 instance=ExtResource("10_cq2x5")]
+position = Vector2(262, 166)
+
+[node name="Player" parent="." unique_id=653567371 instance=ExtResource("11_fydkc")]
+position = Vector2(192, 166)
+
+[node name="Passages" type="Node2D" parent="." unique_id=1849845737]
+
+[node name="VillagePassage" parent="Passages" unique_id=1956435842 instance=ExtResource("12_sxmbc")]
+position = Vector2(192, 190)
+target_scene_path = "res://scenes/levels/village.tscn"
+target_map_id = &"village"
+target_entry = &"from_house_d"
+
+[node name="CollisionShape2D" parent="Passages/VillagePassage" index="0" unique_id=342465478]
+shape = SubResource("RectangleShape2D_ttgqo")
+
+[node name="EntryPoints" type="Node2D" parent="." unique_id=1024592291]
+
+[node name="Start" type="Marker2D" parent="EntryPoints" unique_id=453398426]
+position = Vector2(192, 168)
+script = ExtResource("13_m0c0m")
+facing = 3
+
+[node name="FromVillage" type="Marker2D" parent="EntryPoints" unique_id=198721349]
+position = Vector2(192, 168)
+script = ExtResource("13_m0c0m")
+facing = 3
+
+[node name="Boundaries" type="StaticBody2D" parent="." unique_id=155977687 groups=["map_bounds"]]
+collision_mask = 0
+
+[node name="Wall" type="CollisionShape2D" parent="Boundaries" unique_id=450356695]
+position = Vector2(192, 41)
+shape = SubResource("RectangleShape2D_uik7j")
+
+[node name="Left" type="CollisionShape2D" parent="Boundaries" unique_id=1941557689]
+position = Vector2(104, 100)
+shape = SubResource("RectangleShape2D_pi782")
+
+[node name="Right" type="CollisionShape2D" parent="Boundaries" unique_id=1120764906]
+position = Vector2(280, 100)
+shape = SubResource("RectangleShape2D_3uufr")
+
+[node name="DoorLeft" type="CollisionShape2D" parent="Boundaries" unique_id=1488805825]
+position = Vector2(136, 190)
+shape = SubResource("RectangleShape2D_ltx2v")
+
+[node name="DoorRight" type="CollisionShape2D" parent="Boundaries" unique_id=35112370]
+position = Vector2(248, 190)
+shape = SubResource("RectangleShape2D_f3efn")
+
+[node name="DoorEnd" type="CollisionShape2D" parent="Boundaries" unique_id=151601105]
+position = Vector2(192, 204)
+shape = SubResource("RectangleShape2D_r3ffu")
+
+[editable path="Passages/VillagePassage"]

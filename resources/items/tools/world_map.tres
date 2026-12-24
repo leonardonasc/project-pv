@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MapItem" format=3]
+
+[ext_resource type="Script" path="res://scripts/map/map_item.gd" id="1"]
+[ext_resource type="Texture2D" path="res://resources/items/tools/world_map.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"world_map"
+display_name = "Mapa"
+description = "Com ele na mão, clique para ver onde você está."
+icon = ExtResource("2")
+category = 0
+max_stack = 1

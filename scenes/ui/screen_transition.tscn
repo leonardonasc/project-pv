@@ -8,3 +8,24 @@ script = ExtResource("1_script")
 
 [node name="Square" type="Polygon2D" parent="."]
 color = Color(0, 0, 0, 1)
+
+[node name="Announcement" type="VBoxContainer" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="AnnouncementTitle" type="Label" parent="Announcement"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"AnnouncementLabel"
+horizontal_alignment = 1
+
+[node name="AnnouncementSubtitle" type="Label" parent="Announcement"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"AnnouncementSmallLabel"
+horizontal_alignment = 1

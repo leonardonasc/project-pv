@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/interiors/penzilla/furniture_state_1.png" id="1_y2dw4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fbnqp"]
+size = Vector2(42, 12)
+
+[node name="Bathtub" type="StaticBody2D" unique_id=1485563699]
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1325930384]
+texture_filter = 1
+texture = ExtResource("1_y2dw4")
+centered = false
+offset = Vector2(-22, -25)
+region_enabled = true
+region_rect = Rect2(81, 263, 44, 25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=455542991]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_fbnqp")

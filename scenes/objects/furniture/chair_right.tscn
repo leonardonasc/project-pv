@@ -1,6 +1,9 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/environments/interiors/tiny_farm_rpg/interior.png" id="1_fu15s"]
+[ext_resource type="PackedScene" path="res://scenes/objects/furniture/movable.tscn" id="9_movable"]
+[ext_resource type="Resource" path="res://resources/items/decorations/chair.tres" id="item"]
+[ext_resource type="Resource" path="res://resources/furniture/chair_facings.tres" id="facings"]
+[ext_resource type="Texture2D" path="res://assets/environments/interiors/penzilla/chairs.png" id="1_fu15s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uv14e"]
 size = Vector2(9, 5)
@@ -11,10 +14,16 @@ collision_mask = 0
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=524889788]
 texture = ExtResource("1_fu15s")
 centered = false
-offset = Vector2(-5, -18)
+offset = Vector2(-8, -28)
 region_enabled = true
-region_rect = Rect2(35, 125, 10, 18)
+region_rect = Rect2(48, 3, 16, 28)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=251690420]
 position = Vector2(0, -3.5)
 shape = SubResource("RectangleShape2D_uv14e")
+
+[node name="Movable" parent="." instance=ExtResource("9_movable")]
+item = ExtResource("item")
+footprint = Rect2(-4, -6, 9, 5)
+facing_set = ExtResource("facings")
+facing = 3

@@ -12,6 +12,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	root.get_node("GameSession/Ambience").process_mode = Node.PROCESS_MODE_DISABLED
 	var level := FIRST.instantiate() as DemoMap
 	root.add_child(level)
 	current_scene = level

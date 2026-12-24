@@ -1,12 +1,20 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/environments/props/static/bloomseed/bushes.png" id="1_pu4nf"]
+[ext_resource type="Texture2D" path="res://assets/environments/props/static/cup_nooble/cherry_blossom_biom.png" id="1_pu4nf"]
 
-[node name="BushLightRound" type="Node2D" unique_id=1099763698]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
+size = Vector2(12, 5)
+
+[node name="BushLightRound" type="StaticBody2D" unique_id=1099763698]
+collision_mask = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=461165344]
 texture = ExtResource("1_pu4nf")
 centered = false
-offset = Vector2(-14, -26)
+offset = Vector2(-8, -14)
 region_enabled = true
-region_rect = Rect2(50, 19, 28, 26)
+region_rect = Rect2(32, 64, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_base")

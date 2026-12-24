@@ -1,5 +1,6 @@
 [gd_scene load_steps=5 format=3]
 
+[ext_resource type="Script" path="res://scripts/player/player_vital.gd" id="26_vital"]
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1_controller"]
 [ext_resource type="Resource" path="res://resources/player/tiny_farm_visual_profile.tres" id="2_profile"]
 
@@ -9,7 +10,7 @@
 [ext_resource type="Script" path="res://scripts/items/player_inventory.gd" id="5_inventory"]
 [ext_resource type="Script" path="res://scripts/player_energy.gd" id="6_energy"]
 [ext_resource type="Script" path="res://scripts/tools/tool_user.gd" id="7_tool_user"]
-[ext_resource type="Script" path="res://scripts/tools/target_indicator.gd" id="8_indicator"]
+[ext_resource type="Script" path="res://scripts/targeting/target_indicator.gd" id="8_indicator"]
 [ext_resource type="PackedScene" path="res://scenes/ui/player_hud.tscn" id="9_hud"]
 [ext_resource type="Script" path="res://scripts/items/item_data.gd" id="10_item"]
 [ext_resource type="Resource" path="res://resources/items/tools/hoe.tres" id="11_hoe"]
@@ -24,6 +25,15 @@
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/grass_shuffle_02.wav" id="g2"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/grass_shuffle_03.wav" id="g3"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/grass_shuffle_04.wav" id="g4"]
+
+[ext_resource type="Script" path="res://scripts/targeting/player_targeting.gd" id="18_targeting"]
+[ext_resource type="Script" path="res://scripts/furniture/furniture_mover.gd" id="19_mover"]
+[ext_resource type="Script" path="res://scripts/furniture/decoration_placer.gd" id="24_placer"]
+[ext_resource type="Script" path="res://scripts/furniture/held_item_view.gd" id="25_carried"]
+[ext_resource type="Script" path="res://scripts/emotes/player_emotes.gd" id="20_emotes"]
+[ext_resource type="Resource" path="res://resources/emotes/emote_catalog.tres" id="21_emotes"]
+[ext_resource type="Script" path="res://scripts/debug/selection_overlay.gd" id="22_overlay"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/wood_drop_02.wav" id="23_place"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_harvest"]
 random_pitch = 1.06
@@ -58,7 +68,7 @@ enabled = true
 
 [node name="Footsteps" type="AudioStreamPlayer" parent="."]
 volume_db = -8.0
-bus = &"SFX"
+bus = &"Footsteps"
 script = ExtResource("3_footsteps")
 library = ExtResource("4_library")
 
@@ -71,6 +81,12 @@ ExtResource("17_potato"): 5
 
 [node name="Energy" type="Node" parent="."]
 script = ExtResource("6_energy")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("26_vital")
+
+[node name="Targeting" type="Node2D" parent="."]
+script = ExtResource("18_targeting")
 
 [node name="ToolUser" type="Node2D" parent="."]
 script = ExtResource("7_tool_user")
@@ -95,5 +111,32 @@ script = ExtResource("16_interactor")
 stream = SubResource("AudioStreamRandomizer_harvest")
 volume_db = -6.0
 bus = &"SFX"
+
+[node name="FurnitureMover" type="Node2D" parent="."]
+script = ExtResource("19_mover")
+
+[node name="PlaceSound" type="AudioStreamPlayer" parent="FurnitureMover"]
+stream = ExtResource("23_place")
+volume_db = -8.0
+bus = &"SFX"
+
+[node name="DecorationPlacer" type="Node2D" parent="."]
+script = ExtResource("24_placer")
+
+[node name="HeldItem" type="Node2D" parent="."]
+visible = false
+z_index = 2
+position = Vector2(0, -23)
+texture_filter = 1
+script = ExtResource("25_carried")
+
+[node name="Emotes" type="Node2D" parent="."]
+z_index = 2
+position = Vector2(0, -25)
+script = ExtResource("20_emotes")
+catalog = ExtResource("21_emotes")
+
+[node name="SelectionOverlay" type="Node2D" parent="."]
+script = ExtResource("22_overlay")
 
 [node name="Hud" parent="." instance=ExtResource("9_hud")]

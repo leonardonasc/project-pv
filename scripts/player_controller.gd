@@ -1,6 +1,7 @@
 class_name PlayerController
 extends CharacterBody2D
 
+const CARRY := "carry_"
 const DIRECTION_ACTIONS := {
 	&"move_left": Vector2.LEFT,
 	&"move_right": Vector2.RIGHT,
@@ -10,6 +11,8 @@ const DIRECTION_ACTIONS := {
 
 @export_range(1.0, 500.0, 1.0) var walk_speed: float = 48.0
 @export_range(1.0, 700.0, 1.0) var run_speed: float = 72.0
+## Quantas vezes mais rápido se anda com o cheat de velocidade no máximo.
+@export_range(1.0, 40.0, 1.0) var top_speed_cheat: float = 15.0
 @export_range(0.5, 4.0, 0.25) var default_camera_zoom: float = 2.0
 @export_range(0.5, 4.0, 0.25) var minimum_camera_zoom: float = 1.0
 @export_range(0.5, 8.0, 0.25) var maximum_camera_zoom: float = 4.0
@@ -20,8 +23,17 @@ const DIRECTION_ACTIONS := {
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var camera: Camera2D = $Camera2D
 
+## Nome escolhido pelo jogador ao criar a partida.
+var display_name := ""
+## De 0 (normal) a 100. Só para testes: ver CheatsPage.
+var speed_cheat := 0.0
+
 var facing_index: int = 0
 var animation_state: String = "idle"
+## Braços erguidos, segurando algo acima da cabeça.
+var carrying := false:
+	set(value):
+		carrying = value and visual_profile.can_carry()
 # Teclas direcionais seguradas, da mais antiga para a mais recente. Cada item
 # guarda {"key": int, "direction": Vector2}.
 var held_directions: Array[Dictionary] = []
@@ -46,6 +58,7 @@ func _ready() -> void:
 	sprite.position = visual_profile.sprite_offset
 	camera.offset = sprite.position
 	sprite.sprite_frames = _build_sprite_frames()
+	sprite.animation = &"idle_down"
 	_update_animation(Vector2.ZERO, false)
 
 
@@ -55,18 +68,18 @@ func _physics_process(_delta: float) -> void:
 	if not input_direction.is_zero_approx():
 		set_facing_from_direction(input_direction)
 	var is_running := Input.is_action_pressed("run") and not input_direction.is_zero_approx()
-	velocity = calculate_velocity(input_direction, is_running)
+	velocity = calculate_velocity(input_direction, is_running) * lerpf(1.0, top_speed_cheat, speed_cheat / 100.0)
 	_update_animation(input_direction, is_running)
 	move_and_slide()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	# Sem Ctrl a roda troca o item da hotbar.
-	if event is InputEventMouseButton and event.pressed and event.ctrl_pressed and not controls_locked:
-		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			adjust_camera_zoom(1)
-		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			adjust_camera_zoom(-1)
+	if controls_locked:
+		return
+	if event.is_action_pressed("zoom_in"):
+		adjust_camera_zoom(1)
+	elif event.is_action_pressed("zoom_out"):
+		adjust_camera_zoom(-1)
 
 
 func _input(event: InputEvent) -> void:
@@ -168,10 +181,16 @@ func _set_camera_zoom(value: float) -> void:
 func _update_animation(input_direction: Vector2, is_running: bool) -> void:
 	var direction_name := _facing_name()
 	var next_state := "idle" if input_direction.is_zero_approx() else ("run" if is_running else "walk")
-	var next_animation := next_state + "_" + direction_name
+	var next_animation := (CARRY if carrying else "") + next_state + "_" + direction_name
 	sprite.flip_h = facing_index == 1
 	if sprite.animation != next_animation:
+		# Erguer ou baixar os braços não interrompe o passo.
+		var same_step := String(sprite.animation).trim_prefix(CARRY) == next_animation.trim_prefix(CARRY)
+		var frame := sprite.frame
+		var progress := sprite.frame_progress
 		sprite.play(next_animation)
+		if same_step:
+			sprite.set_frame_and_progress(frame, progress)
 	sprite.speed_scale = 1.5 if next_state == "run" else 1.0
 	animation_state = next_state
 
@@ -195,21 +214,27 @@ func _build_sprite_frames() -> SpriteFrames:
 	var frames := SpriteFrames.new()
 	for animation_name in frames.get_animation_names():
 		frames.remove_animation(animation_name)
-	_add_directional_animation(frames, "idle_down", visual_profile.idle_sheet, visual_profile.down_row, visual_profile.idle_frame_count, visual_profile.idle_fps)
-	_add_directional_animation(frames, "idle_up", visual_profile.idle_sheet, visual_profile.up_row, visual_profile.idle_frame_count, visual_profile.idle_fps)
-	_add_directional_animation(frames, "idle_right", visual_profile.idle_sheet, visual_profile.side_row, visual_profile.idle_frame_count, visual_profile.idle_fps)
-	_add_directional_animation(frames, "idle_left", visual_profile.idle_sheet, visual_profile.side_row, visual_profile.idle_frame_count, visual_profile.idle_fps)
-	_add_directional_animation(frames, "walk_down", visual_profile.walk_sheet, visual_profile.down_row, visual_profile.walk_frame_count, visual_profile.walk_fps)
-	_add_directional_animation(frames, "walk_up", visual_profile.walk_sheet, visual_profile.up_row, visual_profile.walk_frame_count, visual_profile.walk_fps)
-	_add_directional_animation(frames, "walk_right", visual_profile.walk_sheet, visual_profile.side_row, visual_profile.walk_frame_count, visual_profile.walk_fps)
-	_add_directional_animation(frames, "walk_left", visual_profile.walk_sheet, visual_profile.side_row, visual_profile.walk_frame_count, visual_profile.walk_fps)
-	_add_directional_animation(frames, "run_down", visual_profile.walk_sheet, visual_profile.down_row, visual_profile.walk_frame_count, visual_profile.walk_fps)
-	_add_directional_animation(frames, "run_up", visual_profile.walk_sheet, visual_profile.up_row, visual_profile.walk_frame_count, visual_profile.walk_fps)
-	_add_directional_animation(frames, "run_right", visual_profile.walk_sheet, visual_profile.side_row, visual_profile.walk_frame_count, visual_profile.walk_fps)
-	_add_directional_animation(frames, "run_left", visual_profile.walk_sheet, visual_profile.side_row, visual_profile.walk_frame_count, visual_profile.walk_fps)
+	_add_motions(frames, "", visual_profile.idle_sheet, visual_profile.walk_sheet)
+	if visual_profile.can_carry():
+		_add_motions(frames, CARRY, visual_profile.carry_idle_sheet, visual_profile.carry_walk_sheet)
 	for animation_name in frames.get_animation_names():
 		frames.set_animation_loop(animation_name, true)
 	return frames
+
+
+func _add_motions(frames: SpriteFrames, prefix: String, idle_sheet: Texture2D, walk_sheet: Texture2D) -> void:
+	var rows := {"down": visual_profile.down_row, "up": visual_profile.up_row, "left": visual_profile.side_row, "right": visual_profile.side_row}
+	for direction: String in rows:
+		_add_directional_animation(frames, prefix + "idle_" + direction, idle_sheet, rows[direction], visual_profile.idle_frame_count, visual_profile.idle_fps)
+		for motion: String in ["walk_", "run_"]:
+			_add_directional_animation(frames, prefix + motion + direction, walk_sheet, rows[direction], visual_profile.walk_frame_count, visual_profile.walk_fps)
+
+
+## Altura das mãos erguidas no quadro atual, em relação aos pés.
+func raised_hands_height() -> float:
+	var hands := visual_profile.carry_idle_hands if animation_state == "idle" else visual_profile.carry_walk_hands
+	var line := hands[sprite.frame] if sprite.frame < hands.size() else 0
+	return sprite.position.y - visual_profile.frame_size.y * 0.5 + line
 
 
 func _add_directional_animation(frames: SpriteFrames, animation_name: StringName, sheet: Texture2D, row: int, frame_count: int, fps: float) -> void:

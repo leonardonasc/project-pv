@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://scripts/economy/shop_data.gd" id="1_shop"]
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="2_item"]
+[ext_resource type="Resource" path="res://resources/items/seeds/onion_seeds.tres" id="onion_seeds"]
+[ext_resource type="Resource" path="res://resources/items/seeds/potato_seeds.tres" id="potato_seeds"]
+[ext_resource type="Resource" path="res://resources/items/seeds/strawberry_seeds.tres" id="strawberry_seeds"]
+
+[resource]
+script = ExtResource("1_shop")
+id = &"seed_shop"
+display_name = "Loja de sementes"
+sells = Array[ExtResource("2_item")]([ExtResource("potato_seeds"), ExtResource("onion_seeds"), ExtResource("strawberry_seeds")])
+buys = Array[int]([])

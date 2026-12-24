@@ -8,6 +8,10 @@ signal map_change_finished
 const TELEPORT_DIAGNOSTIC_THRESHOLD := 64.0
 const LOCK := &"map_change"
 
+## Mapas fora do jogo por enquanto: as passagens até eles não funcionam e eles não
+## aparecem no mapa. As cenas continuam no projeto; esvazie a lista para reabrir tudo.
+@export var closed_maps: Array[StringName] = [&"rural_path", &"village", &"wild_fields"]
+
 var _changing := false
 var transition_count := 0
 ## Estado dos mapas já visitados, por map_id. GameSession o grava no save.
@@ -57,6 +61,10 @@ func _process(_delta: float) -> void:
 	_last_player_position = player_position
 	_last_camera_center = camera_center
 	_pending_transition_reason = ""
+
+
+func is_open(map_id: StringName) -> bool:
+	return map_id not in closed_maps
 
 
 func is_changing_map() -> bool:
@@ -111,6 +119,7 @@ func _swap_map(scene: PackedScene, entry: StringName, player: PlayerController, 
 	var source_position := player.global_position
 	if source is WorldMap:
 		map_states[String(source_id)] = source.capture_state()
+		ObjectIds.clean(map_states, (player.get_node("Inventory") as PlayerInventory).bag.to_data())
 	if while_covered.is_valid():
 		while_covered.call()
 	var placeholder := destination.find_player()

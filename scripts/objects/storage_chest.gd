@@ -18,9 +18,28 @@ var contents: Inventory
 
 func _ready() -> void:
 	contents = Inventory.new(capacity)
+	var piece := get_node_or_null("Movable") as Movable
+	if piece != null and piece.is_collectible():
+		contents.refused_items = [piece.item.id]
 	for item: ItemData in starting_items:
 		contents.add(item, starting_items[item])
 	($InteractionPoint as InteractionPoint).interacted.connect(_on_interacted)
+
+
+## Onde o mapa guarda o conteúdo. Um baú que não veio com a cena usa a própria identidade.
+func storage_key() -> String:
+	var piece := get_node_or_null("Movable") as Movable
+	return String(storage_id) if piece == null or ObjectIds.is_of_scene(piece.uid) or piece.uid.is_empty() else piece.uid
+
+
+## O que vai junto para a mochila.
+func pack_state() -> Dictionary:
+	return {"contents": contents.to_data()}
+
+
+func load_state(state: Dictionary) -> void:
+	if state.get("contents") is Array:
+		restore(state.contents)
 
 
 func restore(data: Array) -> void:

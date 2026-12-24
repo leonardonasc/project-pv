@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DecorationData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/interiors/penzilla/furniture_state_1.png" id="1_sheet"]
+[ext_resource type="Script" path="res://scripts/items/decoration_data.gd" id="2_script"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("1_sheet")
+region = Rect2(5, 4, 21, 24)
+
+[resource]
+script = ExtResource("2_script")
+scene_path = "res://scenes/objects/furniture/dresser.tscn"
+places = 3
+id = &"dresser"
+display_name = "Cômoda"
+description = "Móvel com tampo para objetos pequenos."
+icon = SubResource("AtlasTexture_icon")
+category = 4

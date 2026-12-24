@@ -1,0 +1,105 @@
+[gd_resource type="Resource" script_class="WorldAtlas" format=3]
+
+[ext_resource type="Script" path="res://scripts/map/world_atlas.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/map/map_region.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/map/map_place.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/generated/world_map/farm.png" id="p_farm"]
+[ext_resource type="Texture2D" path="res://assets/generated/world_map/rural_path.png" id="p_rural_path"]
+[ext_resource type="Texture2D" path="res://assets/generated/world_map/village.png" id="p_village"]
+[ext_resource type="Texture2D" path="res://assets/generated/world_map/wild_fields.png" id="p_wild_fields"]
+
+[sub_resource type="Resource" id="R_farm"]
+script = ExtResource("2")
+map_id = &"farm"
+title = "Fazenda"
+picture = ExtResource("p_farm")
+area = Rect2i(0, 0, 60, 30)
+
+[sub_resource type="Resource" id="R_rural_path"]
+script = ExtResource("2")
+map_id = &"rural_path"
+title = "Caminho rural"
+picture = ExtResource("p_rural_path")
+area = Rect2i(64, -3, 58, 34)
+
+[sub_resource type="Resource" id="R_village"]
+script = ExtResource("2")
+map_id = &"village"
+title = "Vilarejo"
+picture = ExtResource("p_village")
+area = Rect2i(126, -10, 60, 42)
+
+[sub_resource type="Resource" id="R_wild_fields"]
+script = ExtResource("2")
+map_id = &"wild_fields"
+title = "Campos silvestres"
+picture = ExtResource("p_wild_fields")
+area = Rect2i(63, 40, 68, 48)
+
+[sub_resource type="Resource" id="P_0"]
+script = ExtResource("3")
+title = "Sua casa"
+region = &"farm"
+tile = Vector2(19.5, 8)
+interior_id = &"farmhouse"
+
+[sub_resource type="Resource" id="P_1"]
+script = ExtResource("3")
+title = "Sementes"
+region = &"farm"
+tile = Vector2(33.5, 11)
+interior_id = &"seed_shop"
+
+[sub_resource type="Resource" id="P_2"]
+script = ExtResource("3")
+title = "Armazém"
+region = &"farm"
+tile = Vector2(42.5, 11)
+interior_id = &"general_store"
+
+[sub_resource type="Resource" id="P_3"]
+script = ExtResource("3")
+title = "Casa"
+region = &"village"
+tile = Vector2(27, 10)
+interior_id = &"village_house_a"
+
+[sub_resource type="Resource" id="P_4"]
+script = ExtResource("3")
+title = "Casa"
+region = &"village"
+tile = Vector2(20, 32)
+interior_id = &"village_house_b"
+
+[sub_resource type="Resource" id="P_5"]
+script = ExtResource("3")
+title = "Casa"
+region = &"village"
+tile = Vector2(36, 32)
+interior_id = &"village_house_c"
+
+[sub_resource type="Resource" id="P_6"]
+script = ExtResource("3")
+title = "Casa"
+region = &"village"
+tile = Vector2(52, 13)
+interior_id = &"village_house_d"
+
+[sub_resource type="Resource" id="P_7"]
+script = ExtResource("3")
+title = "Casa"
+region = &"village"
+tile = Vector2(53, 31)
+interior_id = &"village_house_e"
+
+[sub_resource type="Resource" id="P_8"]
+script = ExtResource("3")
+title = "Mina"
+region = &"farm"
+tile = Vector2(56.5, 8)
+interior_id = &"dungeon_test"
+
+[resource]
+script = ExtResource("1")
+regions = Array[ExtResource("2")]([SubResource("R_farm"), SubResource("R_rural_path"), SubResource("R_village"), SubResource("R_wild_fields")])
+places = Array[ExtResource("3")]([SubResource("P_0"), SubResource("P_1"), SubResource("P_2"), SubResource("P_3"), SubResource("P_4"), SubResource("P_5"), SubResource("P_6"), SubResource("P_7"), SubResource("P_8")])

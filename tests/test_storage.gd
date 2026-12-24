@@ -7,9 +7,11 @@ func _play() -> void:
 	var bag := inventory.bag
 	_check(chest.contents.capacity == 24 and chest.contents.count_of(&"onion_seeds") == 5 and chest.contents.count_of(&"strawberry_seeds") == 5, "the chest starts with seeds")
 	await _stand(Vector2(138, 122), LEFT)
-	_check(hud.feed.get_node("%Prompt").visible and hud.feed.get_node("%PromptText").text == "Abrir baú", "the chest shows its prompt")
-	await _press(KEY_E)
-	_check(hud.is_open() and hud.storage_slots.size() == 24 and hud.get_node("%Storage").is_visible_in_tree() and not hud.get_node("%Hotbar").visible, "E opens the chest next to the bag")
+	var lid := chest.position + Vector2(0, -6)
+	await _point_at(lid)
+	_check(hud.feed.get_node("%Prompt").visible and hud.feed.hint_for(&"interact") == "Abrir baú", "the chest shows its prompt")
+	await _interact_at(lid)
+	_check(hud.is_open() and hud.storage_slots.size() == 24 and hud.get_node("%Storage").is_visible_in_tree() and not hud.get_node("%Hotbar").visible, "right click opens the chest next to the bag")
 	_check(player.controls_locked and clock.is_paused(), "player and clock stop meanwhile")
 	await process_frame
 	await process_frame
@@ -26,11 +28,11 @@ func _play() -> void:
 	bag.move(6, wood)
 	hud.storage_slots[0]._drop_data(Vector2.ZERO, {"inventory": bag, "index": wood, "quantity": 30})
 	_check(chest.contents.stack_at(0).item.id == &"wood" and bag.stack_at(wood).item.id == &"potato_seeds" and total.call(&"potato_seeds") == 10, "different items change places")
-	hud.storage_slots[0]._gui_input(_click(MOUSE_BUTTON_RIGHT))
+	hud.storage_slots[0]._gui_input(_slot_click(MOUSE_BUTTON_RIGHT))
 	_check(chest.contents.stack_at(0).quantity == 15 and chest.contents.count_of(&"wood") == 30, "stacks can be split inside the chest")
-	hud.storage_slots[1]._gui_input(_click(MOUSE_BUTTON_LEFT, true))
+	hud.storage_slots[1]._gui_input(_slot_click(MOUSE_BUTTON_LEFT, true))
 	_check(bag.count_of(&"onion_seeds") == 5 and chest.contents.count_of(&"onion_seeds") == 0, "a double click sends the whole stack over")
-	hud.inventory_slots[wood]._gui_input(_click(MOUSE_BUTTON_LEFT, true))
+	hud.inventory_slots[wood]._gui_input(_slot_click(MOUSE_BUTTON_LEFT, true))
 	_check(chest.contents.count_of(&"potato_seeds") == 5 and bag.count_of(&"potato_seeds") == 5, "in both directions")
 
 	var saved := chest.contents.to_data()
@@ -43,7 +45,7 @@ func _play() -> void:
 
 	for code in [KEY_ESCAPE, KEY_E, KEY_I]:
 		if not hud.is_open():
-			await _press(KEY_E)
+			await _interact_at(lid)
 		_check(hud.is_open(), "chest opens again")
 		await _press(code)
 		await _wait(2)
@@ -60,7 +62,7 @@ func _play() -> void:
 	_check(again != chest and again.contents.to_data() == saved, "contents are kept after leaving the house")
 
 
-func _click(button: MouseButton, double := false) -> InputEventMouseButton:
+func _slot_click(button: MouseButton, double := false) -> InputEventMouseButton:
 	var event := InputEventMouseButton.new()
 	event.button_index = button
 	event.pressed = true

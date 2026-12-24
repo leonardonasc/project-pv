@@ -1,12 +1,18 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/environments/interiors/tiny_farm_rpg/interior.png" id="1_b71mi"]
+[ext_resource type="PackedScene" path="res://scenes/objects/furniture/movable.tscn" id="9_movable"]
+[ext_resource type="Resource" path="res://resources/items/decorations/wall_clock.tres" id="item"]
+[ext_resource type="Texture2D" path="res://assets/environments/interiors/penzilla/small_items.png" id="1_b71mi"]
 
 [node name="Clock" type="Node2D" unique_id=198105740]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=441008043]
 texture = ExtResource("1_b71mi")
 centered = false
-offset = Vector2(-6, -13)
+offset = Vector2(-7, -14)
 region_enabled = true
-region_rect = Rect2(1, 18, 13, 13)
+region_rect = Rect2(80, 16, 15, 15)
+
+[node name="Movable" parent="." instance=ExtResource("9_movable")]
+kind = 3
+item = ExtResource("item")

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="FacingSet" format=3]
+
+[ext_resource type="Script" path="res://scripts/furniture/facing_set.gd" id="1_set"]
+[ext_resource type="Script" path="res://scripts/furniture/facing_data.gd" id="2_data"]
+
+[sub_resource type="Resource" id="Facing_0"]
+script = ExtResource("2_data")
+region = Rect2(0, 3, 16, 28)
+offset = Vector2(-8, -28)
+body = Rect2(-5, -6, 10, 5)
+
+[sub_resource type="Resource" id="Facing_1"]
+script = ExtResource("2_data")
+region = Rect2(16, 3, 16, 28)
+offset = Vector2(-8, -28)
+body = Rect2(-4.5, -6, 9, 5)
+footprint = Rect2(-4, -6, 9, 5)
+
+[sub_resource type="Resource" id="Facing_2"]
+script = ExtResource("2_data")
+region = Rect2(32, 3, 16, 28)
+offset = Vector2(-8, -28)
+body = Rect2(-5, -6, 10, 5)
+
+[sub_resource type="Resource" id="Facing_3"]
+script = ExtResource("2_data")
+region = Rect2(48, 3, 16, 28)
+offset = Vector2(-8, -28)
+body = Rect2(-4.5, -6, 9, 5)
+footprint = Rect2(-4, -6, 9, 5)
+
+[resource]
+script = ExtResource("1_set")
+facings = Array[ExtResource("2_data")]([SubResource("Facing_0"), SubResource("Facing_1"), SubResource("Facing_2"), SubResource("Facing_3")])

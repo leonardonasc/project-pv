@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CurrencyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/economy/currency_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/totuslotus/coin3_16x16.png" id="2_icons"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_coin"]
+atlas = ExtResource("2_icons")
+region = Rect2(1, 1, 14, 14)
+
+[resource]
+script = ExtResource("1_script")
+singular = "moeda"
+plural = "moedas"
+icon = SubResource("AtlasTexture_coin")
+initial_balance = 50
+maximum_balance = 9999999

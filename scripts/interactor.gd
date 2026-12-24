@@ -1,27 +1,27 @@
 extends Node2D
 class_name Interactor
-## Tecla de interação do jogador: usa o objeto mais próximo ou colhe a planta
-## madura à frente ou sob os pés.
+## Interação do jogador: usa o objeto sob o mouse ou colhe a planta madura
+## apontada.
 
 ## Texto da ação disponível agora; vazio quando não há nenhuma.
 signal prompt_changed(text: String)
 signal refused(reason: String)
-
-const INTERACTION_LAYER := 1 << 2
+signal harvested
 
 var prompt := ""
-
-var _point: InteractionPoint
-var _crop_cell := Vector2i.ZERO
+## O que o mouse aponta e responde à interação, ou null.
+var current_aim: TargetAim
 
 @onready var _player: PlayerController = get_parent()
 @onready var _inventory: PlayerInventory = $"../Inventory"
 @onready var _tools: ToolUser = $"../ToolUser"
+@onready var _targeting: PlayerTargeting = $"../Targeting"
 @onready var _harvest_sound: AudioStreamPlayer = $HarvestSound
 
 
 func _physics_process(_delta: float) -> void:
-	var next := _find() if not _player.controls_locked else ""
+	current_aim = _find() if _can_interact() else null
+	var next := current_aim.prompt if current_aim != null and current_aim.valid else ""
 	if next != prompt:
 		prompt = next
 		prompt_changed.emit(prompt)
@@ -33,41 +33,40 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func try_interact() -> bool:
-	# Procura de novo: o alvo do último quadro pode já ter saído do mapa.
-	if _player.controls_locked or _find().is_empty():
+	if not _can_interact():
 		return false
-	if _point != null:
-		_point.interact(_player)
-	elif _tools.field().harvest(_crop_cell, _inventory.bag):
+	# Procura de novo: o alvo do último quadro pode já ter saído do mapa.
+	var aim := _find()
+	if aim == null:
+		return false
+	if not aim.valid:
+		refused.emit(aim.reason)
+		return false
+	_player.face(_targeting.facing_towards(aim))
+	if aim.interaction != null:
+		aim.interaction.interact(_player)
+	elif _tools.field().harvest(aim.cell, _inventory.bag):
 		_harvest_sound.play()
+		harvested.emit()
 	else:
 		refused.emit("Inventário cheio")
 	return true
 
 
-func _find() -> String:
-	_point = _nearest_point()
-	if _point != null:
-		return _point.prompt
-	var field := _tools.field() if _tools.map() != null else null
-	if field != null:
-		for reach: int in [1, 0]:
-			_crop_cell = _tools.facing_cell(reach)
-			var plant := field.plant_at(_crop_cell)
-			if plant != null and plant.is_mature():
-				return "Colher " + plant.crop.display_name.to_lower()
-	return ""
+func _can_interact() -> bool:
+	return not _player.controls_locked and _tools.map() != null and not _targeting.is_over_interface()
 
 
-func _nearest_point() -> InteractionPoint:
-	var query := PhysicsPointQueryParameters2D.new()
-	query.position = global_position + ToolUser.FEET
-	query.collision_mask = INTERACTION_LAYER
-	query.collide_with_areas = true
-	query.collide_with_bodies = false
-	var nearest: InteractionPoint
-	for hit in get_world_2d().direct_space_state.intersect_point(query):
-		var found := hit.collider as InteractionPoint
-		if found != null and (nearest == null or global_position.distance_squared_to(found.global_position) < global_position.distance_squared_to(nearest.global_position)):
-			nearest = found
-	return nearest
+func _find() -> TargetAim:
+	var point := _targeting.pointer()
+	var aim := _targeting.aim_at_interaction(point)
+	if aim != null:
+		return aim
+	var field := _tools.field()
+	var plant := field.plant_at(PlayerTargeting.cell_at(point)) if field != null else null
+	if plant == null or not plant.is_mature():
+		return null
+	aim = _targeting.aim_at_cell(point, PlayerTargeting.HAND_REACH)
+	aim.prompt = "Colher " + plant.crop.display_name.to_lower()
+	aim.valid = aim.is_reachable()
+	return aim

@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/structures/cup_nooble/small_house_with_door.png" id="1_house"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(48, 47)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_left"]
+size = Vector2(20, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_right"]
+size = Vector2(4, 5)
+
+[node name="VillageHouseB" type="StaticBody2D"]
+collision_mask = 0
+
+[node name="Body" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-24, -61)
+texture = ExtResource("1_house")
+centered = false
+region_enabled = true
+region_rect = Rect2(68, 128, 56, 62)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(4, -28.5)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="DoorwayLeft" type="CollisionShape2D" parent="."]
+position = Vector2(-10, -2.5)
+shape = SubResource("RectangleShape2D_left")
+
+[node name="DoorwayRight" type="CollisionShape2D" parent="."]
+position = Vector2(26, -2.5)
+shape = SubResource("RectangleShape2D_right")
+
+[node name="DoorMarker" type="Marker2D" parent="."]
+position = Vector2(12, 12)

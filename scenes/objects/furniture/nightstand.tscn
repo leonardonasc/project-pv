@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/environments/interiors/tiny_farm_rpg/interior.png" id="1_vu6cy"]
+[ext_resource type="PackedScene" path="res://scenes/objects/furniture/movable.tscn" id="9_movable"]
+[ext_resource type="Resource" path="res://resources/items/decorations/nightstand.tres" id="item"]
+[ext_resource type="Texture2D" path="res://assets/environments/interiors/penzilla/furniture_state_1.png" id="1_vu6cy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ixm5l"]
 size = Vector2(14, 8)
@@ -11,10 +13,17 @@ collision_mask = 0
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1711016881]
 texture = ExtResource("1_vu6cy")
 centered = false
-offset = Vector2(-8, -16)
+offset = Vector2(-8, -25)
 region_enabled = true
-region_rect = Rect2(128, 120, 16, 16)
+region_rect = Rect2(48, 5, 16, 25)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2117076026]
 position = Vector2(0, -5)
 shape = SubResource("RectangleShape2D_ixm5l")
+
+[node name="Movable" parent="." instance=ExtResource("9_movable")]
+item = ExtResource("item")
+footprint = Rect2(-7, -8, 14, 7)
+surface_width = 14.0
+surface_height = 20.0
+old_surface_height = 12.0

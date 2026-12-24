@@ -12,11 +12,12 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	root.get_node("GameSession/Ambience").process_mode = Node.PROCESS_MODE_DISABLED
 	_check_library()
 	var farm := await _open("res://scenes/levels/farm.tscn")
 	var player := farm.find_player()
 	var steps := player.get_node("Footsteps") as Footsteps
-	_check(steps.bus == &"SFX" and AudioServer.get_bus_index("SFX") > 0, "footsteps play on their own SFX bus")
+	_check(steps.bus == &"Footsteps" and AudioServer.get_bus_index("Footsteps") > 0, "footsteps play on their own bus")
 	steps.stepped.connect(func(surface: StringName) -> void: heard.append(surface))
 
 	for spec in [[Vector2(480, 224), &"dirt"], [Vector2(400, 176), &"dirt"], [Vector2(450, 150), &"grass"]]:

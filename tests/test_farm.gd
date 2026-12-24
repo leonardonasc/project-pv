@@ -2,7 +2,6 @@ extends SceneTree
 
 const FARM := preload("res://scenes/levels/farm.tscn")
 const MAIN := preload("res://scenes/main.tscn")
-const HOUSE_PARTS := ["Body", "Chimney", "AtticWindow", "FlowerWindow", "Door", "Steps"]
 const GRID_STEP := 8
 
 var checks := 0
@@ -14,6 +13,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	root.get_node("GameSession/Ambience").process_mode = Node.PROCESS_MODE_DISABLED
 	var pristine := FARM.instantiate()
 	var authored := _describe(pristine)
 	pristine.free()
@@ -51,14 +51,14 @@ func _check_player(farm: WorldMap, player: PlayerController) -> void:
 	_check((hitbox.shape as RectangleShape2D).size == Vector2(12, 4) and hitbox.position == Vector2(0, -2), "approved player hitbox is unchanged")
 	_check(is_equal_approx(player.walk_speed, 48.0) and is_equal_approx(player.run_speed, 72.0), "approved speeds are unchanged")
 	var camera := player.camera
-	_check(camera.limit_left == 0 and camera.limit_top == 0 and camera.limit_right == 640 and camera.limit_bottom == 480, "camera limits match the 40x30 farm")
+	_check(camera.limit_left == 0 and camera.limit_top == 0 and camera.limit_right == 960 and camera.limit_bottom == 480, "camera limits match the 60x30 farm")
 	_check(player.position == (farm.get_node("EntryPoints/Start") as Marker2D).position, "player starts at the Start marker")
-	for entry: String in ["from_village", "from_wilderness", "from_house"]:
+	for entry: String in ["from_village", "from_wilderness", "from_house", "from_seed_shop", "from_general_store", "from_dungeon"]:
 		_check(farm.world_spawn(entry) == (farm.get_node("EntryPoints/" + entry.to_pascal_case()) as Marker2D).position, entry + " resolves to its marker by name")
 	for _i in 40:
 		player.adjust_camera_zoom(-1)
 	var view := farm.get_viewport_rect().size / camera.zoom
-	_check(view.x <= 640.01 and view.y <= 480.01, "minimum zoom never shows the area outside the farm")
+	_check(view.x <= 960.01 and view.y <= 480.01, "minimum zoom never shows the area outside the farm")
 	for _i in 60:
 		player.adjust_camera_zoom(1)
 	_check(is_equal_approx(camera.zoom.x, player.maximum_camera_zoom), "maximum zoom still works on the farm")
@@ -70,15 +70,18 @@ func _check_editable_structure(farm: WorldMap) -> void:
 		var group := farm.get_node_or_null(container)
 		_check(group != null and group.get_child_count() > 0 and group.y_sort_enabled and group.get_children().all(func(node: Node) -> bool: return not node.scene_file_path.is_empty()), container + " holds only reusable scene instances and is Y-sorted")
 	var clean_names := true
+	# The interface has nodes of its own, created by the engine's containers.
 	for node in farm.find_children("*", "", true, false):
-		clean_names = clean_names and not String(node.name).contains("@")
+		clean_names = clean_names and (not String(node.name).contains("@") or farm.get_node("Player").is_ancestor_of(node))
 	_check(clean_names, "no node has an auto-generated name")
 	var house := farm.get_node("Buildings/Farmhouse")
-	_check(HOUSE_PARTS.all(func(part: String) -> bool: return house.get_node_or_null(part) is Sprite2D), "each house part is an individual sprite")
+	var body := house.get_node_or_null("Body") as Sprite2D
+	_check(body != null and body.region_enabled and body.region_rect.has_area() and Rect2(Vector2.ZERO, body.texture.get_size()).encloses(body.region_rect), "the house is a single sprite cut from its sheet")
+	_check(body != null and house.find_children("*", "Sprite2D", true, false) == [body] and is_equal_approx(body.position.y + body.region_rect.size.y, 3.0), "the drawing, with its own door and windows, stands on the house base, with only its shadow in front")
 	_check(farm.is_editable_instance(house), "house parts are editable inside the farm scene")
 	_check(not house.y_sort_enabled, "house parts sort together from the house base")
 	for passage in farm.get_node("Passages").get_children():
-		_check(passage is MapTransition and passage.collision_mask == 2 and passage.target_scene_path.is_empty() == (passage.name != &"HousePassage"), passage.name + " is configured; only the house is connected")
+		_check(passage is MapTransition and passage.collision_mask == 2 and ResourceLoader.exists(passage.target_scene_path), passage.name + " leads to an existing map")
 
 
 func _check_layers(farm: WorldMap) -> void:
@@ -143,7 +146,7 @@ func _check_reachability(farm: WorldMap, player: PlayerController) -> void:
 			if space.intersect_shape(query, 1).is_empty():
 				visited[next] = true
 				queue.append(next)
-	var bounds := Rect2(0, 0, 648, 488)
+	var bounds := Rect2(0, 0, 968, 488)
 	_check(visited.keys().all(func(cell: Vector2i) -> bool: return bounds.has_point(cell * GRID_STEP)), "player cannot leave the map anywhere")
 	for marker: Marker2D in farm.get_node("EntryPoints").get_children():
 		_check(visited.has(Vector2i(marker.position) / GRID_STEP), marker.name + " is reachable from the start")
@@ -158,13 +161,16 @@ func _check_reachability(farm: WorldMap, player: PlayerController) -> void:
 
 
 func _check_map_edges(player: PlayerController) -> void:
+	# Where the exits lead is covered by the region and journey tests.
+	for exit: String in ["VillagePassage", "WildernessPassage"]:
+		current_scene.get_node("Passages/" + exit).target_scene_path = ""
 	for y in [226.0, 386.0]:
-		player.position = Vector2(600, y)
+		player.position = Vector2(920, y)
 		_send_key(player, KEY_D, true)
 		for _i in 90:
 			await physics_frame
 		_send_key(player, KEY_D, false)
-		_check(player.position.x > 620.0 and player.position.x <= 640.0, "an inactive exit stops the player at the map edge")
+		_check(player.position.x > 940.0 and player.position.x <= 960.0, "an inactive exit stops the player at the map edge")
 	player.position = Vector2(200, 180)
 	_send_key(player, KEY_A, true)
 	for _i in 90:
@@ -205,6 +211,9 @@ func _describe(node: Node) -> Array:
 	var result := []
 	for child in node.find_children("*", "Node2D", true, false):
 		var player := node.get_node("Player")
+		var details := node.get_node_or_null(SeasonLook.DETAILS)
+		if details != null and (child == details or details.is_ancestor_of(child)):
+			continue
 		if child != player and not player.is_ancestor_of(child):
 			result.append([node.get_path_to(child), child.transform])
 	return result

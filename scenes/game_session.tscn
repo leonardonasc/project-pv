@@ -1,21 +1,73 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/weather/weather.gd" id="10_weather"]
+[ext_resource type="Script" path="res://scripts/weather/weather_view.gd" id="11_view"]
+[ext_resource type="Script" path="res://scripts/weather/ambience.gd" id="12_ambience"]
+[ext_resource type="Script" path="res://scripts/weather/season_look.gd" id="13_season"]
+[ext_resource type="Resource" path="res://resources/items/tools/world_map.tres" id="14_map"]
 [ext_resource type="Script" path="res://scripts/game_session.gd" id="1_session"]
 [ext_resource type="Script" path="res://scripts/time/game_clock.gd" id="2_clock"]
 [ext_resource type="Resource" path="res://resources/world/calendar.tres" id="3_calendar"]
 [ext_resource type="Resource" path="res://resources/items/item_catalog.tres" id="4_catalog"]
 [ext_resource type="Script" path="res://scripts/time/daylight.gd" id="5_daylight"]
 [ext_resource type="Gradient" path="res://resources/world/daylight.tres" id="6_colors"]
+[ext_resource type="Script" path="res://scripts/economy/wallet.gd" id="7_wallet"]
+[ext_resource type="Resource" path="res://resources/economy/currency.tres" id="8_currency"]
+[ext_resource type="Script" path="res://scripts/economy/shop_ledger.gd" id="9_shops"]
 
 [node name="GameSession" type="Node"]
 script = ExtResource("1_session")
 item_catalog = ExtResource("4_catalog")
+map_item = ExtResource("14_map")
 
 [node name="Clock" type="Node" parent="."]
 script = ExtResource("2_clock")
 settings = ExtResource("3_calendar")
 
-[node name="Daylight" type="CanvasModulate" parent="." node_paths=PackedStringArray("clock")]
+[node name="Wallet" type="Node" parent="."]
+script = ExtResource("7_wallet")
+currency = ExtResource("8_currency")
+
+[node name="Shops" type="Node" parent="." node_paths=PackedStringArray("clock")]
+script = ExtResource("9_shops")
+clock = NodePath("../Clock")
+
+[node name="Weather" type="Node" parent="." node_paths=PackedStringArray("clock")]
+script = ExtResource("10_weather")
+clock = NodePath("../Clock")
+
+[node name="WeatherView" type="CanvasLayer" parent="." node_paths=PackedStringArray("weather")]
+layer = 5
+script = ExtResource("11_view")
+weather = NodePath("../Weather")
+
+[node name="Drops" type="Control" parent="WeatherView"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Flash" type="ColorRect" parent="WeatherView"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.92, 0.95, 1, 0)
+
+[node name="Ambience" type="Node" parent="." node_paths=PackedStringArray("clock", "weather", "view")]
+process_mode = 3
+script = ExtResource("12_ambience")
+clock = NodePath("../Clock")
+weather = NodePath("../Weather")
+view = NodePath("../WeatherView")
+
+[node name="SeasonLook" type="Node" parent="." node_paths=PackedStringArray("clock")]
+script = ExtResource("13_season")
+clock = NodePath("../Clock")
+
+[node name="Daylight" type="CanvasModulate" parent="." node_paths=PackedStringArray("clock", "weather")]
 script = ExtResource("5_daylight")
 colors = ExtResource("6_colors")
 clock = NodePath("../Clock")
+weather = NodePath("../Weather")

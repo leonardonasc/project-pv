@@ -1,0 +1,172 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/dungeon/cup_nooble/dungeon_walls.png" id="1_tex"]
+[ext_resource type="Texture2D" path="res://assets/environments/dungeon/cup_nooble/rocks.png" id="2_rocks"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_back"]
+size = Vector2(96, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_side"]
+size = Vector2(36, 7)
+
+[node name="MineEntrance" type="StaticBody2D"]
+collision_mask = 0
+
+[node name="TopMiddleLeft" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-32, -46)
+texture = ExtResource("1_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 192, 16, 16)
+
+[node name="TopDoorLeft" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-16, -46)
+texture = ExtResource("1_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 192, 16, 16)
+
+[node name="TopDoorRight" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -46)
+texture = ExtResource("1_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 192, 16, 16)
+
+[node name="TopMiddleRight" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(16, -46)
+texture = ExtResource("1_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 272, 16, 16)
+
+[node name="MiddleLeft" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-48, -30)
+texture = ExtResource("1_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 240, 16, 16)
+
+[node name="MiddleMiddleLeft" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-32, -30)
+texture = ExtResource("1_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 240, 16, 16)
+
+[node name="MiddleDoorLeft" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-16, -30)
+texture = ExtResource("1_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 320, 16, 16)
+
+[node name="MiddleDoorRight" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -30)
+texture = ExtResource("1_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 320, 16, 16)
+
+[node name="MiddleMiddleRight" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(16, -30)
+texture = ExtResource("1_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(80, 240, 16, 16)
+
+[node name="MiddleRight" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(32, -30)
+texture = ExtResource("1_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 240, 16, 16)
+
+[node name="BaseLeft" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-48, -14)
+texture = ExtResource("1_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 256, 16, 16)
+
+[node name="BaseMiddleLeft" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-32, -14)
+texture = ExtResource("1_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 256, 16, 16)
+
+[node name="BaseDoorLeft" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-16, -14)
+texture = ExtResource("1_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 336, 16, 16)
+
+[node name="BaseDoorRight" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -14)
+texture = ExtResource("1_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 336, 16, 16)
+
+[node name="BaseMiddleRight" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(16, -14)
+texture = ExtResource("1_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 304, 16, 16)
+
+[node name="BaseRight" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(32, -14)
+texture = ExtResource("1_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 256, 16, 16)
+
+[node name="RockLeft" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-54, -11)
+texture = ExtResource("2_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 3, 16, 12)
+
+[node name="RockRight" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(36, -11)
+texture = ExtResource("2_rocks")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 18, 16, 13)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_back")
+
+[node name="DoorwayLeft" type="CollisionShape2D" parent="."]
+position = Vector2(-30, -3.5)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="DoorwayRight" type="CollisionShape2D" parent="."]
+position = Vector2(30, -3.5)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="DoorMarker" type="Marker2D" parent="."]
+position = Vector2(0, 12)

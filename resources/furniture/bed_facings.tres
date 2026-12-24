@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="FacingSet" format=3]
+
+[ext_resource type="Script" path="res://scripts/furniture/facing_set.gd" id="1_set"]
+[ext_resource type="Script" path="res://scripts/furniture/facing_data.gd" id="2_data"]
+
+[sub_resource type="Resource" id="Facing_0"]
+script = ExtResource("2_data")
+region = Rect2(87, 8, 18, 34)
+offset = Vector2(-9, -34)
+body = Rect2(-8, -29, 16, 28)
+footprint = Rect2(-8, -26, 16, 25)
+
+[sub_resource type="Resource" id="Facing_1"]
+script = ExtResource("2_data")
+region = Rect2(80, 52, 32, 24)
+offset = Vector2(-16, -24)
+body = Rect2(-15, -17, 30, 16)
+footprint = Rect2(-15, -16, 30, 15)
+
+[resource]
+script = ExtResource("1_set")
+facings = Array[ExtResource("2_data")]([SubResource("Facing_0"), SubResource("Facing_1")])

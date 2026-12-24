@@ -1,12 +1,19 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/environments/interiors/tiny_farm_rpg/interior.png" id="1_fk8il"]
+[ext_resource type="PackedScene" path="res://scenes/objects/furniture/movable.tscn" id="9_movable"]
+[ext_resource type="Resource" path="res://resources/items/decorations/lamp.tres" id="item"]
+[ext_resource type="Texture2D" path="res://assets/environments/interiors/penzilla/furniture_state_1.png" id="1_fk8il"]
 
 [node name="Lamp" type="Node2D" unique_id=752301608]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1395552737]
 texture = ExtResource("1_fk8il")
 centered = false
-offset = Vector2(-5, -16)
+offset = Vector2(-7, -24)
 region_enabled = true
-region_rect = Rect2(34, 0, 11, 16)
+region_rect = Rect2(2, 260, 13, 25)
+
+[node name="Movable" parent="." instance=ExtResource("9_movable")]
+kind = 2
+item = ExtResource("item")
+footprint = Rect2(-4, -5, 8, 5)

@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/furniture/movable.tscn" id="9_movable"]
+[ext_resource type="Script" path="res://scripts/objects/fence.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/environments/props/static/tiny_farm_rpg/fence_s_copiar.png" id="2_sheet"]
+[ext_resource type="Script" path="res://scripts/interaction_point.gd" id="3_point"]
+[ext_resource type="Resource" path="res://resources/items/decorations/fence.tres" id="intact"]
+[ext_resource type="Resource" path="res://resources/items/decorations/fence_damaged.tres" id="damaged"]
+[ext_resource type="Resource" path="res://resources/items/materials/wood.tres" id="wood"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/wood_drop_03.wav" id="sound"]
+
+[sub_resource type="RectangleShape2D" id="Box_6x4"]
+size = Vector2(6, 4)
+
+[sub_resource type="RectangleShape2D" id="Box_8x4"]
+size = Vector2(8, 4)
+
+[sub_resource type="RectangleShape2D" id="Box_6x10"]
+size = Vector2(6, 10)
+
+[sub_resource type="RectangleShape2D" id="Box_6x6"]
+size = Vector2(6, 6)
+
+[sub_resource type="RectangleShape2D" id="Box_16x10"]
+size = Vector2(16, 10)
+
+[node name="Fence" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("1_script")
+intact_item = ExtResource("intact")
+damaged_item = ExtResource("damaged")
+repair_material = ExtResource("wood")
+repair_cost = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_sheet")
+centered = false
+offset = Vector2(-8, -13)
+region_enabled = true
+region_rect = Rect2(16, 64, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+shape = SubResource("Box_6x4")
+
+[node name="North" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("Box_6x10")
+disabled = true
+
+[node name="East" type="CollisionShape2D" parent="."]
+position = Vector2(4, -1)
+shape = SubResource("Box_8x4")
+disabled = true
+
+[node name="South" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0)
+shape = SubResource("Box_6x6")
+disabled = true
+
+[node name="West" type="CollisionShape2D" parent="."]
+position = Vector2(-4, -1)
+shape = SubResource("Box_8x4")
+disabled = true
+
+[node name="InteractionPoint" type="Area2D" parent="."]
+position = Vector2(0, -2)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("3_point")
+interaction_id = &"fence"
+keep_reachable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionPoint"]
+shape = SubResource("Box_16x10")
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("sound")
+volume_db = -6.0
+bus = &"SFX"
+
+[node name="Movable" parent="." instance=ExtResource("9_movable")]
+item = ExtResource("intact")
+footprint = Rect2(-8, -13, 16, 16)
+blocking = Rect2(-8, -13, 16, 16)
+grid = 16

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/interiors/penzilla/furniture_state_1.png" id="1_vl34y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ycx1d"]
+size = Vector2(12, 6)
+
+[node name="Chair" type="StaticBody2D" unique_id=1339484642]
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1039603472]
+texture_filter = 1
+texture = ExtResource("1_vl34y")
+centered = false
+offset = Vector2(-9, -28)
+region_enabled = true
+region_rect = Rect2(127, 3, 17, 28)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1767447838]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_ycx1d")

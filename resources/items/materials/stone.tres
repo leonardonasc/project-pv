@@ -13,3 +13,5 @@ id = &"stone"
 display_name = "Pedra"
 description = "Obtida ao quebrar pedras."
 icon = SubResource("AtlasTexture_faoq6")
+buy_price = 6
+sell_price = 2

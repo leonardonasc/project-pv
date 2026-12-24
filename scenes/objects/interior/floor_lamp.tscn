@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/interiors/penzilla/furniture_state_1.png" id="1_wlb21"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e5204"]
+size = Vector2(8, 5)
+
+[node name="FloorLamp" type="StaticBody2D" unique_id=230336346]
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=607838677]
+texture_filter = 1
+texture = ExtResource("1_wlb21")
+centered = false
+offset = Vector2(-8, -46)
+region_enabled = true
+region_rect = Rect2(96, 112, 16, 46)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=103750821]
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_e5204")

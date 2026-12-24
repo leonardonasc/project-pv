@@ -14,6 +14,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	root.get_node("GameSession/Ambience").process_mode = Node.PROCESS_MODE_DISABLED
 	var farm := (load("res://scenes/levels/farm.tscn") as PackedScene).instantiate() as WorldMap
 	root.add_child(farm)
 	current_scene = farm
@@ -98,11 +99,11 @@ func _check_drag() -> void:
 	click.button_index = MOUSE_BUTTON_LEFT
 	from._gui_input(click)
 	_check(from.highlighted and inventory.selected_index == 6, "clicking outside the first row highlights without changing the tool")
-	var tooltip := from._make_custom_tooltip("") as Control
+	var tooltip := from.tooltip_content()
 	var texts := tooltip.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
 	_check(texts.has("Madeira") and texts.any(func(text: String) -> bool: return text.contains("13 de 99")), "tooltip shows name and quantity")
 	tooltip.free()
-	_check(hud.inventory_slots[23]._get_tooltip(Vector2.ZERO).is_empty(), "empty slots have no tooltip")
+	_check(hud.inventory_slots[23].tooltip_content() == null, "empty slots have no tooltip")
 
 
 func _check_layout() -> void:
@@ -112,7 +113,7 @@ func _check_layout() -> void:
 		await _wait(3)
 		var view := root.get_visible_rect()
 		var bar := (hud.get_node("Root/Hotbar") as Control).get_global_rect()
-		var window := (hud.get_node("Root/InventoryWindow") as Control).get_global_rect()
+		var window := (hud.get_node("Menus/InventoryWindow") as Control).get_global_rect()
 		_check(view.encloses(bar) and view.encloses(window) and absf(bar.get_center().x - view.get_center().x) <= 1.0 and bar.position.y > view.size.y * 0.7 and not bar.intersects(window), "hotbar is centred at the bottom and nothing overlaps at %s" % resolution)
 	hud.set_open(false)
 

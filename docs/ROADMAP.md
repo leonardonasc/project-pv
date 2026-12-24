@@ -12,10 +12,13 @@ Cada fase exige autorização independente e aprovação antes de avançar.
 | 05 | Casa, transições e áudio — concluída; visual e jogabilidade aprovados, com correções de orientação e áudio aplicadas | Interior de ambiente único editável, com cama e baú preparados para interação; transição animada reutilizável entre fazenda e casa; passos por superfície em bus próprio. |
 | 06 | Inventário e hotbar — concluída e aprovada | Itens como recursos, mochila de 24 slots, hotbar de 8 slots sobre a mesma mochila, arrastar, dividir e empilhar. |
 | 07 | Ferramentas — concluída e aprovada | Enxada, regador, machado, picareta e foice; terra preparada e regada; coletáveis configuráveis; integração de energia desligada. |
-| 08 | Primeiro ciclo jogável — implementado, aguardando aprovação | Acordar, trabalhar, plantar, regar, colher, guardar no baú, dormir e reabrir com o progresso salvo. Reúne agricultura, relógio e estações, energia, cama, baú e save. |
-| A definir | Caminho rural | Trilha conforme WORLD_DESIGN.md, conecta fazenda e vila. |
-| A definir | Vilarejo | Praça, rio, pavimentação e arquitetura aprovadas; sem serviços inventados. |
-| A definir | Campos silvestres | Região grande conforme WORLD_DESIGN.md, múltiplos acessos previamente validados. |
+| 08 | Primeiro ciclo jogável — implementado, aguardando aprovação | Acordar, trabalhar, plantar, regar, colher, guardar no baú, dormir e reabrir com o progresso salvo. Ajustes do playtest (mira pelo mouse, controles, configurações e debug; depois portas automáticas, móveis reposicionáveis, relógio visual e escala da interface) implementados, aguardando aprovação. Do terceiro playtest: transporte acima da cabeça, rotação, móveis e cama guardáveis e escala por controle deslizante. Fonte monogram aplicada. Reúne agricultura, relógio e estações, energia, cama, baú e save. |
+| 09 | Coleta e recursos — renovação implementada, aguardando aprovação | Árvores, pedras e arbustos coletados voltam depois de um prazo por objeto. Níveis de picareta e madeira de tocos, troncos e galhos incluídos nos ajustes do playtest. Cercas reparáveis, barris de loot e a renovação diária deles implementados, aguardando aprovação. Minérios e item da foice dependem de aprovação. |
+| 10 | Economia inicial — implementada, aguardando aprovação | Moeda, comércio, duas lojas, NPCs e ciclo comprar, plantar, colher, vender. |
+| 10 | Caminho rural — implementado, aguardando aprovação | Trilha conforme WORLD_DESIGN.md, conecta fazenda e vila. |
+| 10 | Vilarejo — implementado, aguardando aprovação | Praça, rio, pavimentação e arquitetura aprovadas; sem serviços inventados. |
+| 10 | Campos silvestres — implementados, aguardando aprovação | Região grande conforme WORLD_DESIGN.md, múltiplos acessos previamente validados. |
+| 11 | Personagem, saves, clima e estações — implementados, aguardando aprovação | Menu principal com três saves, vida e fôlego, mapa, chuva, neve, visual por estação, interiores das casas e cheats. Personalização retirada; só a fazenda e a casa estão abertas por enquanto. |
 | A definir | Integração | Percurso pelos seis mapas (contando andares separadamente), teste de colisões e transições, exportação Windows. |
 
 ## Fase 00 — autorização inicial sugerida
@@ -28,7 +31,7 @@ Priorizar desenvolvimento funcional com assets gratuitos já organizados pelo us
 A implementação e a validação manual foram aprovadas. Os dois mapas permanecem cenários demonstrativos da infraestrutura, sem substituir os cenários definitivos. Os testes automatizados mantidos somam 57 verificações de movimentação e 51 de mapas. A próxima fase exige autorização independente.
 
 ## Prioridade atual (2026-12-23)
-Desenvolver um ciclo de vida rural jogável na fazenda. Sistemas de criaturas e combate não devem ser iniciados. As fases 06 e 07 passaram a ser inventário e ferramentas; os mapas antes numerados de 06 a 09 aguardam nova ordem. A Fase 08 reuniu, a pedido do usuário, o que estava planejado como agricultura, calendário, sono, armazenamento e salvamento. Renovação de recursos naturais e árvores frutíferas ficaram para fases próprias.
+Desenvolver um ciclo de vida rural jogável na fazenda. Sistemas de criaturas e combate não devem ser iniciados. As fases 06 e 07 passaram a ser inventário e ferramentas; os mapas antes numerados de 06 a 09 aguardam nova ordem. A Fase 08 reuniu, a pedido do usuário, o que estava planejado como agricultura, calendário, sono, armazenamento e salvamento. Árvores frutíferas ficaram para uma fase própria.
 
 ## Direção futura registrada, sem fase definida
 Ideias do usuário; nenhuma está implementada nem autorizada.

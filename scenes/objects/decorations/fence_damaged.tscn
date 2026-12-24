@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/decorations/fence.tscn" id="base"]
+[ext_resource type="Resource" path="res://resources/items/decorations/fence_damaged.tres" id="damaged"]
+
+[node name="FenceDamaged" instance=ExtResource("base")]
+condition = 1
+
+[node name="Sprite2D" parent="." index="0"]
+region_rect = Rect2(16, 0, 16, 16)
+
+[node name="Movable" parent="." index="8"]
+item = ExtResource("damaged")

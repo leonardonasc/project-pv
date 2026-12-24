@@ -7,6 +7,7 @@ signal cell_tilled(cell: Vector2i)
 signal cell_watered(cell: Vector2i)
 signal crop_planted(cell: Vector2i, crop: CropData)
 signal crop_harvested(cell: Vector2i, crop: CropData)
+signal crop_cleared(cell: Vector2i, crop: CropData)
 
 const TILLABLE_DATA := "tillable"
 const TOOL_LAYER := 1 << 4
@@ -34,11 +35,28 @@ func is_watered(cell: Vector2i) -> bool:
 
 
 func can_till(cell: Vector2i) -> bool:
-	return not is_tilled(cell) and plant_at(cell) == null and _is_tillable_ground(cell) and _is_zone_and_free(cell)
+	return not is_tilled(cell) and plant_at(cell) == null and _is_tillable_ground(cell) and _is_zone_and_free(cell) and not _is_under_rug(cell)
+
+
+# Tapetes não têm colisão, então a física não os vê.
+func _is_under_rug(cell: Vector2i) -> bool:
+	var map := get_parent() as WorldMap
+	if map == null or map.rugs == null:
+		return false
+	var tile := Rect2(Vector2(cell) * WorldMap.TILE, Vector2.ONE * WorldMap.TILE)
+	return map.rugs.get_children().any(func(rug: Node) -> bool: return (rug.get_node("Movable") as Movable).base().intersects(tile))
 
 
 func can_water(cell: Vector2i) -> bool:
 	return is_tilled(cell) and not is_watered(cell)
+
+
+## Verdadeiro nas áreas que podem ser aradas, mesmo que algo as ocupe agora.
+func is_farmland(point: Vector2) -> bool:
+	for area: CollisionShape2D in _zones.find_children("*", "CollisionShape2D"):
+		if area.shape.get_rect().has_point(area.global_transform.affine_inverse() * point):
+			return true
+	return false
 
 
 func till(cell: Vector2i) -> void:
@@ -48,6 +66,9 @@ func till(cell: Vector2i) -> void:
 
 func water(cell: Vector2i) -> void:
 	_paint(_watered, [cell], WET_ORIGIN)
+	var found := plant_at(cell)
+	if found != null and not found.dead:
+		found.dry_days = 0
 	cell_watered.emit(cell)
 
 
@@ -75,7 +96,6 @@ func harvest(cell: Vector2i, bag: Inventory) -> bool:
 	if crop.regrow_days > 0:
 		found.harvests += 1
 		found.growth = crop.growth_after_harvest()
-		found.refresh()
 	else:
 		_plants.erase(cell)
 		found.queue_free()
@@ -83,14 +103,29 @@ func harvest(cell: Vector2i, bag: Inventory) -> bool:
 	return true
 
 
-## Aplica a passagem de um dia a um estado de save_state(): plantas crescem e a
-## terra seca. É o único lugar em que plantas crescem.
+## Retira uma planta morta. A terra continua preparada. Falso se não há uma aqui.
+func clear_dead(cell: Vector2i) -> bool:
+	var found := plant_at(cell)
+	if found == null or not found.dead:
+		return false
+	_plants.erase(cell)
+	found.queue_free()
+	crop_cleared.emit(cell, found.crop)
+	return true
+
+
+## Aplica a passagem de um dia a um estado de save_state(): plantas crescem ou ficam mais
+## perto de morrer de sede, e a terra seca. É o único lugar em que plantas crescem.
 static func pass_day(state: Dictionary, season: StringName) -> void:
 	var watered: Array = state.get("watered", [])
 	for entry: Dictionary in state.get("crops", []):
 		var crop := CROPS.find(StringName(entry.id))
-		if crop != null:
-			entry.growth = crop.growth_after_day(int(entry.growth), entry.cell in watered, season)
+		if crop == null or entry.get("dead", false):
+			continue
+		var wet: bool = entry.cell in watered
+		entry.growth = crop.growth_after_day(int(entry.growth), wet, season)
+		entry.dry_days = 0 if wet or not crop.needs_water else int(entry.get("dry_days", 0)) + 1
+		entry.dead = crop.dies_after(entry.dry_days)
 	state["watered"] = []
 
 
@@ -99,7 +134,7 @@ func save_state() -> Dictionary:
 	var crops := []
 	for cell in _plants:
 		var found := _plants[cell]
-		crops.append({"cell": _pair(cell), "id": String(found.crop.id), "growth": found.growth, "harvests": found.harvests})
+		crops.append({"cell": _pair(cell), "id": String(found.crop.id), "growth": found.growth, "harvests": found.harvests, "dry_days": found.dry_days, "dead": found.dead})
 	return {"tilled": _tilled.get_used_cells().map(_pair), "watered": _watered.get_used_cells().map(_pair), "crops": crops}
 
 
@@ -117,6 +152,8 @@ func load_state(state: Dictionary) -> void:
 			push_warning("Cultura desconhecida ignorada: %s" % entry.id)
 		elif plant_at(_cell(entry.cell)) == null:
 			_add_plant(_cell(entry.cell), crop, int(entry.growth), int(entry.harvests))
+			plant_at(_cell(entry.cell)).dry_days = int(entry.get("dry_days", 0))
+			plant_at(_cell(entry.cell)).dead = entry.get("dead", false) == true
 
 
 func _add_plant(cell: Vector2i, crop: CropData, growth: int, harvests: int) -> void:

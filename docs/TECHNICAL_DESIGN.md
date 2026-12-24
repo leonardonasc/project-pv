@@ -73,15 +73,16 @@ Substitui as descrições anteriores desta fase. Nas seções da Fase 03, a mont
 Farm (WorldMap, Y-sort)
 |- Ground (z -10): Soil, Water, WaterDepth, WaterDetails, Grass, ForestFloor
 |- Buildings / Trees / Bushes / Rocks / Props (Y-sort, instâncias de scenes/objects/)
-|- Fences (TileMapLayer com Y-sort)
+|- Fences (Y-sort, um objeto Fence por tile)
+|- Placed (o que o jogador coloca e o que o novo dia traz)
 |- Player
 |- Passages (MapTransition sem destino)
 |- EntryPoints (Marker2D)
 |- Boundaries (um corpo, várias formas)
 `- ReservedAreas (ReferenceRect, só no editor)
 ```
-- `farm_soil.tres`, `farm_grass.tres`, `farm_waterways.tres` e `farm_fences.tres` definem terrains. Os tiles de borda têm alternativas para as 47 combinações de vizinhança.
-- Água e cercas têm colisão no próprio tile; substituem um corpo por célula de água.
+- `farm_soil.tres`, `farm_grass.tres`, `farm_waterways.tres` definem terrains. Os tiles de borda têm alternativas para as 47 combinações de vizinhança.
+- A água tem colisão no próprio tile; substitui um corpo por célula de água.
 - A origem de cada objeto fica na base, que é o ponto de Y-sort. Arbustos continuam sem colisão.
 - A casa ordena pela base das paredes: a raiz não usa Y-sort, para que as peças sejam desenhadas juntas.
 
@@ -137,7 +138,7 @@ Dados (`ItemData`, `ToolData`) <- `Inventory` <- `PlayerInventory` <- interface 
 
 ### Ferramentas
 - `ToolUser` cuida de tempo, animação, som, energia e trava. O que cada ferramenta faz fica em um `ToolAction`: `TillAction`, `WaterAction` ou `HarvestAction`.
-- `aim()` escolhe e valida o alvo a cada passo de física, para o indicador, e de novo no impacto. `apply()` só roda com alvo válido.
+- `aim()` valida o ponto indicado a cada passo de física, para o indicador, e de novo no impacto, sempre no ponto clicado. `apply()` só roda com alvo válido. Ver a seção de mira, no fim.
 - Melhorias futuras: outro `ToolData` com `tier`, `power`, `reach` e folhas de ferro ou ouro, que já existem nos assets.
 - As folhas laterais das ferramentas apontam para a esquerda, ao contrário das do personagem.
 
@@ -146,8 +147,8 @@ Dados (`ItemData`, `ToolData`) <- `Inventory` <- `PlayerInventory` <- interface 
 - `Harvestable` torna coletável o objeto pai e define ferramenta, resistência, item e sobra.
 - `WorldManager` guarda `capture_state()` de cada mapa ao sair e o devolve ao voltar.
 
-### Energia
-`PlayerEnergy` guarda o valor e emite `changed`. `ToolUser` só gasta quando a ação tem efeito; ações recusadas emitem `use_refused` com o motivo.
+### Stamina
+`PlayerEnergy` é a stamina: guarda o valor e emite `changed`. `ToolUser` só gasta quando a ação tem efeito; ações recusadas emitem `use_refused` com o motivo.
 
 ### Camada de física
 5 ferramentas: coletáveis e zonas de plantio.
@@ -161,17 +162,149 @@ Dados (`ItemData`, `ToolData`) <- `Inventory` <- `PlayerInventory` <- interface 
 | `WorldManager` | Troca de mapas e `map_states`, o estado de todos os mapas visitados |
 | `FarmField` | Terra preparada, regada e plantada de um mapa |
 | `CropData`, `SeedData` | Definição de culturas e sementes |
-| `Interactor`, `InteractionPoint` | Tecla de interação e objetos que respondem a ela |
+| `Interactor`, `InteractionPoint` | Botão de interação e objetos que respondem a ele |
 | `StorageChest` | Um `Inventory` próprio, salvo com o mapa pelo `storage_id` |
 | `SaveFile` | Leitura e gravação seguras; não conhece o conteúdo |
 
 ### Passagem do dia
 1. `end_day` recusa pedidos enquanto outro estiver em andamento ou houver troca de mapa.
 2. `WorldManager` trava o jogador, cobre a tela e guarda o estado do mapa atual.
-3. Com a tela coberta, `_turn_day` aplica `FarmField.pass_day` a cada mapa, recupera a energia, avança o calendário e grava o save.
+3. Com a tela coberta, `_turn_day` aplica `WorldMap.pass_day` a cada mapa (plantações e renovação de coletáveis), recupera a energia, avança o calendário e grava o save.
 4. A casa é montada a partir do estado já atualizado e a tela é revelada.
 
 Como o crescimento opera sobre dados, mapas que não estão abertos crescem igual, e carregar um mapa ou um save nunca faz crescer.
 
 ### Formato do save
 Duas linhas de JSON: cabeçalho (`format`, `version`, `checksum`) e dados (`clock`, `player`, `maps`). A ordem de leitura é save, temporário completo e cópia `.bak`. Ao mudar a estrutura, aumente `SaveFile.VERSION` e converta as versões antigas em `_parse`; sem isso elas são tratadas como ilegíveis.
+
+## Ajustes do playtest das Fases 08 e 09
+### Mira
+`PlayerTargeting` (nó `Targeting` do jogador) é o único lugar que lê o mouse e decide alvo, alcance e obstáculos. Devolve um `TargetAim`, com `access` (`OK`, `TOO_FAR`, `BLOCKED`), motivo e área a destacar.
+- `aim_at_cell` serve a enxada, regador, plantio e colheita; `aim_at_harvestable`, a machado, picareta e foice; `aim_at_interaction`, a cama e baú.
+- Cada `ToolAction` só acrescenta a própria regra a um alvo alcançável. Uma ação nova não precisa tratar distância.
+- Obstáculo é qualquer colisão de cenário entre os pés e o alvo, sem contar o próprio alvo.
+- `Harvestable` e `InteractionPoint` se registram em grupos e respondem `is_pointed_at`, pelo desenho.
+- Com o mouse sobre um `Control` que recebe cliques não há alvo. Painéis só informativos precisam de `mouse_filter` em Ignore.
+
+### Coletáveis
+O que sobra de um objeto coletado recebe o nome `<objeto>Rest`, para que o save o identifique se também for coletado. A coleta é registrada depois da do objeto original, e `restore_state` respeita essa ordem.
+
+### Configurações
+`GameSettings` (autoload) lê e grava `settings.cfg`; `AudioSettings` guarda os volumes e os aplica aos buses. A gravação ocorre ao fechar o menu ou o jogo, e só se algo mudou. Valores inválidos voltam ao padrão.
+
+Buses: `SFX` e `Footsteps`, ambos ligados ao `Master`.
+
+### Debug
+`DebugSettings` centraliza as ajudas de validação e as desliga fora de builds de debug. `CropProgressBar` desenha `CropPlant.progress()`, que vem de `CropData.progress()`; não guarda estado.
+
+### Vazamento relatado nos testes
+Os 5 recursos em uso ao encerrar `test_farming` eram o som de colheita (4 amostras e o randomizador) ainda tocando no `quit()`. Reproduzido isoladamente: com som tocando acusa sempre, com o som parado nunca. `tests/support.gd` agora para os sons antes de sair.
+
+## Segundo playtest
+### Seleção
+`Selection` responde o que está sob o mouse pelos pixels do `Sprite2D`. `TargetAim.rect` é o desenho (indicador) e `TargetAim.base` é a área no chão (alcance, obstáculos e direção). `Harvestable`, `InteractionPoint` e `Movable` oferecem `is_pointed_at()` e `base()`; `PlayerTargeting` escolhe entre eles.
+
+### Passagens
+`MapTransition` ignora quem entra na área durante uma troca de mapa. Como o sinal só volta a ocorrer quando o corpo sai e entra de novo, chegar dentro de uma passagem não a ativa.
+
+### Móveis
+- `Movable` marca o objeto e guarda onde ele está; `FurnitureMover` (no jogador) trata mouse, prévia e cancelamento; `FurnitureLayout` decide se um lugar serve; `FurnitureState` lê e grava.
+- Ao pegar um móvel, `FurnitureLayout` mede uma vez os pontos livres da sala sem ele (cerca de 10 ms). Cada lugar testado percorre só essa grade (menos de 2 ms).
+- Só é exigido o acesso que já existia antes de mover, para que uma sala já bloqueada não impeça a correção.
+- Objetos sobre um tampo ficam 1 px à frente do móvel na ordenação por Y, com o desenho erguido.
+- O estado do mapa ganhou a chave opcional `furniture`; saves anteriores continuam válidos, sem mudar a versão. Posições inválidas voltam à de fábrica.
+
+### Interface
+- `UiRoot` aplica a escala e mantém janela ÷ escala como área útil, então as âncoras continuam valendo. Janelas em `fitted` encolhem se não couberem.
+- `SkyClock` e o período vêm de `GameClock` e `CalendarSettings`; não há outro contador.
+- `InputIcons` traduz eventos do Input Map em ícones; `InputHint` os mostra. Sem desenho para a tecla, aparece o nome dela.
+- O Theme é o tema do projeto (`gui/theme/custom`). Nenhuma cena define fonte; `test_interface` verifica isso e os caracteres do português.
+
+## Móveis e decorações
+Substitui a parte de regras de lugar da seção anterior.
+
+- `PlacementArea` conhece só paredes e piso (ou a face da parede) e lista as posições possíveis de uma ocupação. `FurnitureLayout` escolhe a mais próxima do mouse, de preferência na mesma coluna ou fileira, e depois verifica os outros objetos.
+- Causas do antigo bloqueio junto às paredes: a ocupação era a colisão, que entra de 1 a 3 px na parede; o grid não passava pelas posições da cena; e a consulta física contava encostar como colidir. As paredes agora são comparadas por geometria.
+- O objeto movido e os demais `Movable` são excluídos da consulta física: cada ocupação é calculada pelo lugar atual, sem estado residual.
+- `FurniturePreview` desenha a prévia; `FurnitureMover` reposiciona e recolhe; `DecorationPlacer` coloca o item da mão. A prévia de uma decoração é o próprio objeto, fora do mapa até ser colocado.
+- `FurnitureState.collect()` e `put()` alteram mapa e mochila na mesma chamada, sem espera entre as duas partes.
+- O estado `furniture` ganhou `taken` (caminhos recolhidos) e `added` (item e posição). Saves anteriores continuam válidos. Só decorações podem constar em `taken`; uma posição inválida leva o objeto ao piso mais próximo.
+- `DecorationData` guarda a cena como caminho porque a cena aponta para o item.
+
+## Terceiro playtest — transporte, cercas e barris
+Substitui, das seções anteriores, o que trata de recolher com um clique e da trava durante o reposicionamento.
+
+### Um objeto, um lugar
+- `FurnitureState` é o único ponto de passagem entre mapa e mochila. `collect()` reserva lugar para o objeto e tudo o que está em cima com `Inventory.add_all()`, que guarda tudo ou nada; `put()` só tira o item do slot no instante em que o objeto entra no mapa.
+- Carregado, o objeto continua sendo do mapa, na posição de origem, só invisível e sem colisão (`Movable.lifted`). `CarriedView` desenha a cópia acima da cabeça. Por isso cancelar, trocar de mapa, dormir ou salvar no meio não pode perder nem duplicar nada.
+- Trocar de slot primeiro devolve tudo ao lugar e depois tenta guardar: a recusa não precisa desfazer nada.
+- Cancelar em cima do jogador cria uma exceção de colisão até ele sair.
+
+### Causa do tapete duplicado
+O estado anotava como recolhido o objeto cujo caminho não existisse mais no mapa. O tapete recolocado recebia o mesmo nome de nó do original, o caminho voltava a existir e o recolhimento era esquecido: ao remontar o mapa apareciam os dois. A identidade agora é `Movable.factory_id`, dado só aos objetos da cena. O estado `furniture` tem `format: 2`; ao abrir um save sem ele, `prepare_old_save()` e `restore()` contam o que está colocado e guardado e retiram os originais que sobraram.
+
+### Estado próprio
+Um objeto com `save_state()` e `load_state()` (cerca, barril) guarda o próprio estado no mapa. `ItemStack.data` o leva pela mochila e pelo baú quando o item não empilha.
+
+### Ao ar livre
+- Sem paredes para encostar, o lugar é só o do grid; terreno, água e objetos fixos vêm da física. Terra preparada e coletáveis recusam o lugar.
+- `FurnitureLayout` testa primeiro se dá para contornar o objeto ali perto; só percorre o mapa quando não dá. Na fazenda, cerca de 40 ms ao pegar e 1 ms por lugar.
+- `Fence` escolhe o desenho e as colisões pelos vizinhos inteiros. R alterna entre ligar para todos os lados, só na horizontal e só na vertical.
+
+### Loot e novo dia
+- `LootTable.roll(semente)` é determinístico: a semente do barril decide o conteúdo quando ele aparece. `roll_coins(semente)` faz o mesmo para as moedas, com sorteio próprio; `Harvestable` as credita em `Wallet` ao quebrar.
+- `WorldMap.pass_day()` só anota dias e semente; `DailySpawner` gera quando o mapa é montado, e `capture_state()` zera o contador. Assim cada dia é gerado uma vez, mesmo sem visitar o mapa.
+- `DailySpawner` usa retângulos, não a física, porque roda no quadro em que o mapa é montado (cerca de 25 ms). Um lugar só serve com a volta toda livre e alcançável, fora da área de cultivo e longe de passagens.
+
+### Fonte
+- A Super Mario Bros. NES foi desenhada em 8x8 px e só fica nítida em múltiplos inteiros. `UiRoot` monta um Theme por tamanho de pixel, com os tamanhos do projeto arredondados e a fonte desenhada nessa escala.
+- Janelas que encolhem para caber recebem o próprio Theme. `test_interface` confere todos os textos visíveis em cada janela e escala.
+
+## Economia e regiões
+- `Wallet` e `ShopLedger` são nós de `GameSession` e entram no save (`money`, `shops`); um save sem eles recebe o saldo inicial.
+- `Trade` é o único caminho de compra e venda: confere tudo e só então muda dinheiro, mochila e estoque. `ShopWindow` só mostra e pede.
+- `ShopData` é o catálogo; preços em `ItemData`. `NpcData` tem falas e `NpcService`; `ShopService` abre uma loja.
+- `ModalWindow` trava jogador e relógio para `DialogueBox` e `ShopWindow`.
+- `TallGrass` avisa `player_entered` e `player_left`; as touceiras são refeitas a partir dos dados e nada além dos parâmetros é gravado.
+- Mapas não visitados não têm estado; os visitados passam o dia como dados. Um mapa só guarda objetos colocados e barris com `furniture_editable`.
+- `ObjectIds` dá identidade a cada objeto e desfaz repetições ao trocar de mapa. Antes de converter um save antigo, `GameSession` o copia para `save_1.antes_das_identidades.json`.
+
+## Personagem, saves, clima e mapa
+
+### Reservas do jogador
+`PlayerVital` é a base de `PlayerEnergy` (a stamina, nó `Energy`) e do nó `Health`. Dormir recupera as duas, e as duas vão para o save. `VitalsPanel` guarda as `EnergyBar` no canto de baixo, à direita, em lugares fixos; cada barra decide se aparece por `needed`, `shows_below` e o tempo desde a última mudança. A barra de água espera por um nó `Water` no jogador, que ainda não existe.
+
+### Itens recebidos
+`NoticeFeed` mostra um cartão por item. Moedas achadas entram por `Wallet.collect()`, que emite `collected`; compras e vendas usam `credit()` e só mudam o saldo no painel.
+
+### Pausa e anúncio do dia
+`SettingsMenu` pausa a árvore de cenas; só ele e `Ambience` seguem processando. `ScreenTransition.announce` guarda um texto grande, mostrado com a tela coberta antes da próxima revelação; `GameSession` o usa ao virar o dia.
+
+### Mapas fechados
+`WorldManager.closed_maps` é o único interruptor: `MapTransition` recusa a passagem e `MapWindow` usa `WorldAtlas.without()`. O estado desses mapas continua no save.
+
+### Objetos
+`DecorationData.fixed` impede que um objeto colocado seja pego (`Movable.can_be_taken`). `is_collectible` segue dizendo só que ele tem um item. Mapas ao ar livre têm `Rugs`, abaixo dos outros objetos, e não se ara sob um tapete.
+
+### Menu principal e saves
+`scenes/main.tscn` é o `TitleMenu`. `GameSession.begin_slot` abre `save_1` a `save_3.json`; `SaveFile.peek` lê o resumo sem mexer nos arquivos. O save anterior é o espaço 1. Os testes trocam `slot_pattern` e `save_path`.
+
+### Clima e estações
+- `Weather` sorteia o período do dia a partir de um número da partida e do dia, então reabrir o jogo não muda a previsão. As chances ficam em `SeasonData`.
+- `WeatherView` desenha as gotas presas ao mundo, só em mapas com `Daylight Strength` 1. `Daylight` soma a cor do tempo à da hora.
+- `SeasonLook` troca os verdes de `Trees`, `Bushes` e `TallGrass` por um shader. Não vai para o save. `SeasonData.grass` faz o mesmo no chão e só o inverno o usa; `ground_details` está vazio.
+- `Ambience` toca `assets/audio/ambience/<id>`, com transição e mais baixo em interiores. Um arquivo que não existe fica em silêncio.
+
+### Mapa
+`WorldAtlas` diz onde cada região fica e quais lugares têm nome; um interior aparece na porta dele. Depois de mudar um mapa ao ar livre, refaça os desenhos com `scripts/dev/render_map_pictures.gd`.
+
+### Interface
+Arte do Sprout Lands UI Pack, aplicada pelo tema: `HotbarPanel`, `CardPanel`, `TipPanel`, `SpeechPanel`, `PortraitFrame`, `PickerButton`, `TitleLabel` e `GameTitleLabel` são variações dele. `SkyClock` mostra sol, lua e nuvens conforme a hora e o `Weather`. O cursor do mouse fica em `project.godot`.
+
+Há duas `UiRoot`: `Root` (jogo) e `Menus`, cada uma com seu tamanho. `SteadySlider` mede o mouse na tela, porque o trilho muda de tamanho durante o arraste. As fontes de cada tamanho são guardadas: descartar uma em uso faz o motor acusar erro. Isto substitui o arredondamento para pixels inteiros descrito em "Fonte".
+
+## Dungeon de testes
+- `DungeonMap` estende `WorldMap` e guarda em `levers` as alavancas acionadas; `DungeonLever` abre o `DungeonGate`, e isso fica no save.
+- `DungeonPot` estende `LootBarrel`. Potes e barris usam `farm_barrel.tres`, com a mesma chance de moedas.
+- `CaveCreature` é só enfeite: anda pelo chão, sem colisão nem combate.
+- Luz fixa (`daylight_strength` 0). Paredes e chão têm terrains para pintar no editor.

@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/loot_burst.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/wood_drop_01.wav" id="w1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/wood_drop_02.wav" id="w2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/wood_drop_03.wav" id="w3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/wood_drop_04.wav" id="w4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/grass_shuffle_01.wav" id="g1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/grass_shuffle_02.wav" id="g2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/grass_shuffle_03.wav" id="g3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/grass_shuffle_04.wav" id="g4"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_break"]
+random_pitch = 1.08
+streams_count = 4
+stream_0/stream = ExtResource("w1")
+stream_1/stream = ExtResource("w2")
+stream_2/stream = ExtResource("w3")
+stream_3/stream = ExtResource("w4")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_collect"]
+random_pitch = 1.06
+streams_count = 4
+stream_0/stream = ExtResource("g1")
+stream_1/stream = ExtResource("g2")
+stream_2/stream = ExtResource("g3")
+stream_3/stream = ExtResource("g4")
+
+[node name="LootBurst" type="Node2D"]
+z_index = 2
+texture_filter = 1
+script = ExtResource("1_script")
+
+[node name="BreakSound" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_break")
+volume_db = -4.0
+pitch_scale = 0.7
+bus = &"SFX"
+
+[node name="CollectSound" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_collect")
+volume_db = -4.0
+pitch_scale = 1.3
+bus = &"SFX"

@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/tall_grass.gd" id="1_grass"]
+[ext_resource type="Texture2D" path="res://resources/world/vegetation/tall_grass_1.png" id="2_a"]
+[ext_resource type="Texture2D" path="res://resources/world/vegetation/tall_grass_2.png" id="3_b"]
+[ext_resource type="Texture2D" path="res://resources/world/vegetation/tall_grass_3.png" id="4_c"]
+
+[node name="TallGrass" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_grass")
+tufts = Array[Texture2D]([ExtResource("2_a"), ExtResource("3_b"), ExtResource("4_c")])

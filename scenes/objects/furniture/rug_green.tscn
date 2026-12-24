@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/environments/interiors/tiny_farm_rpg/interior.png" id="1_nwa3v"]
+[ext_resource type="PackedScene" path="res://scenes/objects/furniture/movable.tscn" id="9_movable"]
+[ext_resource type="Resource" path="res://resources/items/decorations/rug_green.tres" id="item"]
+[ext_resource type="Texture2D" path="res://assets/environments/interiors/penzilla/furniture_state_1.png" id="1_nwa3v"]
 [ext_resource type="Script" path="res://scripts/surface_zone.gd" id="2_j8ybs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dke0h"]
@@ -11,9 +13,9 @@ size = Vector2(46, 28)
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1929745039]
 texture = ExtResource("1_nwa3v")
 centered = false
-offset = Vector2(-24, -30)
+offset = Vector2(-24, -31)
 region_enabled = true
-region_rect = Rect2(0, 82, 48, 30)
+region_rect = Rect2(160, 32, 48, 32)
 
 [node name="SurfaceZone" type="Area2D" parent="." unique_id=25684348]
 position = Vector2(0, -15)
@@ -25,3 +27,8 @@ surface = &"carpet"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SurfaceZone" unique_id=797121215]
 shape = SubResource("RectangleShape2D_dke0h")
+
+[node name="Movable" parent="." instance=ExtResource("9_movable")]
+kind = 1
+item = ExtResource("item")
+footprint = Rect2(-24, -30, 48, 30)

@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/props/static/cup_nooble/golden_chest.png" id="1_tex"]
+[ext_resource type="Script" path="res://scripts/interaction_point.gd" id="2_point"]
+[ext_resource type="Script" path="res://scripts/objects/storage_chest.gd" id="3_chest"]
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="4_item"]
+[ext_resource type="Resource" path="res://resources/items/materials/stone.tres" id="stone"]
+[ext_resource type="Resource" path="res://resources/items/materials/wood.tres" id="wood"]
+[ext_resource type="Resource" path="res://resources/items/seeds/strawberry_seeds.tres" id="strawberry"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/wood_drop_02.wav" id="5_sound"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(14, 8)
+
+[node name="GoldenChest" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("3_chest")
+storage_id = &"dungeon_golden_chest"
+starting_items = Dictionary[ExtResource("4_item"), int]({
+ExtResource("stone"): 10,
+ExtResource("wood"): 10,
+ExtResource("strawberry"): 5
+})
+closed_region = Rect2(8, 18, 16, 14)
+open_region = Rect2(104, 11, 16, 21)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(-8, -14)
+region_enabled = true
+region_rect = Rect2(8, 18, 16, 14)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="InteractionPoint" type="Area2D" parent="."]
+position = Vector2(0, -4)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("2_point")
+interaction_id = &"storage_chest"
+prompt = "Abrir baú"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionPoint"]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_sound")
+volume_db = -8.0
+pitch_scale = 1.0
+bus = &"SFX"

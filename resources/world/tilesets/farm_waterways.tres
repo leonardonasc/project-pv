@@ -1,7 +1,7 @@
 [gd_resource type="TileSet" format=3 uid="uid://bmxxoahxej6jf"]
 
-[ext_resource type="Texture2D" uid="uid://bl5jnd6wcvuvj" path="res://assets/environments/tilesets/bloomseed/water_tileset.png" id="1_q37dd"]
-[ext_resource type="Texture2D" uid="uid://dj0d7rmuxgfyv" path="res://assets/environments/props/animated/water_props/all_water_props.png" id="2_n0kmm"]
+[ext_resource type="Texture2D" path="res://assets/environments/tilesets/cup_nooble/derived/water.png" id="1_q37dd"]
+[ext_resource type="Texture2D" path="res://assets/environments/tilesets/cup_nooble/derived/water_props.png" id="2_n0kmm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w404w"]
 texture = ExtResource("1_q37dd")

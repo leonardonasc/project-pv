@@ -1,0 +1,29 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/props/static/tiny_farm_rpg/road_copiar.png" id="1_road"]
+
+[sub_resource type="TileSetAtlasSource" id="Atlas_road"]
+texture = ExtResource("1_road")
+0:0/0 = 0
+0:0/0/custom_data_0 = "stone"
+1:0/0 = 0
+1:0/0/custom_data_0 = "stone"
+2:0/0 = 0
+2:0/0/custom_data_0 = "stone"
+3:0/0 = 0
+3:0/0/custom_data_0 = "stone"
+4:0/0 = 0
+4:0/0/custom_data_0 = "stone"
+0:1/0 = 0
+0:1/0/custom_data_0 = "stone"
+1:1/0 = 0
+1:1/0/custom_data_0 = "stone"
+2:1/0 = 0
+2:1/0/custom_data_0 = "stone"
+3:1/0 = 0
+3:1/0/custom_data_0 = "stone"
+
+[resource]
+custom_data_layer_0/name = "surface"
+custom_data_layer_0/type = 4
+sources/0 = SubResource("Atlas_road")

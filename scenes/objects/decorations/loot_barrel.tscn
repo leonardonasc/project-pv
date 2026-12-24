@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/furniture/movable.tscn" id="9_movable"]
+[ext_resource type="Resource" path="res://resources/items/decorations/loot_barrel.tres" id="item"]
+[ext_resource type="PackedScene" path="res://scenes/objects/props/barrel.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/loot/loot_barrel.gd" id="1_script"]
+[ext_resource type="Resource" path="res://resources/loot/farm_barrel.tres" id="2_loot"]
+[ext_resource type="Script" path="res://scripts/tools/harvestable.gd" id="3_harvestable"]
+[ext_resource type="PackedScene" path="res://scenes/effects/loot_burst.tscn" id="4_burst"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_area"]
+size = Vector2(14, 8)
+
+[node name="LootBarrel" instance=ExtResource("base")]
+script = ExtResource("1_script")
+loot = ExtResource("2_loot")
+
+[node name="Harvestable" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_harvestable")
+kind = &"tree"
+fixed_blows = 2
+break_effect = ExtResource("4_burst")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Harvestable"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_area")
+
+[node name="Movable" parent="." instance=ExtResource("9_movable")]
+item = ExtResource("item")
+footprint = Rect2(-8, -8, 16, 8)

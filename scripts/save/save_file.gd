@@ -60,6 +60,22 @@ func read() -> Dictionary:
 	return {"result": Result.INVALID if damaged else Result.MISSING, "data": {}}
 
 
+## O conteúdo mais recente que estiver íntegro, sem mexer em nada.
+func peek() -> Dictionary:
+	for candidate: String in [path, path + ".tmp", path + ".bak"]:
+		var data := _parse(candidate)
+		if not data.is_empty():
+			return data
+	return {}
+
+
+## Apaga o save e a cópia dele.
+func delete() -> void:
+	for file: String in [path, path + ".tmp", path + ".bak"]:
+		if FileAccess.file_exists(file):
+			DirAccess.remove_absolute(file)
+
+
 # Vazio se o arquivo não existir, estiver incompleto ou for de outra versão.
 func _parse(file_path: String) -> Dictionary:
 	var file := FileAccess.open(file_path, FileAccess.READ)

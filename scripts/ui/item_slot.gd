@@ -9,8 +9,12 @@ signal transfer_requested(index: int)
 
 const PIXEL := 3
 const SIDE := 20 * PIXEL
-const FRAME := preload("res://resources/ui/slot.png")
-const FRAME_ACTIVE := preload("res://resources/ui/slot_active.png")
+const FRAME := preload("res://assets/ui/gui/sprout_lands/derived/slot.png")
+const FRAME_ACTIVE := preload("res://assets/ui/gui/sprout_lands/derived/slot_active.png")
+## Cantos da seleção: quatro pedaços de CORNER, desenhados para fora do slot.
+const SELECTION := preload("res://assets/ui/gui/sprout_lands/derived/selection.png")
+const CORNER := Vector2(5, 6)
+const OVERHANG := 1.0
 const DIGITS := preload("res://resources/ui/digits.png")
 const DIGIT_SIZE := Vector2(5, 7)
 
@@ -18,9 +22,11 @@ const DIGIT_SIZE := Vector2(5, 7)
 var highlighted := false:
 	set(value):
 		highlighted = value
+		# Os cantos passam por cima dos slots vizinhos.
+		z_index = 1 if value else 0
 		queue_redraw()
-## Número da tecla mostrado no canto; 0 esconde.
-var key_number := 0
+## Número da tecla mostrado no canto; -1 esconde.
+var key_number := -1
 
 var _inventory: Inventory
 var _index := -1
@@ -49,23 +55,39 @@ func _on_slot_changed(index: int) -> void:
 
 func _draw() -> void:
 	draw_texture_rect(FRAME_ACTIVE if highlighted else FRAME, Rect2(Vector2.ZERO, size), false)
-	if key_number > 0:
-		_draw_number(key_number, Vector2(2, 2) * PIXEL, Color(1, 1, 1, 0.55))
+	if highlighted:
+		_draw_selection()
+	if key_number >= 0:
+		_draw_number(key_number, Vector2.ONE * (4 if highlighted else 2) * PIXEL, Color(1, 1, 1, 0.85))
 	var content := stack()
 	if content == null:
 		return
 	if content.item.icon != null:
-		var icon_size := content.item.icon.get_size() * PIXEL
+		var icon_size := _icon_size(content.item.icon)
 		draw_texture_rect(content.item.icon, Rect2(((size - icon_size) * 0.5).round(), icon_size), false)
 	if content.quantity > 1:
 		var width := str(content.quantity).length() * (DIGIT_SIZE.x - 1) + 1
 		_draw_number(content.quantity, size - Vector2(width + 1, DIGIT_SIZE.y + 1) * PIXEL, Color.WHITE)
 
 
+func _draw_selection() -> void:
+	var around := Rect2(Vector2.ZERO, size).grow(OVERHANG * PIXEL)
+	for corner: Vector2 in [Vector2.ZERO, Vector2.RIGHT, Vector2.DOWN, Vector2.ONE]:
+		var at := around.position + corner * (around.size - CORNER * PIXEL)
+		draw_texture_rect_region(SELECTION, Rect2(at, CORNER * PIXEL), Rect2(corner * CORNER, CORNER))
+
+
 func _draw_number(value: int, at: Vector2, tint: Color) -> void:
 	for digit in str(value):
 		draw_texture_rect_region(DIGITS, Rect2(at, DIGIT_SIZE * PIXEL), Rect2(Vector2(int(digit) * DIGIT_SIZE.x, 0), DIGIT_SIZE), tint)
 		at.x += (DIGIT_SIZE.x - 1) * PIXEL
+
+
+# Desenhos maiores que o slot, como o do tapete, diminuem em passos inteiros.
+func _icon_size(icon: Texture2D) -> Vector2:
+	var room := float(SIDE - 2 * PIXEL)
+	var across := icon.get_size()
+	return across * clampf(floorf(room / maxf(across.x, across.y)), 1.0, PIXEL)
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -104,28 +126,25 @@ func _drop_data(_at: Vector2, data: Variant) -> void:
 
 func _drag_preview(item: ItemData) -> Control:
 	var holder := Control.new()
+	# A prévia fica fora da interface, então não herda a escala dela.
+	holder.scale = get_global_transform().get_scale()
 	if item.icon != null:
 		var picture := TextureRect.new()
 		picture.texture = item.icon
 		picture.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		picture.size = item.icon.get_size() * PIXEL
+		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		picture.size = _icon_size(item.icon)
 		picture.position = -picture.size * 0.5
 		holder.add_child(picture)
 	return holder
 
 
-func _get_tooltip(_at: Vector2) -> String:
-	var content := stack()
-	return content.item.display_name if content != null else ""
-
-
-func _make_custom_tooltip(_text: String) -> Object:
+## Conteúdo da dica, ou null com o slot vazio. Mostrado por HintTooltip.
+func tooltip_content() -> Control:
 	var content := stack()
 	if content == null:
 		return null
-	var panel := PanelContainer.new()
 	var lines := VBoxContainer.new()
-	panel.add_child(lines)
 	var heading := Label.new()
 	heading.text = content.item.display_name
 	heading.theme_type_variation = &"HeaderLabel"
@@ -138,7 +157,8 @@ func _make_custom_tooltip(_text: String) -> Object:
 	lines.add_child(kind)
 	var description := Label.new()
 	description.text = content.item.description
-	description.custom_minimum_size.x = 260
+	# Um título mais largo alarga a dica: o texto já nasce com essa largura.
+	description.custom_minimum_size.x = maxf(320, heading.get_combined_minimum_size().x)
 	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	lines.add_child(description)
-	return panel
+	return lines

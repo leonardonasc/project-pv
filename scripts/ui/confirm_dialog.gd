@@ -26,9 +26,6 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("move_left") or event.is_action_pressed("move_right"):
 		(_cancel if _accept.has_focus() else _accept).grab_focus()
-	elif event.is_action_pressed("interact") and not event.is_echo():
-		_close(_accept.has_focus())
-		get_viewport().set_input_as_handled()
 
 
 func ask(question: String, accept: String, cancel: String, on_accept: Callable) -> void:

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/interiors/penzilla/furniture_state_1.png" id="1_rqbv6"]
+
+[node name="RugSmall" type="Node2D" unique_id=217652655]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=920039621]
+texture_filter = 1
+texture = ExtResource("1_rqbv6")
+centered = false
+offset = Vector2(-8, -32)
+region_enabled = true
+region_rect = Rect2(112, 32, 16, 32)

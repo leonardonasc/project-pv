@@ -11,6 +11,7 @@ collision_layer = 16
 collision_mask = 0
 monitoring = false
 script = ExtResource("1_script")
+regrow_days = 7
 kind = &"tree"
 durability = 4
 drop = ExtResource("2_drop")

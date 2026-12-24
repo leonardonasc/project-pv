@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/objects/furniture/movable.tscn" id="9_movable"]
+[ext_resource type="Resource" path="res://resources/items/decorations/bed_blue.tres" id="item"]
+[ext_resource type="Resource" path="res://resources/furniture/bed_facings.tres" id="facings"]
 [ext_resource type="Texture2D" path="res://assets/environments/interiors/tiny_farm_rpg/interior.png" id="1_g6mma"]
 [ext_resource type="Script" path="res://scripts/interaction_point.gd" id="2_8t7hs"]
 [ext_resource type="Script" path="res://scripts/objects/bed.gd" id="3_bed"]
@@ -8,9 +11,9 @@
 size = Vector2(16, 28)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_86skm"]
-size = Vector2(40, 34)
+size = Vector2(16, 28)
 
-[node name="Bed" type="StaticBody2D" unique_id=571527819]
+[node name="Bed" type="StaticBody2D" unique_id=571527819 groups=["bed"]]
 collision_mask = 0
 script = ExtResource("3_bed")
 
@@ -26,7 +29,7 @@ position = Vector2(0, -15)
 shape = SubResource("RectangleShape2D_8t7hs")
 
 [node name="InteractionPoint" type="Area2D" parent="." unique_id=1469732327]
-position = Vector2(0, -14)
+position = Vector2(0, -15)
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("2_8t7hs")
@@ -35,3 +38,8 @@ prompt = "Dormir"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionPoint" unique_id=983017070]
 shape = SubResource("RectangleShape2D_86skm")
+
+[node name="Movable" parent="." instance=ExtResource("9_movable")]
+item = ExtResource("item")
+footprint = Rect2(-8, -26, 16, 25)
+facing_set = ExtResource("facings")

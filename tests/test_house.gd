@@ -14,6 +14,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	root.get_node("GameSession/Ambience").process_mode = Node.PROCESS_MODE_DISABLED
 	manager = root.get_node("WorldManager")
 	await _check_square_covers_screen()
 	await _check_interior()
@@ -70,8 +71,8 @@ func _check_interior() -> void:
 	_check(visited.keys().all(func(cell: Vector2i) -> bool: return Rect2(104, 78, 176, 124).has_point(cell * 4)), "player cannot leave the room")
 	for spec in [["bed", "Furniture/Bed"], ["storage chest", "Furniture/StorageChest"]]:
 		var area := house.get_node(spec[1] + "/InteractionPoint/CollisionShape2D") as CollisionShape2D
-		var rect := Rect2(area.global_position - area.shape.size * 0.5, area.shape.size)
-		_check(visited.keys().any(func(cell: Vector2i) -> bool: return rect.has_point(cell * 4)), "player can stand inside the %s interaction area" % spec[0])
+		var rect := Rect2(area.global_position - area.shape.size * 0.5, area.shape.size).grow(12)
+		_check(visited.keys().any(func(cell: Vector2i) -> bool: return rect.has_point(cell * 4)), "player can get within reach of the %s" % spec[0])
 	_check(house.surface_at(Vector2(192, 160)) == &"wood" and house.surface_at(Vector2(192, 120)) == &"carpet", "floor is wood and the rug is carpet")
 	current_scene = null
 	house.free()

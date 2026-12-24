@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/interiors/penzilla/furniture_state_1.png" id="1_ggunw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qhafg"]
+size = Vector2(48, 12)
+
+[node name="SofaBack" type="StaticBody2D" unique_id=2083438598]
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1086586105]
+texture_filter = 1
+texture = ExtResource("1_ggunw")
+centered = false
+offset = Vector2(-26, -26)
+region_enabled = true
+region_rect = Rect2(23, 166, 51, 26)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=281808441]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_qhafg")

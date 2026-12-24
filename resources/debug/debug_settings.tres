@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DebugSettings" format=3]
+
+[ext_resource type="Script" path="res://scripts/debug/debug_settings.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="2_item"]
+[ext_resource type="Resource" path="res://resources/items/tools/pickaxe_iron.tres" id="3_pickaxe"]
+
+[resource]
+script = ExtResource("1_script")
+crop_progress_bars = true
+selection_areas = false
+test_items = Array[ExtResource("2_item")]([ExtResource("3_pickaxe")])

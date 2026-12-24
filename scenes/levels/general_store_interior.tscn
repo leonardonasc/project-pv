@@ -1,0 +1,170 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/world_map.gd" id="1_33u71"]
+[ext_resource type="TileSet" path="res://resources/world/tilesets/house_interior.tres" id="2_b18qx"]
+[ext_resource type="PackedScene" path="res://scenes/objects/furniture/window.tscn" id="3_fa0y2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/furniture/painting_flowers.tscn" id="4_43fo2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/furniture/painting_egg.tscn" id="5_yh6x5"]
+[ext_resource type="PackedScene" path="res://scenes/objects/furniture/dresser.tscn" id="6_s00jc"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/npc.tscn" id="7_vp6yq"]
+[ext_resource type="Resource" path="res://resources/npcs/general_merchant.tres" id="8_e7c4a"]
+[ext_resource type="PackedScene" path="res://scenes/objects/decorations/barrel.tscn" id="9_ty7my"]
+[ext_resource type="PackedScene" path="res://scenes/objects/decorations/crate_small.tscn" id="10_v1odm"]
+[ext_resource type="PackedScene" path="res://scenes/objects/decorations/log_a.tscn" id="11_1cgci"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="12_pxfl7"]
+[ext_resource type="PackedScene" path="res://scenes/objects/map_passage.tscn" id="13_4xpl8"]
+[ext_resource type="Script" path="res://scripts/entry_point.gd" id="14_lmysv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i4ig1"]
+size = Vector2(28, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sqpdb"]
+size = Vector2(16, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_35x8t"]
+size = Vector2(16, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_il5jn"]
+size = Vector2(64, 12)
+
+[node name="GeneralStoreInterior" type="Node2D" unique_id=415830657 node_paths=PackedStringArray("floor_objects", "rugs", "wall_objects")]
+y_sort_enabled = true
+script = ExtResource("1_33u71")
+map_id = &"general_store"
+map_size_tiles = Vector2i(24, 14)
+fit_zoom_to_map = true
+daylight_strength = 0.45
+floor_objects = NodePath("Furniture")
+rugs = NodePath("Rugs")
+wall_objects = NodePath("WallDecor")
+
+[node name="Room" type="Node2D" parent="." unique_id=1971531852]
+z_index = -10
+
+[node name="Outside" type="ColorRect" parent="Room" unique_id=344789004]
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 448.0
+offset_bottom = 288.0
+mouse_filter = 2
+color = Color(0.078431375, 0.0627451, 0.101960786, 1)
+
+[node name="Floor" type="TileMapLayer" parent="Room" unique_id=811270344]
+tile_map_data = PackedByteArray("AAAHAAUAAAADABIAAAAHAAYAAAADABMAAAAHAAcAAAADABQAAAAHAAgAAAADABIAAAAHAAkAAAADABMAAAAHAAoAAAADABQAAAAIAAUAAAAEABIAAAAIAAYAAAAEABMAAAAIAAcAAAAEABQAAAAIAAgAAAAEABIAAAAIAAkAAAAEABMAAAAIAAoAAAAEABQAAAAJAAUAAAAFABIAAAAJAAYAAAAFABMAAAAJAAcAAAAFABQAAAAJAAgAAAAFABIAAAAJAAkAAAAFABMAAAAJAAoAAAAFABQAAAAKAAUAAAAGABIAAAAKAAYAAAAGABMAAAAKAAcAAAAGABQAAAAKAAgAAAAGABIAAAAKAAkAAAAGABMAAAAKAAoAAAAGABQAAAALAAUAAAADABIAAAALAAYAAAADABMAAAALAAcAAAADABQAAAALAAgAAAADABIAAAALAAkAAAADABMAAAALAAoAAAADABQAAAAMAAUAAAAEABIAAAAMAAYAAAAEABMAAAAMAAcAAAAEABQAAAAMAAgAAAAEABIAAAAMAAkAAAAEABMAAAAMAAoAAAAEABQAAAANAAUAAAAFABIAAAANAAYAAAAFABMAAAANAAcAAAAFABQAAAANAAgAAAAFABIAAAANAAkAAAAFABMAAAANAAoAAAAFABQAAAAOAAUAAAAGABIAAAAOAAYAAAAGABMAAAAOAAcAAAAGABQAAAAOAAgAAAAGABIAAAAOAAkAAAAGABMAAAAOAAoAAAAGABQAAAAPAAUAAAADABIAAAAPAAYAAAADABMAAAAPAAcAAAADABQAAAAPAAgAAAADABIAAAAPAAkAAAADABMAAAAPAAoAAAADABQAAAAQAAUAAAAEABIAAAAQAAYAAAAEABMAAAAQAAcAAAAEABQAAAAQAAgAAAAEABIAAAAQAAkAAAAEABMAAAAQAAoAAAAEABQAAAALAAsAAAADABIAAAAMAAsAAAAEABIAAAA=")
+tile_set = ExtResource("2_b18qx")
+
+[node name="Walls" type="TileMapLayer" parent="Room" unique_id=1538563575]
+tile_map_data = PackedByteArray("AAAHAAEAAAAMAAAAAAAHAAIAAAAMAAEAAAAHAAMAAAAMAAIAAAAHAAQAAAAMAAMAAAAIAAEAAAANAAAAAAAIAAIAAAANAAEAAAAIAAMAAAANAAIAAAAIAAQAAAANAAMAAAAJAAEAAAAQAAAAAAAJAAIAAAAQAAEAAAAJAAMAAAAQAAIAAAAJAAQAAAAQAAMAAAAKAAEAAAARAAAAAAAKAAIAAAARAAEAAAAKAAMAAAARAAIAAAAKAAQAAAARAAMAAAALAAEAAAAMAAAAAAALAAIAAAAMAAEAAAALAAMAAAAMAAIAAAALAAQAAAAMAAMAAAAMAAEAAAANAAAAAAAMAAIAAAANAAEAAAAMAAMAAAANAAIAAAAMAAQAAAANAAMAAAANAAEAAAAQAAAAAAANAAIAAAAQAAEAAAANAAMAAAAQAAIAAAANAAQAAAAQAAMAAAAOAAEAAAARAAAAAAAOAAIAAAARAAEAAAAOAAMAAAARAAIAAAAOAAQAAAARAAMAAAAPAAEAAAAMAAAAAAAPAAIAAAAMAAEAAAAPAAMAAAAMAAIAAAAPAAQAAAAMAAMAAAAQAAEAAAANAAAAAAAQAAIAAAANAAEAAAAQAAMAAAANAAIAAAAQAAQAAAANAAMAAAAGAAEAAAAKAAEAAAARAAEAAAATAAEAAAAGAAIAAAAKAAMAAAARAAIAAAATAAMAAAAGAAMAAAAKAAMAAAARAAMAAAATAAMAAAAGAAQAAAAKAAMAAAARAAQAAAATAAMAAAAGAAUAAAAKAAMAAAARAAUAAAATAAMAAAAGAAYAAAAKAAMAAAARAAYAAAATAAMAAAAGAAcAAAAKAAMAAAARAAcAAAATAAMAAAAGAAgAAAAKAAMAAAARAAgAAAATAAMAAAAGAAkAAAAKAAMAAAARAAkAAAATAAMAAAAGAAoAAAAKAAMAAAARAAoAAAATAAMAAAA=")
+tile_set = ExtResource("2_b18qx")
+
+[node name="FrontWall" type="TileMapLayer" parent="Room" unique_id=411425500]
+tile_map_data = PackedByteArray("AAAHAAoAAAAMAAAAAAAIAAoAAAAMAAAAAAAJAAoAAAAMAAAAAAAKAAoAAAAMAAAAAAANAAoAAAAMAAAAAAAOAAoAAAAMAAAAAAAPAAoAAAAMAAAAAAAQAAoAAAAMAAAAAAA=")
+tile_set = ExtResource("2_b18qx")
+
+[node name="WallDecor" type="Node2D" parent="." unique_id=518816751]
+z_index = -5
+
+[node name="Window" parent="WallDecor" unique_id=801048965 instance=ExtResource("3_fa0y2")]
+position = Vector2(152, 58)
+
+[node name="Window2" parent="WallDecor" unique_id=19126650 instance=ExtResource("3_fa0y2")]
+position = Vector2(234, 58)
+
+[node name="PaintingFlowers" parent="WallDecor" unique_id=76789082 instance=ExtResource("4_43fo2")]
+position = Vector2(130, 58)
+
+[node name="PaintingEgg" parent="WallDecor" unique_id=774993517 instance=ExtResource("5_yh6x5")]
+position = Vector2(256, 57)
+
+[node name="Rugs" type="Node2D" parent="." unique_id=1217779073]
+z_index = -5
+
+[node name="Furniture" type="Node2D" parent="." unique_id=1038432562]
+y_sort_enabled = true
+
+[node name="Counter1" parent="Furniture" unique_id=1345397418 instance=ExtResource("6_s00jc")]
+position = Vector2(152, 120)
+
+[node name="Counter2" parent="Furniture" unique_id=993326626 instance=ExtResource("6_s00jc")]
+position = Vector2(168, 120)
+
+[node name="Counter3" parent="Furniture" unique_id=1949391016 instance=ExtResource("6_s00jc")]
+position = Vector2(184, 120)
+
+[node name="Counter4" parent="Furniture" unique_id=51150998 instance=ExtResource("6_s00jc")]
+position = Vector2(200, 120)
+
+[node name="Counter5" parent="Furniture" unique_id=1078151099 instance=ExtResource("6_s00jc")]
+position = Vector2(216, 120)
+
+[node name="Counter6" parent="Furniture" unique_id=1031027801 instance=ExtResource("6_s00jc")]
+position = Vector2(232, 120)
+
+[node name="GeneralMerchant" parent="Furniture" unique_id=1131150622 instance=ExtResource("7_vp6yq")]
+position = Vector2(192, 106)
+data = ExtResource("8_e7c4a")
+counter_depth = 14
+
+[node name="Barrel1" parent="Furniture" unique_id=1523049153 instance=ExtResource("9_ty7my")]
+position = Vector2(121, 90)
+
+[node name="Barrel2" parent="Furniture" unique_id=1611288235 instance=ExtResource("9_ty7my")]
+position = Vector2(137, 90)
+
+[node name="Crate1" parent="Furniture" unique_id=874449623 instance=ExtResource("10_v1odm")]
+position = Vector2(262, 90)
+
+[node name="Crate2" parent="Furniture" unique_id=226821021 instance=ExtResource("10_v1odm")]
+position = Vector2(262, 106)
+
+[node name="Crate3" parent="Furniture" unique_id=717806577 instance=ExtResource("10_v1odm")]
+position = Vector2(262, 122)
+
+[node name="Log" parent="Furniture" unique_id=1920532289 instance=ExtResource("11_1cgci")]
+position = Vector2(236, 88)
+
+[node name="Barrel3" parent="Furniture" unique_id=428402970 instance=ExtResource("9_ty7my")]
+position = Vector2(121, 168)
+
+[node name="Player" parent="." unique_id=476492975 instance=ExtResource("12_pxfl7")]
+position = Vector2(192, 170)
+
+[node name="Passages" type="Node2D" parent="." unique_id=321152079]
+
+[node name="FarmPassage" parent="Passages" unique_id=1956435842 instance=ExtResource("13_4xpl8")]
+position = Vector2(192, 190)
+target_scene_path = "res://scenes/levels/farm.tscn"
+target_map_id = &"farm"
+target_entry = &"from_general_store"
+
+[node name="CollisionShape2D" parent="Passages/FarmPassage" index="0" unique_id=342465478]
+shape = SubResource("RectangleShape2D_i4ig1")
+
+[node name="EntryPoints" type="Node2D" parent="." unique_id=1048897290]
+
+[node name="Start" type="Marker2D" parent="EntryPoints" unique_id=1675424643]
+position = Vector2(192, 166)
+script = ExtResource("14_lmysv")
+facing = 0
+
+[node name="FromFarm" type="Marker2D" parent="EntryPoints" unique_id=64226548]
+position = Vector2(192, 170)
+script = ExtResource("14_lmysv")
+facing = 3
+
+[node name="Boundaries" type="StaticBody2D" parent="." unique_id=1907101030 groups=["map_bounds"]]
+collision_mask = 0
+
+[node name="DoorLeft" type="CollisionShape2D" parent="Boundaries" unique_id=1545471104]
+position = Vector2(168, 188)
+shape = SubResource("RectangleShape2D_sqpdb")
+
+[node name="DoorRight" type="CollisionShape2D" parent="Boundaries" unique_id=888654443]
+position = Vector2(216, 188)
+shape = SubResource("RectangleShape2D_35x8t")
+
+[node name="DoorEnd" type="CollisionShape2D" parent="Boundaries" unique_id=440248090]
+position = Vector2(192, 204)
+shape = SubResource("RectangleShape2D_il5jn")
+
+[editable path="Passages/FarmPassage"]

@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://scripts/loot/loot_table.gd" id="1_table"]
+[ext_resource type="Script" path="res://scripts/loot/loot_entry.gd" id="2_entry"]
+[ext_resource type="Resource" path="res://resources/items/materials/wood.tres" id="wood"]
+[ext_resource type="Resource" path="res://resources/items/materials/stone.tres" id="stone"]
+[ext_resource type="Resource" path="res://resources/items/materials/plant_fiber.tres" id="plant_fiber"]
+[ext_resource type="Resource" path="res://resources/items/seeds/potato_seeds.tres" id="potato_seeds"]
+[ext_resource type="Resource" path="res://resources/items/seeds/onion_seeds.tres" id="onion_seeds"]
+[ext_resource type="Resource" path="res://resources/items/seeds/strawberry_seeds.tres" id="strawberry_seeds"]
+
+[sub_resource type="Resource" id="Entry_wood"]
+script = ExtResource("2_entry")
+item = ExtResource("wood")
+weight = 5.0
+minimum = 1
+maximum = 3
+
+[sub_resource type="Resource" id="Entry_stone"]
+script = ExtResource("2_entry")
+item = ExtResource("stone")
+weight = 4.0
+minimum = 1
+maximum = 3
+
+[sub_resource type="Resource" id="Entry_plant_fiber"]
+script = ExtResource("2_entry")
+item = ExtResource("plant_fiber")
+weight = 4.0
+minimum = 1
+maximum = 3
+
+[sub_resource type="Resource" id="Entry_potato_seeds"]
+script = ExtResource("2_entry")
+item = ExtResource("potato_seeds")
+weight = 2.0
+minimum = 1
+maximum = 2
+
+[sub_resource type="Resource" id="Entry_onion_seeds"]
+script = ExtResource("2_entry")
+item = ExtResource("onion_seeds")
+weight = 2.0
+minimum = 1
+maximum = 2
+
+[sub_resource type="Resource" id="Entry_strawberry_seeds"]
+script = ExtResource("2_entry")
+item = ExtResource("strawberry_seeds")
+weight = 1.0
+minimum = 1
+maximum = 1
+
+[resource]
+script = ExtResource("1_table")
+entries = Array[ExtResource("2_entry")]([SubResource("Entry_wood"), SubResource("Entry_stone"), SubResource("Entry_plant_fiber"), SubResource("Entry_potato_seeds"), SubResource("Entry_onion_seeds"), SubResource("Entry_strawberry_seeds")])
+minimum_picks = 1
+maximum_picks = 3
+coin_chance = 0.4
+coin_minimum = 5
+coin_maximum = 20

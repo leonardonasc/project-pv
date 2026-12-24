@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/structures/cup_nooble/grey_brick_houses_with_doors.png" id="1_house"]
+[ext_resource type="Texture2D" path="res://resources/ui/slot.png" id="2_board"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/totuslotus/coin3_16x16.png" id="3_sign"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(71, 57)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_left"]
+size = Vector2(24, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_right"]
+size = Vector2(23, 5)
+
+[node name="GeneralStore" type="StaticBody2D"]
+collision_mask = 0
+
+[node name="Body" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-29, -77)
+texture = ExtResource("1_house")
+centered = false
+region_enabled = true
+region_rect = Rect2(103, 0, 81, 78)
+
+[node name="Sign" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(12, -44)
+texture = ExtResource("2_board")
+
+[node name="Picture" type="Sprite2D" parent="Sign"]
+texture_filter = 1
+texture = ExtResource("3_sign")
+region_enabled = true
+region_rect = Rect2(1, 1, 14, 14)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(11.5, -33.5)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="DoorwayLeft" type="CollisionShape2D" parent="."]
+position = Vector2(-12, -2.5)
+shape = SubResource("RectangleShape2D_left")
+
+[node name="DoorwayRight" type="CollisionShape2D" parent="."]
+position = Vector2(35.5, -2.5)
+shape = SubResource("RectangleShape2D_right")
+
+[node name="DoorMarker" type="Marker2D" parent="."]
+position = Vector2(12, 12)

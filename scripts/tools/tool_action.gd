@@ -1,15 +1,13 @@
 extends Resource
 class_name ToolAction
-## Base das ações de ferramentas. aim() decide o alvo e se ele é válido;
-## apply() só é chamada com um alvo válido.
+## Base das ações de ferramentas. aim() diz se a ação serve no ponto indicado;
+## apply() só é chamada com um alvo válido. Alcance e obstáculos vêm prontos de
+## PlayerTargeting: cada ação só acrescenta a própria regra.
 
 
-func aim(user: ToolUser, tool: ToolData) -> ToolAim:
-	var result := ToolAim.new()
-	result.cell = user.facing_cell(tool.reach)
-	result.rect = Rect2(result.cell * WorldMap.TILE, Vector2.ONE * WorldMap.TILE)
-	return result
+func aim(user: ToolUser, tool: ToolData, point: Vector2) -> TargetAim:
+	return user.targeting().aim_at_cell(point, tool.reach)
 
 
-func apply(_user: ToolUser, _tool: ToolData, _aim: ToolAim) -> void:
+func apply(_user: ToolUser, _tool: ToolData, _aim: TargetAim) -> void:
 	pass

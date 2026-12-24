@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/tools/harvestable.gd" id="1_script"]
+[ext_resource type="Resource" path="res://resources/items/materials/stone.tres" id="2_drop"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_area"]
+size = Vector2(26, 12)
+
+[node name="HarvestableRockLarge" type="Area2D"]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_script")
+kind = &"rock"
+durability = 6
+minimum_tier = 2
+drop = ExtResource("2_drop")
+drop_quantity = 5
+regrow_days = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_area")

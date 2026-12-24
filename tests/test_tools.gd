@@ -1,35 +1,12 @@
-extends SceneTree
+extends "res://tests/support.gd"
 
-const DOWN := 0
-const LEFT := 1
-const RIGHT := 2
-const UP := 3
 const GRASS_CELL := Vector2i(18, 17)
 
-var checks := 0
-var failures: Array[String] = []
 var farm: WorldMap
-var player: PlayerController
-var inventory: PlayerInventory
-var tools: ToolUser
-var energy: PlayerEnergy
-var results: Array[bool] = []
 
 
-func _initialize() -> void:
-	call_deferred("_run")
-
-
-func _run() -> void:
-	farm = (load("res://scenes/levels/farm.tscn") as PackedScene).instantiate() as WorldMap
-	root.add_child(farm)
-	current_scene = farm
-	player = farm.find_player()
-	inventory = player.get_node("Inventory")
-	tools = player.get_node("ToolUser")
-	energy = player.get_node("Energy")
-	tools.use_finished.connect(func(_tool: ToolData, applied: bool) -> void: results.append(applied))
-	await _wait(3)
+func _play() -> void:
+	farm = await _open("res://scenes/levels/farm.tscn")
 	_check_definitions()
 	await _check_targeting()
 	await _check_soil()
@@ -37,7 +14,6 @@ func _run() -> void:
 	await _check_harvest()
 	await _check_energy()
 	await _check_other_maps()
-	_finish("tool")
 
 
 func _check_definitions() -> void:
@@ -49,12 +25,10 @@ func _check_definitions() -> void:
 
 func _check_targeting() -> void:
 	await _equip(&"hoe")
-	var center := Vector2(18 * 16 + 8, 18 * 16 + 10)
-	for spec in [[DOWN, Vector2i(18, 19)], [LEFT, Vector2i(17, 18)], [RIGHT, Vector2i(19, 18)], [UP, Vector2i(18, 17)]]:
-		await _stand(center, spec[0])
-		_check(tools.current_aim.cell == spec[1], "facing %d aims at the neighbouring cell" % spec[0])
+	await _stand(Vector2(18 * 16 + 8, 18 * 16 + 10), DOWN)
 	var indicator := tools.get_node("Indicator") as TargetIndicator
-	_check(indicator.visible, "indicator is visible with a tool in hand")
+	await _point_at(_center(Vector2i(17, 18)))
+	_check(indicator.visible and tools.current_aim.cell == Vector2i(17, 18), "indicator follows the mouse with a tool in hand")
 	await _press(KEY_8)
 	await _wait(2)
 	_check(not indicator.visible and tools.current_aim == null and not tools.try_use(), "an empty slot shows no indicator and does nothing")
@@ -99,71 +73,76 @@ func _check_soil() -> void:
 
 func _check_use_rules() -> void:
 	await _equip(&"hoe")
-	await _stand(Vector2(296, 330), DOWN)
+	await _stand(Vector2(296, 330), LEFT)
+	await _point_at(_center(Vector2i(18, 21)))
 	results.clear()
 	_check(tools.try_use() and not tools.try_use(), "a second use cannot start during the first")
+	_check(player.facing_index == DOWN, "the player turns to the target")
 	var position := player.position
 	_key(KEY_D, true)
 	await _wait(8)
 	_check(player.controls_locked and player.position == position, "player stands still while using a tool")
 	_check((tools.get_node("ToolSprite") as Sprite2D).visible, "tool is drawn during the use")
 	await _press(KEY_2)
-	await _finish_use()
-	_check(results == [true] and farm.find_field().is_tilled(Vector2i(18, 21)), "changing slots during the use keeps the tool that started it")
+	await _point_at(_center(Vector2i(19, 20)))
+	while tools.is_using():
+		await physics_frame
+	_check(results == [true] and farm.find_field().is_tilled(Vector2i(18, 21)) and not farm.find_field().is_tilled(Vector2i(19, 20)), "changing slots or moving the mouse during the use keeps the tool and the target")
 	_key(KEY_D, false)
 	_check(not player.controls_locked, "controls return after the use")
-	(player.get_node("Hud") as PlayerHud).set_open(true)
+	hud.set_open(true)
 	await _equip(&"hoe")
 	_check(not tools.try_use(), "tools do not work with the inventory open")
-	(player.get_node("Hud") as PlayerHud).set_open(false)
+	hud.set_open(false)
 	await _wait(2)
-	results.clear()
+	await _stand(Vector2(296, 330), DOWN)
+	await _point_at(_center(Vector2i(18, 21)))
 	await _press(KEY_SPACE)
-	_check(tools.is_using(), "space uses the tool")
-	await _finish_use()
+	_check(tools.is_using(), "space uses the tool on the target under the mouse")
+	while tools.is_using():
+		await physics_frame
 
 
 func _check_harvest() -> void:
 	var bag := inventory.bag
 	var tree := farm.get_node("Trees/MapleSmall03") as Node2D
-	var tree_position := tree.position
-	var stumps := farm.get_node("Trees").get_child_count()
-	await _stand(tree_position + Vector2(0, 5), UP)
+	var trunk := tree.position + Vector2(0, -4)
+	var count := farm.get_node("Trees").get_child_count()
+	await _stand(tree.position + Vector2(0, 5), UP)
 	await _equip(&"pickaxe")
-	_check(not await _use(), "pickaxe does nothing to a tree")
+	_check(not await _use_at(trunk), "pickaxe does nothing to a tree")
 	await _equip(&"axe")
-	_check(tools.current_aim.valid and tools.current_aim.target.get_parent() == tree, "axe targets the collectable tree ahead")
+	await _point_at(trunk)
+	_check(tools.current_aim.valid and tools.current_aim.harvestable.get_parent() == tree, "axe targets the collectable tree under the mouse")
 	for _i in 3:
-		await _use()
+		await _use_at(trunk)
 	_check(is_instance_valid(tree) and bag.count_of(&"wood") == 0, "tree resists the first blows")
-	await _use()
+	await _use_at(trunk)
 	await _wait(2)
 	_check(not is_instance_valid(tree) and bag.count_of(&"wood") == 3, "last blow fells the tree and gives wood")
-	_check(farm.get_node("Trees").get_child_count() == stumps, "a stump stays in its place")
+	_check(farm.get_node("Trees").get_child_count() == count, "a stump stays in its place")
 
-	var common := farm.get_node("Trees/TreeBlossom") as Node2D
+	var common := farm.get_node("Trees/TreeDark09") as Node2D
 	await _stand(common.position + Vector2(0, 5), UP)
-	_check(not await _use() and is_instance_valid(common), "decorative trees are not affected")
+	_check(not await _use_at(common.position + Vector2(0, -4)) and is_instance_valid(common), "the trees of the forest edge are not affected")
 
 	await _equip(&"pickaxe")
 	var rock := farm.get_node("Rocks/RockSmallA02") as Node2D
+	var stone := rock.position + Vector2(0, -4)
 	await _stand(rock.position + Vector2(0, 6), UP)
 	var full: Array = bag.to_data()
-	bag.add(load("res://resources/items/materials/wood.tres"), 99 * 24)
-	_check(not tools.current_aim == null and not await _use(), "a full inventory protects the rock instead of losing the item")
-	bag.load_data(full, load("res://resources/items/item_catalog.tres"))
+	bag.add(_item(&"wood"), 99 * 24)
+	_check(not await _use_at(stone) and is_instance_valid(rock), "a full inventory protects the rock instead of losing the item")
+	bag.load_data(full, load(CATALOG))
 	for _i in 3:
-		await _use()
+		await _use_at(stone)
 	await _wait(2)
 	_check(not is_instance_valid(rock) and bag.count_of(&"stone") == 2, "pickaxe breaks the rock and gives stone")
-	var decorative := farm.get_node("Rocks/RockLargeB") as Node2D
-	await _stand(decorative.position + Vector2(0, 6), UP)
-	_check(not await _use() and is_instance_valid(decorative), "decorative rocks are not affected")
 
 	await _equip(&"sickle")
 	var bush := farm.get_node("Bushes/BushLightLow02") as Node2D
 	await _stand(bush.position + Vector2(0, 8), UP)
-	_check(await _use(), "sickle cuts removable vegetation")
+	_check(await _use_at(bush.position + Vector2(0, -6)), "sickle cuts removable vegetation")
 	await _wait(2)
 	_check(not is_instance_valid(bush), "cut vegetation leaves the map")
 
@@ -179,6 +158,7 @@ func _check_energy() -> void:
 	_check(not await _use_on(GRASS_CELL) and is_equal_approx(energy.current, 2.0), "an invalid action costs nothing")
 	_check(await _use_on(Vector2i(20, 17)) and is_equal_approx(energy.current, 0.5), "a valid action costs the configured amount")
 	await _stand(Vector2(20 * 16 + 8, 19 * 16 + 10), UP)
+	await _point_at(_center(Vector2i(20, 18)))
 	_check(not tools.try_use() and is_equal_approx(energy.current, 0.5), "without enough energy the tool is not used")
 	tool.energy_cost = cost
 	energy.restore()
@@ -194,7 +174,7 @@ func _check_other_maps() -> void:
 	manager.request_map_change("res://scenes/levels/farmhouse_interior.tscn", &"from_farm", player)
 	await manager.map_change_finished
 	await _equip(&"hoe")
-	_check(not await _use(), "tools find no target inside the house")
+	_check(not await _use_at(player.position + Vector2(0, -20)), "tools find no target inside the house")
 	_check(inventory.bag.count_of(&"wood") == 3, "inventory follows the player")
 	manager.request_map_change("res://scenes/levels/farm.tscn", &"from_house", player)
 	await manager.map_change_finished
@@ -209,71 +189,3 @@ func _check_other_maps() -> void:
 	await manager.map_change_finished
 	await _wait(2)
 	_check((current_scene as WorldMap).get_node_or_null("Trees/MapleSmall03") == null, "and stay collected on later visits")
-
-
-# Stands below the cell, faces up and uses the tool. Returns whether it worked.
-func _use_on(cell: Vector2i) -> bool:
-	await _stand(Vector2(cell * 16) + Vector2(8, 26), UP)
-	return await _use()
-
-
-func _use() -> bool:
-	results.clear()
-	if not tools.try_use():
-		return false
-	await _finish_use()
-	return results == [true]
-
-
-func _finish_use() -> void:
-	while tools.is_using():
-		await physics_frame
-
-
-func _stand(position: Vector2, facing: int) -> void:
-	player.position = position
-	player.face(facing)
-	await _wait(2)
-
-
-func _equip(id: StringName) -> void:
-	for index in inventory.hotbar_size:
-		if inventory.bag.stack_at(index) != null and inventory.bag.stack_at(index).item.id == id:
-			inventory.select(index)
-	await _wait(2)
-
-
-func _key(code: int, pressed: bool) -> void:
-	var event := InputEventKey.new()
-	event.physical_keycode = code
-	event.pressed = pressed
-	Input.parse_input_event(event)
-
-
-func _press(code: int) -> void:
-	for pressed in [true, false]:
-		var event := InputEventKey.new()
-		event.physical_keycode = code
-		event.keycode = code
-		event.pressed = pressed
-		Input.parse_input_event(event)
-		await process_frame
-
-
-func _wait(frames: int) -> void:
-	for _i in frames:
-		await physics_frame
-
-
-func _finish(suite: String) -> void:
-	if failures.is_empty():
-		print("PASS: " + suite + " tests (" + str(checks) + " checks)")
-	for failure in failures:
-		printerr("FAIL: " + failure)
-	quit(0 if failures.is_empty() else 1)
-
-
-func _check(condition: bool, message: String) -> void:
-	checks += 1
-	if not condition:
-		failures.append(message)

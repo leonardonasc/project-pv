@@ -1,12 +1,18 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/environments/interiors/tiny_farm_rpg/interior.png" id="1_5h8ho"]
+[ext_resource type="PackedScene" path="res://scenes/objects/furniture/movable.tscn" id="9_movable"]
+[ext_resource type="Resource" path="res://resources/items/decorations/painting_flowers.tres" id="item"]
+[ext_resource type="Texture2D" path="res://assets/environments/interiors/penzilla/small_items.png" id="1_5h8ho"]
 
 [node name="PaintingFlowers" type="Node2D" unique_id=76789082]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1611197482]
 texture = ExtResource("1_5h8ho")
 centered = false
-offset = Vector2(-6, -15)
+offset = Vector2(-6, -14)
 region_enabled = true
-region_rect = Rect2(18, 1, 12, 15)
+region_rect = Rect2(2, 17, 12, 14)
+
+[node name="Movable" parent="." instance=ExtResource("9_movable")]
+kind = 3
+item = ExtResource("item")

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DecorationData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/props/static/tiny_farm_rpg/fence_s_copiar.png" id="1_sheet"]
+[ext_resource type="Script" path="res://scripts/items/decoration_data.gd" id="2_script"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("1_sheet")
+region = Rect2(16, 32, 16, 16)
+
+[resource]
+script = ExtResource("2_script")
+held_up = true
+scene_path = "res://scenes/objects/decorations/fence.tscn"
+places = 2
+id = &"fence"
+display_name = "Cerca"
+description = "Liga-se às cercas vizinhas."
+icon = SubResource("AtlasTexture_icon")
+category = 4

@@ -1,0 +1,138 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/cheats_page.gd" id="7_cheats"]
+[ext_resource type="Script" path="res://scripts/ui/settings_menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://scripts/ui/audio_page.gd" id="2_audio"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/wood_drop_01.wav" id="3_effect"]
+[ext_resource type="Script" path="res://scripts/ui/interface_page.gd" id="5_interface"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/footsteps/wasd_sound/dirt_walk_01.wav" id="4_step"]
+
+[node name="SettingsMenu" type="Control"]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_menu")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.08, 0.03, 0.07, 0.4)
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Panel/Content"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"TitleLabel"
+text = "Jogo pausado"
+horizontal_alignment = 1
+
+[node name="Categories" type="HBoxContainer" parent="Panel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Card" type="PanelContainer" parent="Panel/Content"]
+layout_mode = 2
+theme_type_variation = &"CardPanel"
+
+[node name="Pages" type="VBoxContainer" parent="Panel/Content/Card"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Audio" type="VBoxContainer" parent="Panel/Content/Card/Pages"]
+layout_mode = 2
+theme_override_constants/separation = 12
+script = ExtResource("2_audio")
+title = "Áudio"
+
+[node name="Rows" type="GridContainer" parent="Panel/Content/Card/Pages/Audio"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 3
+columns = 3
+
+[node name="Mute" type="CheckBox" parent="Panel/Content/Card/Pages/Audio"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Silenciar tudo"
+
+[node name="EffectPreview" type="AudioStreamPlayer" parent="Panel/Content/Card/Pages/Audio"]
+unique_name_in_owner = true
+stream = ExtResource("3_effect")
+volume_db = -8.0
+bus = &"SFX"
+
+[node name="StepPreview" type="AudioStreamPlayer" parent="Panel/Content/Card/Pages/Audio"]
+unique_name_in_owner = true
+stream = ExtResource("4_step")
+volume_db = -2.0
+bus = &"Footsteps"
+
+[node name="Interface" type="VBoxContainer" parent="Panel/Content/Card/Pages"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+script = ExtResource("5_interface")
+title = "Interface"
+
+[node name="ScaleRows" type="GridContainer" parent="Panel/Content/Card/Pages/Interface"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 3
+columns = 3
+
+[node name="Cheats" type="VBoxContainer" parent="Panel/Content/Card/Pages"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+script = ExtResource("7_cheats")
+title = "Cheats"
+
+[node name="CheatRows" type="GridContainer" parent="Panel/Content/Card/Pages/Cheats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 3
+columns = 3
+
+[node name="Footer" type="HBoxContainer" parent="Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Restore" type="Button" parent="Panel/Content/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Restaurar padrão"
+
+[node name="Close" type="Button" parent="Panel/Content/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Continuar"
+
+[node name="Title" type="Button" parent="Panel/Content/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Menu principal"

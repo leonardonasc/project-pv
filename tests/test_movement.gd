@@ -11,6 +11,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	root.get_node("GameSession/Ambience").process_mode = Node.PROCESS_MODE_DISABLED
 	var level := LEVEL_SCENE.instantiate()
 	root.add_child(level)
 	await process_frame
@@ -22,7 +23,7 @@ func _run() -> void:
 	_check(player.sprite.sprite_frames.get_frame_texture("idle_down", 0).get_size() == Vector2(32.0, 32.0), "sprite frame is 32 by 32 pixels")
 	_check(player.sprite.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "sprite texture uses nearest filtering")
 	_check(player.sprite.animation == "idle_down" and player.animation_state == "idle", "player starts in directional idle")
-	_check(player.sprite.sprite_frames.get_animation_names().size() == 12, "SpriteFrames defines idle, walk, and run in four directions")
+	_check(player.sprite.sprite_frames.get_animation_names().size() == 24, "SpriteFrames defines idle, walk, and run in four directions, with and without raised arms")
 	for direction in ["down", "left", "right", "up"]:
 		_check(player.sprite.sprite_frames.has_animation("idle_" + direction) and player.sprite.sprite_frames.has_animation("walk_" + direction) and player.sprite.sprite_frames.has_animation("run_" + direction), "idle, walk, and run are configured for " + direction)
 	_check(player.sprite.sprite_frames.get_frame_count("idle_down") == 4 and player.sprite.sprite_frames.get_frame_count("walk_down") == 6, "idle and walk use the visually identified Tiny Farm frame sequences")

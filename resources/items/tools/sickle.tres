@@ -16,6 +16,7 @@
 [sub_resource type="Resource" id="Resource_a7hii"]
 script = ExtResource("1_cfjs4")
 harvest_kind = &"vegetation"
+clears_dead_crops = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f8850"]
 atlas = ExtResource("2_ofti1")
@@ -41,7 +42,7 @@ sheet_up = ExtResource("12_dxjpk")
 impact_sound = SubResource("AudioStreamRandomizer_l1ute")
 id = &"sickle"
 display_name = "Foice"
-description = "Corta vegetação."
+description = "Corta vegetação e retira plantas mortas."
 icon = SubResource("AtlasTexture_f8850")
 category = 0
 max_stack = 1

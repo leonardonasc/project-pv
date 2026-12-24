@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ShopData" format=3]
+
+[ext_resource type="Script" path="res://scripts/economy/shop_data.gd" id="1_shop"]
+[ext_resource type="Script" path="res://scripts/items/item_data.gd" id="2_item"]
+[ext_resource type="Resource" path="res://resources/items/materials/plant_fiber.tres" id="plant_fiber"]
+[ext_resource type="Resource" path="res://resources/items/materials/stone.tres" id="stone"]
+[ext_resource type="Resource" path="res://resources/items/materials/wood.tres" id="wood"]
+
+[resource]
+script = ExtResource("1_shop")
+id = &"general_store"
+display_name = "Armazém"
+sells = Array[ExtResource("2_item")]([ExtResource("wood"), ExtResource("stone"), ExtResource("plant_fiber")])
+buys = Array[int]([1, 2])
+daily_stock = Dictionary[ExtResource("2_item"), int]({
+ExtResource("wood"): 20,
+ExtResource("stone"): 20,
+ExtResource("plant_fiber"): 5
+})

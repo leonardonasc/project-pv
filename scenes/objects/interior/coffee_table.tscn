@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/interiors/penzilla/furniture_state_1.png" id="1_5ta07"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ucd0u"]
+size = Vector2(24, 10)
+
+[node name="CoffeeTable" type="StaticBody2D" unique_id=979682484]
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1470630271]
+texture_filter = 1
+texture = ExtResource("1_5ta07")
+centered = false
+offset = Vector2(-13, -20)
+region_enabled = true
+region_rect = Rect2(83, 43, 26, 20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=978775769]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_ucd0u")

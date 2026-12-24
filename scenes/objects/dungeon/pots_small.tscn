@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environments/dungeon/cup_nooble/dungeon_probs.png" id="1_tex"]
+[ext_resource type="Script" path="res://scripts/dungeon/dungeon_pot.gd" id="2_pot"]
+[ext_resource type="Resource" path="res://resources/loot/farm_barrel.tres" id="3_loot"]
+[ext_resource type="Script" path="res://scripts/tools/harvestable.gd" id="4_harvestable"]
+[ext_resource type="PackedScene" path="res://scenes/effects/loot_burst.tscn" id="5_burst"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(12, 6)
+
+[node name="DungeonPotsSmall" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("2_pot")
+loot = ExtResource("3_loot")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_tex")
+centered = false
+offset = Vector2(-6, -15)
+region_enabled = true
+region_rect = Rect2(82, 48, 13, 15)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Harvestable" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_harvestable")
+kind = &"tree"
+fixed_blows = 1
+regrow_days = 3
+break_effect = ExtResource("5_burst")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Harvestable"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_body")

@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/furniture/movable.tscn" id="9_movable"]
+[ext_resource type="Resource" path="res://resources/items/decorations/log_decor.tres" id="item"]
+[ext_resource type="PackedScene" path="res://scenes/objects/props/log_a.tscn" id="base"]
+
+[node name="LogA" instance=ExtResource("base")]
+
+[node name="Movable" parent="." instance=ExtResource("9_movable")]
+item = ExtResource("item")
+footprint = Rect2(-7, -6, 13, 5)

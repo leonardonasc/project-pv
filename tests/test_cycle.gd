@@ -17,7 +17,7 @@ func _play() -> void:
 
 	# Chest: take the strawberry seeds.
 	await _stand(Vector2(138, 122), LEFT)
-	await _press(KEY_E)
+	await _interact_at((current_scene.get_node("Furniture/StorageChest") as Node2D).position + Vector2(0, -6))
 	hud.transfer(hud._storage, 2, inventory.bag)
 	await _press(KEY_E)
 	_check(inventory.bag.count_of(&"strawberry_seeds") == 5, "seeds come from the chest")
@@ -35,29 +35,27 @@ func _play() -> void:
 	await _equip(&"axe")
 	var tree := current_scene.get_node("Trees/MapleSmall03") as Node2D
 	await _stand(tree.position + Vector2(0, 5), UP)
+	var trunk := tree.position + Vector2(0, -4)
 	for _i in 4:
-		await _press(KEY_SPACE)
-		while tools.is_using():
-			await physics_frame
+		await _use_at(trunk)
 	_check(inventory.bag.count_of(&"wood") == 3 and is_equal_approx(energy.current, 94.0), "six effective blows cost six points")
 	await _water()
 
 	# Bed: refusing changes nothing; accepting runs one day only.
 	await _walk_home()
-	await _stand(Vector2(142, 100), LEFT)
-	await _press(KEY_E)
+	await _use_bed()
 	_check(hud.dialog.visible and clock.is_paused(), "the bed asks first")
 	await _press(KEY_ESCAPE)
 	_check(not hud.dialog.visible and clock.day == 1 and not player.controls_locked and not clock.is_paused(), "staying awake changes nothing")
-	await _press(KEY_E)
+	await _use_bed()
 	worlds.screen_transition.cover_duration = 0.3
 	worlds.screen_transition.reveal_duration = 0.3
-	await _press(KEY_E)
+	await _press(KEY_ENTER)
 	_check(session.is_ending_day() and clock.day == 1, "the screen closes before the day changes")
-	for _i in 20:
+	for _i in 12:
 		session.end_day(player)
 		clock.day_time_over.emit()
-		await _press(KEY_E)
+		await _click_screen(Vector2(400, 300), MOUSE_BUTTON_RIGHT)
 	await _slept(1)
 	worlds.screen_transition.cover_duration = 0.0
 	worlds.screen_transition.reveal_duration = 0.0
@@ -135,15 +133,19 @@ func _water() -> void:
 
 func _harvest(cell: Vector2i) -> void:
 	await _stand(Vector2(cell * 16) + Vector2(8, 26), UP)
-	await _press(KEY_E)
+	await _interact_at(_center(cell))
+
+
+func _use_bed() -> void:
+	await _stand(Vector2(142, 100), LEFT)
+	await _interact_at((current_scene.get_node("Furniture/Bed") as Node2D).position + Vector2(0, -14))
 
 
 func _sleep() -> void:
 	if (current_scene as WorldMap).map_id == &"farm":
 		await _walk_home()
 	var day := clock.day
-	await _stand(Vector2(142, 100), LEFT)
-	await _press(KEY_E)
+	await _use_bed()
 	await _press(KEY_ENTER)
 	await _slept(day)
 
