@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="DecorationData" format=3]
+[gd_resource type="Resource" script_class="DecorationData" format=3 uid="uid://o8lqh3ivorn1"]
 
-[ext_resource type="Texture2D" path="res://assets/environments/interiors/penzilla/chairs.png" id="1_sheet"]
-[ext_resource type="Script" path="res://scripts/items/decoration_data.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://bfusf3mkusrj8" path="res://assets/environments/interiors/penzilla/chairs.png" id="1_sheet"]
+[ext_resource type="Script" uid="uid://blmtrs80bhu7a" path="res://scripts/items/decoration_data.gd" id="2_script"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
 atlas = ExtResource("1_sheet")

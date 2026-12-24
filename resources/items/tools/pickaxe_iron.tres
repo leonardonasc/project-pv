@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ToolData" format=3]
+[gd_resource type="Resource" script_class="ToolData" format=3 uid="uid://dlg3m1ler1aga"]
 
 [ext_resource type="Script" uid="uid://dnjprq0hojds5" path="res://scripts/tools/harvest_action.gd" id="1_ud4tm"]
 [ext_resource type="Texture2D" uid="uid://edxnp37u3yxd" path="res://assets/ui/icons/equipment/tool_icons.png" id="2_ixoml"]
@@ -9,9 +9,9 @@
 [ext_resource type="AudioStream" uid="uid://lx324i5y20lg" path="res://assets/audio/sfx/footsteps/wasd_sound/stone_drop_05.wav" id="7_uunwb"]
 [ext_resource type="AudioStream" uid="uid://kfcrlknf11dm" path="res://assets/audio/sfx/footsteps/wasd_sound/stone_drop_06.wav" id="8_1rbbb"]
 [ext_resource type="Script" uid="uid://cb1vreemhjiqq" path="res://scripts/tools/tool_data.gd" id="9_6pvh6"]
-[ext_resource type="Texture2D" path="res://assets/equipment/tools/pickaxe/pickaxe_iron_down.png" id="10_4jrp4"]
-[ext_resource type="Texture2D" path="res://assets/equipment/tools/pickaxe/pickaxe_iron_side.png" id="11_pt8oe"]
-[ext_resource type="Texture2D" path="res://assets/equipment/tools/pickaxe/pickaxe_iron_up.png" id="12_ur5p5"]
+[ext_resource type="Texture2D" uid="uid://txvnurn455q7" path="res://assets/equipment/tools/pickaxe/pickaxe_iron_down.png" id="10_4jrp4"]
+[ext_resource type="Texture2D" uid="uid://dqkwbsyqly030" path="res://assets/equipment/tools/pickaxe/pickaxe_iron_side.png" id="11_pt8oe"]
+[ext_resource type="Texture2D" uid="uid://by7qp8va1dcag" path="res://assets/equipment/tools/pickaxe/pickaxe_iron_up.png" id="12_ur5p5"]
 
 [sub_resource type="Resource" id="Resource_2mviv"]
 script = ExtResource("1_ud4tm")
@@ -35,11 +35,11 @@ stream_5/stream = ExtResource("8_1rbbb")
 [resource]
 script = ExtResource("9_6pvh6")
 action = SubResource("Resource_2mviv")
+power = 2
+tier = 2
 sheet_down = ExtResource("10_4jrp4")
 sheet_side = ExtResource("11_pt8oe")
 sheet_up = ExtResource("12_ur5p5")
-power = 2
-tier = 2
 offset_up = Vector2(-6, 0)
 impact_sound = SubResource("AudioStreamRandomizer_0urur")
 id = &"pickaxe_iron"

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="DailySpawn" format=3]
+[gd_resource type="Resource" script_class="DailySpawn" format=3 uid="uid://b6ie4ohp10l4n"]
 
-[ext_resource type="Script" path="res://scripts/loot/daily_spawn.gd" id="1_rule"]
-[ext_resource type="Resource" path="res://resources/items/decorations/loot_barrel.tres" id="2_barrel"]
+[ext_resource type="Script" uid="uid://dmt32g68jdutu" path="res://scripts/loot/daily_spawn.gd" id="1_rule"]
+[ext_resource type="Resource" uid="uid://bjmegcskiopid" path="res://resources/items/decorations/loot_barrel.tres" id="2_barrel"]
 
 [resource]
 script = ExtResource("1_rule")
@@ -11,4 +11,3 @@ daily_maximum = 2
 max_active = 3
 surfaces = Array[StringName]([&"dirt"])
 spacing = 96
-clearance = 32

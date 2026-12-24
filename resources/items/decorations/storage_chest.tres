@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="DecorationData" format=3]
+[gd_resource type="Resource" script_class="DecorationData" format=3 uid="uid://boh0gsb3sjtq0"]
 
-[ext_resource type="Texture2D" path="res://assets/environments/props/animated/tiny_farm_rpg/chest.png" id="1_sheet"]
-[ext_resource type="Script" path="res://scripts/items/decoration_data.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://psj6hcxh7t1h" path="res://assets/environments/props/animated/tiny_farm_rpg/chest.png" id="1_sheet"]
+[ext_resource type="Script" uid="uid://blmtrs80bhu7a" path="res://scripts/items/decoration_data.gd" id="2_script"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
 atlas = ExtResource("1_sheet")
@@ -9,9 +9,9 @@ region = Rect2(8, 3, 15, 13)
 
 [resource]
 script = ExtResource("2_script")
-held_up = true
 scene_path = "res://scenes/objects/furniture/storage_chest.tscn"
 places = 3
+held_up = true
 id = &"storage_chest"
 display_name = "Baú"
 description = "Guarda itens. O conteúdo vai junto quando ele muda de lugar."

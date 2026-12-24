@@ -1,6 +1,6 @@
 [gd_resource type="TileSet" format=3 uid="uid://cm1kjrxfi3jrj"]
 
-[ext_resource type="Texture2D" path="res://assets/environments/tilesets/cup_nooble/derived/farm_ground.png" id="1_jtd72"]
+[ext_resource type="Texture2D" uid="uid://b8m0gr8ke34ki" path="res://assets/environments/tilesets/cup_nooble/derived/farm_ground.png" id="1_jtd72"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i4ylh"]
 texture = ExtResource("1_jtd72")

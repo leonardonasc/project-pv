@@ -1,15 +1,10 @@
 [gd_scene format=4 uid="uid://drfdo0rudbn2a"]
 
-[ext_resource type="Script" path="res://scripts/world_map.gd" id="1_7onbl"]
-[ext_resource type="TileSet" path="res://resources/world/tilesets/farm_soil.tres" id="2_4p8w0"]
-[ext_resource type="TileSet" path="res://resources/world/tilesets/farm_waterways.tres" id="3_gfmku"]
-[ext_resource type="TileSet" path="res://resources/world/tilesets/farm_grass.tres" id="4_dndyr"]
+[ext_resource type="Script" uid="uid://dpl8jqplxwr1e" path="res://scripts/world_map.gd" id="1_7onbl"]
+[ext_resource type="TileSet" uid="uid://dymwgej7uj36q" path="res://resources/world/tilesets/farm_soil.tres" id="2_4p8w0"]
+[ext_resource type="TileSet" uid="uid://bmxxoahxej6jf" path="res://resources/world/tilesets/farm_waterways.tres" id="3_gfmku"]
+[ext_resource type="TileSet" uid="uid://cm1kjrxfi3jrj" path="res://resources/world/tilesets/farm_grass.tres" id="4_dndyr"]
 [ext_resource type="PackedScene" path="res://scenes/objects/buildings/farmhouse.tscn" id="5_bkckc"]
-[ext_resource type="PackedScene" path="res://scenes/objects/decorations/fence.tscn" id="fence"]
-[ext_resource type="PackedScene" path="res://scenes/objects/decorations/fence_damaged.tscn" id="fence_damaged"]
-[ext_resource type="PackedScene" path="res://scenes/objects/decorations/loot_barrel.tscn" id="loot_barrel"]
-[ext_resource type="Resource" path="res://resources/loot/farm_daily_barrels.tres" id="daily_barrels"]
-[ext_resource type="Script" path="res://scripts/loot/daily_spawn.gd" id="daily_spawn"]
 [ext_resource type="PackedScene" path="res://scenes/objects/nature/tree_round_dark.tscn" id="7_ja0th"]
 [ext_resource type="PackedScene" path="res://scenes/objects/nature/tree_round_light.tscn" id="8_dg5wt"]
 [ext_resource type="PackedScene" path="res://scenes/objects/nature/tree_blossom.tscn" id="9_6hwvc"]
@@ -39,10 +34,9 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/props/barrel_open.tscn" id="34_fbx64"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="35_aha3j"]
 [ext_resource type="PackedScene" path="res://scenes/objects/map_passage.tscn" id="36_0adxx"]
-
-[ext_resource type="Script" path="res://scripts/entry_point.gd" id="90_entry"]
-[ext_resource type="Script" path="res://scripts/tools/farm_field.gd" id="91_field"]
-[ext_resource type="TileSet" path="res://resources/world/tilesets/tilled_soil.tres" id="92_tilled"]
+[ext_resource type="Script" uid="uid://5qr3qj0flrx2" path="res://scripts/entry_point.gd" id="90_entry"]
+[ext_resource type="Script" uid="uid://c8pomd042pvi3" path="res://scripts/tools/farm_field.gd" id="91_field"]
+[ext_resource type="TileSet" uid="uid://cni10jkdb4leh" path="res://resources/world/tilesets/tilled_soil.tres" id="92_tilled"]
 [ext_resource type="PackedScene" path="res://scenes/objects/harvestable/tree.tscn" id="93_tree"]
 [ext_resource type="PackedScene" path="res://scenes/objects/harvestable/rock.tscn" id="94_rock"]
 [ext_resource type="PackedScene" path="res://scenes/objects/harvestable/bush.tscn" id="95_bush"]
@@ -54,6 +48,11 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/harvestable/branch.tscn" id="101_branch"]
 [ext_resource type="PackedScene" path="res://scenes/objects/nature/maple_stump_fresh.tscn" id="102_fresh"]
 [ext_resource type="PackedScene" path="res://scenes/objects/harvestable/sapling.tscn" id="103_sapling"]
+[ext_resource type="Resource" path="res://resources/loot/farm_daily_barrels.tres" id="daily_barrels"]
+[ext_resource type="Script" uid="uid://dmt32g68jdutu" path="res://scripts/loot/daily_spawn.gd" id="daily_spawn"]
+[ext_resource type="PackedScene" path="res://scenes/objects/decorations/fence.tscn" id="fence"]
+[ext_resource type="PackedScene" path="res://scenes/objects/decorations/fence_damaged.tscn" id="fence_damaged"]
+[ext_resource type="PackedScene" path="res://scenes/objects/decorations/loot_barrel.tscn" id="loot_barrel"]
 [ext_resource type="PackedScene" path="res://scenes/objects/buildings/seed_shop.tscn" id="sl_0"]
 [ext_resource type="PackedScene" path="res://scenes/objects/buildings/general_store.tscn" id="sl_1"]
 [ext_resource type="PackedScene" path="res://scenes/objects/buildings/mine_entrance.tscn" id="sl_2"]
@@ -62,15 +61,22 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/props/beehive.tscn" id="sl_5"]
 [ext_resource type="PackedScene" path="res://scenes/objects/props/picnic_blanket.tscn" id="sl_6"]
 [ext_resource type="PackedScene" path="res://scenes/objects/nature/bush_tamer.tscn" id="tamer_bush"]
-[ext_resource type="PackedScene" path="res://scenes/objects/nature/flowers_tamer_mixed.tscn" id="tamer_flowers_mixed"]
-[ext_resource type="PackedScene" path="res://scenes/objects/nature/flowers_tamer_white.tscn" id="tamer_flowers_white"]
-[ext_resource type="PackedScene" path="res://scenes/objects/nature/flowers_tamer_red.tscn" id="tamer_flowers_red"]
 [ext_resource type="PackedScene" path="res://scenes/objects/nature/flowers_tamer_meadow_a.tscn" id="tamer_flowers_meadow_a"]
 [ext_resource type="PackedScene" path="res://scenes/objects/nature/flowers_tamer_meadow_b.tscn" id="tamer_flowers_meadow_b"]
+[ext_resource type="PackedScene" path="res://scenes/objects/nature/flowers_tamer_mixed.tscn" id="tamer_flowers_mixed"]
+[ext_resource type="PackedScene" path="res://scenes/objects/nature/flowers_tamer_red.tscn" id="tamer_flowers_red"]
+[ext_resource type="PackedScene" path="res://scenes/objects/nature/flowers_tamer_white.tscn" id="tamer_flowers_white"]
 [ext_resource type="PackedScene" path="res://scenes/objects/nature/grass_tuft_tamer_a.tscn" id="tamer_grass_tuft_a"]
 [ext_resource type="PackedScene" path="res://scenes/objects/nature/grass_tuft_tamer_b.tscn" id="tamer_grass_tuft_b"]
 [ext_resource type="PackedScene" path="res://scenes/objects/nature/grass_tuft_tamer_c.tscn" id="tamer_grass_tuft_c"]
 [ext_resource type="PackedScene" path="res://scenes/objects/nature/grass_tuft_tamer_d.tscn" id="tamer_grass_tuft_d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crops"]
+size = Vector2(128, 112)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rt8o7"]
+size = Vector2(50, 42.999996)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fwv55"]
 size = Vector2(12, 5)
 
@@ -92,10 +98,7 @@ size = Vector2(28, 120)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_clv4r"]
 size = Vector2(28, 46)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_crops"]
-size = Vector2(128, 112)
-
-[node name="Farm" type="Node2D" node_paths=PackedStringArray("floor_objects", "rugs") unique_id=790144656]
+[node name="Farm" type="Node2D" unique_id=790144656 node_paths=PackedStringArray("floor_objects", "rugs")]
 y_sort_enabled = true
 script = ExtResource("1_7onbl")
 map_id = &"farm"
@@ -141,33 +144,33 @@ tile_map_data = PackedByteArray("AAD+//7/AAANAAEAAAD///7/AAANAAEAAAAAAP7/AAANAAE
 tile_set = ExtResource("4_dndyr")
 collision_enabled = false
 
-[node name="Field" type="Node2D" parent="." node_paths=PackedStringArray("plants_parent")]
+[node name="Field" type="Node2D" parent="." unique_id=1455503768 node_paths=PackedStringArray("plants_parent")]
 z_index = -9
 script = ExtResource("91_field")
 plants_parent = NodePath("../Crops")
 
-[node name="TilledSoil" type="TileMapLayer" parent="Field"]
+[node name="TilledSoil" type="TileMapLayer" parent="Field" unique_id=1875024617]
 tile_set = ExtResource("92_tilled")
 
-[node name="WateredSoil" type="TileMapLayer" parent="Field"]
+[node name="WateredSoil" type="TileMapLayer" parent="Field" unique_id=116212637]
 tile_set = ExtResource("92_tilled")
 
-[node name="Zones" type="Area2D" parent="Field"]
+[node name="Zones" type="Area2D" parent="Field" unique_id=597814807]
 collision_layer = 16
 collision_mask = 0
 monitoring = false
 
-[node name="CropArea" type="CollisionShape2D" parent="Field/Zones"]
+[node name="CropArea" type="CollisionShape2D" parent="Field/Zones" unique_id=1250195572]
 position = Vector2(288, 312)
 shape = SubResource("RectangleShape2D_crops")
 
-[node name="Crops" type="Node2D" parent="."]
+[node name="Crops" type="Node2D" parent="." unique_id=1661582406]
 y_sort_enabled = true
 
-[node name="GroundDecor" type="Node2D" parent="."]
+[node name="GroundDecor" type="Node2D" parent="." unique_id=1419034044]
 z_index = -7
 
-[node name="PicnicBlanket" parent="GroundDecor" instance=ExtResource("sl_6")]
+[node name="PicnicBlanket" parent="GroundDecor" unique_id=1409672942 instance=ExtResource("sl_6")]
 position = Vector2(716, 306)
 
 [node name="Buildings" type="Node2D" parent="." unique_id=858291313]
@@ -176,109 +179,113 @@ y_sort_enabled = true
 [node name="Farmhouse" parent="Buildings" unique_id=1456927805 instance=ExtResource("5_bkckc")]
 position = Vector2(300, 130)
 
-[node name="SeedShop" parent="Buildings" instance=ExtResource("sl_0")]
+[node name="CollisionShape2D" parent="Buildings/Farmhouse" index="1" unique_id=2045253895]
+position = Vector2(12, -26.5)
+shape = SubResource("RectangleShape2D_rt8o7")
+
+[node name="SeedShop" parent="Buildings" unique_id=1552382824 instance=ExtResource("sl_0")]
 position = Vector2(524, 176)
 
-[node name="GeneralStore" parent="Buildings" instance=ExtResource("sl_1")]
+[node name="GeneralStore" parent="Buildings" unique_id=62500303 instance=ExtResource("sl_1")]
 position = Vector2(668, 176)
 
-[node name="MineEntrance" parent="Buildings" instance=ExtResource("sl_2")]
+[node name="MineEntrance" parent="Buildings" unique_id=1178447529 instance=ExtResource("sl_2")]
 position = Vector2(904, 128)
 
-[node name="Fences" type="Node2D" parent="."]
+[node name="Fences" type="Node2D" parent="." unique_id=1365731317]
 y_sort_enabled = true
 
-[node name="Fence13x15" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence13x15" parent="Fences" unique_id=492246025 instance=ExtResource("fence")]
 position = Vector2(216, 253)
 
-[node name="Fence14x15" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence14x15" parent="Fences" unique_id=1684638606 instance=ExtResource("fence")]
 position = Vector2(232, 253)
 
-[node name="Fence15x15" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence15x15" parent="Fences" unique_id=598744120 instance=ExtResource("fence")]
 position = Vector2(248, 253)
 
-[node name="Fence16x15" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence16x15" parent="Fences" unique_id=194277955 instance=ExtResource("fence")]
 position = Vector2(264, 253)
 
-[node name="Fence17x15" parent="Fences" instance=ExtResource("fence_damaged")]
+[node name="Fence17x15" parent="Fences" unique_id=1834560390 instance=ExtResource("fence_damaged")]
 position = Vector2(280, 253)
 
-[node name="Fence18x15" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence18x15" parent="Fences" unique_id=1075675021 instance=ExtResource("fence")]
 position = Vector2(296, 253)
 
-[node name="Fence19x15" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence19x15" parent="Fences" unique_id=947875157 instance=ExtResource("fence")]
 position = Vector2(312, 253)
 
-[node name="Fence20x15" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence20x15" parent="Fences" unique_id=1967831040 instance=ExtResource("fence")]
 position = Vector2(328, 253)
 
-[node name="Fence21x15" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence21x15" parent="Fences" unique_id=1280552042 instance=ExtResource("fence")]
 position = Vector2(344, 253)
 
-[node name="Fence22x15" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence22x15" parent="Fences" unique_id=649451235 instance=ExtResource("fence")]
 position = Vector2(360, 253)
 
-[node name="Fence13x16" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence13x16" parent="Fences" unique_id=995050267 instance=ExtResource("fence")]
 position = Vector2(216, 269)
 
-[node name="Fence22x16" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence22x16" parent="Fences" unique_id=1109339389 instance=ExtResource("fence")]
 position = Vector2(360, 269)
 
-[node name="Fence13x17" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence13x17" parent="Fences" unique_id=949143171 instance=ExtResource("fence")]
 position = Vector2(216, 285)
 
-[node name="Fence13x18" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence13x18" parent="Fences" unique_id=1571066119 instance=ExtResource("fence")]
 position = Vector2(216, 301)
 
-[node name="Fence13x19" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence13x19" parent="Fences" unique_id=1353995176 instance=ExtResource("fence")]
 position = Vector2(216, 317)
 
-[node name="Fence22x19" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence22x19" parent="Fences" unique_id=289339669 instance=ExtResource("fence")]
 position = Vector2(360, 317)
 
-[node name="Fence13x20" parent="Fences" instance=ExtResource("fence_damaged")]
+[node name="Fence13x20" parent="Fences" unique_id=431411772 instance=ExtResource("fence_damaged")]
 position = Vector2(216, 333)
 
-[node name="Fence22x20" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence22x20" parent="Fences" unique_id=843800928 instance=ExtResource("fence")]
 position = Vector2(360, 333)
 
-[node name="Fence13x22" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence13x22" parent="Fences" unique_id=14460674 instance=ExtResource("fence")]
 position = Vector2(216, 365)
 
-[node name="Fence22x22" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence22x22" parent="Fences" unique_id=1130817436 instance=ExtResource("fence")]
 position = Vector2(360, 365)
 
-[node name="Fence13x23" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence13x23" parent="Fences" unique_id=1795303250 instance=ExtResource("fence")]
 position = Vector2(216, 381)
 
-[node name="Fence14x23" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence14x23" parent="Fences" unique_id=1136923360 instance=ExtResource("fence")]
 position = Vector2(232, 381)
 
-[node name="Fence15x23" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence15x23" parent="Fences" unique_id=1222853786 instance=ExtResource("fence")]
 position = Vector2(248, 381)
 
-[node name="Fence16x23" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence16x23" parent="Fences" unique_id=1151920452 instance=ExtResource("fence")]
 position = Vector2(264, 381)
 
-[node name="Fence17x23" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence17x23" parent="Fences" unique_id=561508991 instance=ExtResource("fence")]
 position = Vector2(280, 381)
 
-[node name="Fence19x23" parent="Fences" instance=ExtResource("fence_damaged")]
+[node name="Fence19x23" parent="Fences" unique_id=234697767 instance=ExtResource("fence_damaged")]
 position = Vector2(312, 381)
 
-[node name="Fence20x23" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence20x23" parent="Fences" unique_id=1505951673 instance=ExtResource("fence")]
 position = Vector2(328, 381)
 
-[node name="Fence21x23" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence21x23" parent="Fences" unique_id=424224232 instance=ExtResource("fence")]
 position = Vector2(344, 381)
 
-[node name="Fence22x23" parent="Fences" instance=ExtResource("fence")]
+[node name="Fence22x23" parent="Fences" unique_id=1620533569 instance=ExtResource("fence")]
 position = Vector2(360, 381)
 
-[node name="Rugs" type="Node2D" parent="."]
+[node name="Rugs" type="Node2D" parent="." unique_id=1640722934]
 z_index = -5
 
-[node name="Placed" type="Node2D" parent="."]
+[node name="Placed" type="Node2D" parent="." unique_id=1174607985]
 y_sort_enabled = true
 
 [node name="Trees" type="Node2D" parent="." unique_id=1731331937]
@@ -395,228 +402,228 @@ position = Vector2(634, 436)
 [node name="TreeBlossom" parent="Trees" unique_id=89828238 instance=ExtResource("9_6hwvc")]
 position = Vector2(380, 120)
 
-[node name="Harvestable" parent="Trees/TreeBlossom" instance=ExtResource("97_tree_large")]
+[node name="Harvestable" parent="Trees/TreeBlossom" unique_id=772953824 instance=ExtResource("97_tree_large")]
 leaves = ExtResource("102_fresh")
 
 [node name="MapleLarge01" parent="Trees" unique_id=1022628007 instance=ExtResource("10_ce1lr")]
 position = Vector2(172, 86)
 
-[node name="Harvestable" parent="Trees/MapleLarge01" instance=ExtResource("97_tree_large")]
+[node name="Harvestable" parent="Trees/MapleLarge01" unique_id=1713298463 instance=ExtResource("97_tree_large")]
 leaves = ExtResource("102_fresh")
 
 [node name="MapleLarge02" parent="Trees" unique_id=823468423 instance=ExtResource("10_ce1lr")]
 position = Vector2(590, 92)
 
-[node name="Harvestable" parent="Trees/MapleLarge02" instance=ExtResource("97_tree_large")]
+[node name="Harvestable" parent="Trees/MapleLarge02" unique_id=1503330497 instance=ExtResource("97_tree_large")]
 leaves = ExtResource("102_fresh")
 
 [node name="MapleLarge03" parent="Trees" unique_id=1873111356 instance=ExtResource("10_ce1lr")]
 position = Vector2(566, 308)
 
-[node name="Harvestable" parent="Trees/MapleLarge03" instance=ExtResource("97_tree_large")]
+[node name="Harvestable" parent="Trees/MapleLarge03" unique_id=1038460782 instance=ExtResource("97_tree_large")]
 leaves = ExtResource("102_fresh")
 
 [node name="MapleLarge04" parent="Trees" unique_id=694167069 instance=ExtResource("10_ce1lr")]
 position = Vector2(186, 424)
 
-[node name="Harvestable" parent="Trees/MapleLarge04" instance=ExtResource("97_tree_large")]
+[node name="Harvestable" parent="Trees/MapleLarge04" unique_id=812612267 instance=ExtResource("97_tree_large")]
 leaves = ExtResource("102_fresh")
 
 [node name="MapleLarge05" parent="Trees" unique_id=566671614 instance=ExtResource("10_ce1lr")]
 position = Vector2(442, 440)
 
-[node name="Harvestable" parent="Trees/MapleLarge05" instance=ExtResource("97_tree_large")]
+[node name="Harvestable" parent="Trees/MapleLarge05" unique_id=849768117 instance=ExtResource("97_tree_large")]
 leaves = ExtResource("102_fresh")
 
 [node name="MapleLarge06" parent="Trees" unique_id=1053362253 instance=ExtResource("10_ce1lr")]
 position = Vector2(74, 60)
 
-[node name="Harvestable" parent="Trees/MapleLarge06" instance=ExtResource("97_tree_large")]
+[node name="Harvestable" parent="Trees/MapleLarge06" unique_id=457322891 instance=ExtResource("97_tree_large")]
 leaves = ExtResource("102_fresh")
 
 [node name="MapleLarge07" parent="Trees" unique_id=309820423 instance=ExtResource("10_ce1lr")]
 position = Vector2(286, 470)
 
-[node name="Harvestable" parent="Trees/MapleLarge07" instance=ExtResource("97_tree_large")]
+[node name="Harvestable" parent="Trees/MapleLarge07" unique_id=1458043608 instance=ExtResource("97_tree_large")]
 leaves = ExtResource("102_fresh")
 
 [node name="MapleSmall01" parent="Trees" unique_id=1793054509 instance=ExtResource("11_mb6kq")]
 position = Vector2(152, 60)
 
-[node name="Harvestable" parent="Trees/MapleSmall01" instance=ExtResource("93_tree")]
+[node name="Harvestable" parent="Trees/MapleSmall01" unique_id=2108631647 instance=ExtResource("93_tree")]
 leaves = ExtResource("102_fresh")
 
 [node name="MapleSmall02" parent="Trees" unique_id=531949325 instance=ExtResource("11_mb6kq")]
 position = Vector2(496, 86)
 
-[node name="Harvestable" parent="Trees/MapleSmall02" instance=ExtResource("93_tree")]
+[node name="Harvestable" parent="Trees/MapleSmall02" unique_id=191874150 instance=ExtResource("93_tree")]
 leaves = ExtResource("102_fresh")
 
 [node name="MapleSmall03" parent="Trees" unique_id=631970189 instance=ExtResource("11_mb6kq")]
 position = Vector2(470, 296)
 
-[node name="Harvestable" parent="Trees/MapleSmall03" instance=ExtResource("93_tree")]
+[node name="Harvestable" parent="Trees/MapleSmall03" unique_id=683017271 instance=ExtResource("93_tree")]
 leaves = ExtResource("102_fresh")
 
 [node name="MapleSmall04" parent="Trees" unique_id=1587730919 instance=ExtResource("11_mb6kq")]
 position = Vector2(534, 420)
 
-[node name="Harvestable" parent="Trees/MapleSmall04" instance=ExtResource("93_tree")]
+[node name="Harvestable" parent="Trees/MapleSmall04" unique_id=857856582 instance=ExtResource("93_tree")]
 leaves = ExtResource("102_fresh")
 
 [node name="MapleSmall05" parent="Trees" unique_id=1055666081 instance=ExtResource("11_mb6kq")]
 position = Vector2(186, 140)
 
-[node name="Harvestable" parent="Trees/MapleSmall05" instance=ExtResource("93_tree")]
+[node name="Harvestable" parent="Trees/MapleSmall05" unique_id=1693020157 instance=ExtResource("93_tree")]
 leaves = ExtResource("102_fresh")
 
 [node name="MapleSmall06" parent="Trees" unique_id=583633198 instance=ExtResource("11_mb6kq")]
 position = Vector2(30, 234)
 
-[node name="Harvestable" parent="Trees/MapleSmall06" instance=ExtResource("93_tree")]
+[node name="Harvestable" parent="Trees/MapleSmall06" unique_id=1167254244 instance=ExtResource("93_tree")]
 leaves = ExtResource("102_fresh")
 
 [node name="MapleSmall07" parent="Trees" unique_id=2130188145 instance=ExtResource("11_mb6kq")]
 position = Vector2(430, 470)
 
-[node name="Harvestable" parent="Trees/MapleSmall07" instance=ExtResource("93_tree")]
+[node name="Harvestable" parent="Trees/MapleSmall07" unique_id=2132522462 instance=ExtResource("93_tree")]
 leaves = ExtResource("102_fresh")
 
 [node name="MapleSapling01" parent="Trees" unique_id=1945145124 instance=ExtResource("12_5r2hm")]
 position = Vector2(522, 276)
 
-[node name="Harvestable" parent="Trees/MapleSapling01" instance=ExtResource("103_sapling")]
+[node name="Harvestable" parent="Trees/MapleSapling01" unique_id=1671249916 instance=ExtResource("103_sapling")]
 
 [node name="MapleSapling02" parent="Trees" unique_id=1512106433 instance=ExtResource("12_5r2hm")]
 position = Vector2(388, 410)
 
-[node name="Harvestable" parent="Trees/MapleSapling02" instance=ExtResource("103_sapling")]
+[node name="Harvestable" parent="Trees/MapleSapling02" unique_id=718050013 instance=ExtResource("103_sapling")]
 
 [node name="MapleSapling03" parent="Trees" unique_id=296288319 instance=ExtResource("12_5r2hm")]
 position = Vector2(236, 408)
 
-[node name="Harvestable" parent="Trees/MapleSapling03" instance=ExtResource("103_sapling")]
+[node name="Harvestable" parent="Trees/MapleSapling03" unique_id=1984773955 instance=ExtResource("103_sapling")]
 
 [node name="MapleSapling04" parent="Trees" unique_id=556711022 instance=ExtResource("12_5r2hm")]
 position = Vector2(504, 322)
 
-[node name="Harvestable" parent="Trees/MapleSapling04" instance=ExtResource("103_sapling")]
+[node name="Harvestable" parent="Trees/MapleSapling04" unique_id=985737386 instance=ExtResource("103_sapling")]
 
-[node name="TreeDark30" parent="Trees" instance=ExtResource("7_ja0th")]
+[node name="TreeDark30" parent="Trees" unique_id=2076060001 instance=ExtResource("7_ja0th")]
 position = Vector2(676, 40)
 
-[node name="TreeLight31" parent="Trees" instance=ExtResource("8_dg5wt")]
+[node name="TreeLight31" parent="Trees" unique_id=798212814 instance=ExtResource("8_dg5wt")]
 position = Vector2(722, 30)
 
-[node name="TreeDark32" parent="Trees" instance=ExtResource("7_ja0th")]
+[node name="TreeDark32" parent="Trees" unique_id=1186001722 instance=ExtResource("7_ja0th")]
 position = Vector2(764, 46)
 
-[node name="TreeLight33" parent="Trees" instance=ExtResource("8_dg5wt")]
+[node name="TreeLight33" parent="Trees" unique_id=1287965395 instance=ExtResource("8_dg5wt")]
 position = Vector2(808, 34)
 
-[node name="TreeDark34" parent="Trees" instance=ExtResource("7_ja0th")]
+[node name="TreeDark34" parent="Trees" unique_id=346325228 instance=ExtResource("7_ja0th")]
 position = Vector2(850, 42)
 
-[node name="TreeLight35" parent="Trees" instance=ExtResource("8_dg5wt")]
+[node name="TreeLight35" parent="Trees" unique_id=39648654 instance=ExtResource("8_dg5wt")]
 position = Vector2(934, 58)
 
-[node name="TreeDark36" parent="Trees" instance=ExtResource("7_ja0th")]
+[node name="TreeDark36" parent="Trees" unique_id=56464221 instance=ExtResource("7_ja0th")]
 position = Vector2(976, 104)
 
-[node name="TreeDark37" parent="Trees" instance=ExtResource("7_ja0th")]
+[node name="TreeDark37" parent="Trees" unique_id=573576753 instance=ExtResource("7_ja0th")]
 position = Vector2(936, 190)
 
-[node name="TreeDark38" parent="Trees" instance=ExtResource("7_ja0th")]
+[node name="TreeDark38" parent="Trees" unique_id=831218577 instance=ExtResource("7_ja0th")]
 position = Vector2(892, 30)
 
-[node name="TreeDark39" parent="Trees" instance=ExtResource("7_ja0th")]
+[node name="TreeDark39" parent="Trees" unique_id=704789973 instance=ExtResource("7_ja0th")]
 position = Vector2(942, 272)
 
-[node name="TreeLight40" parent="Trees" instance=ExtResource("8_dg5wt")]
+[node name="TreeLight40" parent="Trees" unique_id=328618863 instance=ExtResource("8_dg5wt")]
 position = Vector2(950, 312)
 
-[node name="TreeDark41" parent="Trees" instance=ExtResource("7_ja0th")]
+[node name="TreeDark41" parent="Trees" unique_id=1337465389 instance=ExtResource("7_ja0th")]
 position = Vector2(950, 356)
 
-[node name="TreeLight42" parent="Trees" instance=ExtResource("8_dg5wt")]
+[node name="TreeLight42" parent="Trees" unique_id=1184056804 instance=ExtResource("8_dg5wt")]
 position = Vector2(662, 466)
 
-[node name="TreeDark43" parent="Trees" instance=ExtResource("7_ja0th")]
+[node name="TreeDark43" parent="Trees" unique_id=1337968988 instance=ExtResource("7_ja0th")]
 position = Vector2(704, 450)
 
-[node name="TreeLight44" parent="Trees" instance=ExtResource("8_dg5wt")]
+[node name="TreeLight44" parent="Trees" unique_id=268711673 instance=ExtResource("8_dg5wt")]
 position = Vector2(752, 470)
 
-[node name="TreeDark45" parent="Trees" instance=ExtResource("7_ja0th")]
+[node name="TreeDark45" parent="Trees" unique_id=379427128 instance=ExtResource("7_ja0th")]
 position = Vector2(798, 448)
 
-[node name="TreeLight46" parent="Trees" instance=ExtResource("8_dg5wt")]
+[node name="TreeLight46" parent="Trees" unique_id=1271833128 instance=ExtResource("8_dg5wt")]
 position = Vector2(842, 468)
 
-[node name="TreeDark47" parent="Trees" instance=ExtResource("7_ja0th")]
+[node name="TreeDark47" parent="Trees" unique_id=651447844 instance=ExtResource("7_ja0th")]
 position = Vector2(884, 452)
 
-[node name="TreeLight48" parent="Trees" instance=ExtResource("8_dg5wt")]
+[node name="TreeLight48" parent="Trees" unique_id=507868904 instance=ExtResource("8_dg5wt")]
 position = Vector2(930, 440)
 
-[node name="TreeDark49" parent="Trees" instance=ExtResource("7_ja0th")]
+[node name="TreeDark49" parent="Trees" unique_id=868877598 instance=ExtResource("7_ja0th")]
 position = Vector2(946, 478)
 
-[node name="TreeDark50" parent="Trees" instance=ExtResource("7_ja0th")]
+[node name="TreeDark50" parent="Trees" unique_id=2079292284 instance=ExtResource("7_ja0th")]
 position = Vector2(682, 490)
 
-[node name="TreeLight51" parent="Trees" instance=ExtResource("8_dg5wt")]
+[node name="TreeLight51" parent="Trees" unique_id=731603095 instance=ExtResource("8_dg5wt")]
 position = Vector2(784, 492)
 
-[node name="TreeDark52" parent="Trees" instance=ExtResource("7_ja0th")]
+[node name="TreeDark52" parent="Trees" unique_id=444919729 instance=ExtResource("7_ja0th")]
 position = Vector2(868, 494)
 
-[node name="TreeBlossom53" parent="Trees" instance=ExtResource("9_6hwvc")]
+[node name="TreeBlossom53" parent="Trees" unique_id=405778518 instance=ExtResource("9_6hwvc")]
 position = Vector2(722, 276)
 
-[node name="Harvestable" parent="Trees/TreeBlossom53" instance=ExtResource("97_tree_large")]
+[node name="Harvestable" parent="Trees/TreeBlossom53" unique_id=1624491645 instance=ExtResource("97_tree_large")]
 leaves = ExtResource("102_fresh")
 
-[node name="MapleSmall54" parent="Trees" instance=ExtResource("11_mb6kq")]
+[node name="MapleSmall54" parent="Trees" unique_id=1145764365 instance=ExtResource("11_mb6kq")]
 position = Vector2(740, 150)
 
-[node name="Harvestable" parent="Trees/MapleSmall54" instance=ExtResource("93_tree")]
+[node name="Harvestable" parent="Trees/MapleSmall54" unique_id=1498661930 instance=ExtResource("93_tree")]
 leaves = ExtResource("102_fresh")
 
-[node name="MapleSmall55" parent="Trees" instance=ExtResource("11_mb6kq")]
+[node name="MapleSmall55" parent="Trees" unique_id=1708409897 instance=ExtResource("11_mb6kq")]
 position = Vector2(882, 292)
 
-[node name="Harvestable" parent="Trees/MapleSmall55" instance=ExtResource("93_tree")]
+[node name="Harvestable" parent="Trees/MapleSmall55" unique_id=1962418269 instance=ExtResource("93_tree")]
 leaves = ExtResource("102_fresh")
 
-[node name="TreeBlossom56" parent="Trees" instance=ExtResource("9_6hwvc")]
+[node name="TreeBlossom56" parent="Trees" unique_id=103822221 instance=ExtResource("9_6hwvc")]
 position = Vector2(756, 136)
 
-[node name="Harvestable" parent="Trees/TreeBlossom56" instance=ExtResource("97_tree_large")]
+[node name="Harvestable" parent="Trees/TreeBlossom56" unique_id=811078559 instance=ExtResource("97_tree_large")]
 leaves = ExtResource("102_fresh")
 
-[node name="MapleSmall57" parent="Trees" instance=ExtResource("11_mb6kq")]
+[node name="MapleSmall57" parent="Trees" unique_id=1258231547 instance=ExtResource("11_mb6kq")]
 position = Vector2(612, 420)
 
-[node name="Harvestable" parent="Trees/MapleSmall57" instance=ExtResource("93_tree")]
+[node name="Harvestable" parent="Trees/MapleSmall57" unique_id=1191302847 instance=ExtResource("93_tree")]
 leaves = ExtResource("102_fresh")
 
-[node name="MapleLarge58" parent="Trees" instance=ExtResource("10_ce1lr")]
+[node name="MapleLarge58" parent="Trees" unique_id=2140384725 instance=ExtResource("10_ce1lr")]
 position = Vector2(800, 284)
 
-[node name="Harvestable" parent="Trees/MapleLarge58" instance=ExtResource("97_tree_large")]
+[node name="Harvestable" parent="Trees/MapleLarge58" unique_id=469454670 instance=ExtResource("97_tree_large")]
 leaves = ExtResource("102_fresh")
 
-[node name="TreeBlossom59" parent="Trees" instance=ExtResource("9_6hwvc")]
+[node name="TreeBlossom59" parent="Trees" unique_id=1917092360 instance=ExtResource("9_6hwvc")]
 position = Vector2(850, 304)
 
-[node name="Harvestable" parent="Trees/TreeBlossom59" instance=ExtResource("97_tree_large")]
+[node name="Harvestable" parent="Trees/TreeBlossom59" unique_id=981349547 instance=ExtResource("97_tree_large")]
 leaves = ExtResource("102_fresh")
 
-[node name="MapleSmall60" parent="Trees" instance=ExtResource("11_mb6kq")]
+[node name="MapleSmall60" parent="Trees" unique_id=316473398 instance=ExtResource("11_mb6kq")]
 position = Vector2(820, 132)
 
-[node name="Harvestable" parent="Trees/MapleSmall60" instance=ExtResource("93_tree")]
+[node name="Harvestable" parent="Trees/MapleSmall60" unique_id=1544484263 instance=ExtResource("93_tree")]
 leaves = ExtResource("102_fresh")
 
 [node name="Bushes" type="Node2D" parent="." unique_id=591477865]
@@ -634,7 +641,7 @@ position = Vector2(560, 206)
 [node name="BushLightLeafy04" parent="Bushes" unique_id=576021946 instance=ExtResource("13_h0ig7")]
 position = Vector2(446, 352)
 
-[node name="Harvestable" parent="Bushes/BushLightLeafy04" instance=ExtResource("95_bush")]
+[node name="Harvestable" parent="Bushes/BushLightLeafy04" unique_id=1419965291 instance=ExtResource("95_bush")]
 
 [node name="BushLightLeafy05" parent="Bushes" unique_id=1528698044 instance=ExtResource("13_h0ig7")]
 position = Vector2(290, 436)
@@ -663,17 +670,17 @@ position = Vector2(384, 60)
 [node name="BushLightLow02" parent="Bushes" unique_id=1672840405 instance=ExtResource("15_dava0")]
 position = Vector2(546, 262)
 
-[node name="Harvestable" parent="Bushes/BushLightLow02" instance=ExtResource("95_bush")]
+[node name="Harvestable" parent="Bushes/BushLightLow02" unique_id=930485344 instance=ExtResource("95_bush")]
 
 [node name="BushLightLow03" parent="Bushes" unique_id=707505499 instance=ExtResource("15_dava0")]
 position = Vector2(340, 440)
 
-[node name="Harvestable" parent="Bushes/BushLightLow03" instance=ExtResource("95_bush")]
+[node name="Harvestable" parent="Bushes/BushLightLow03" unique_id=2065466623 instance=ExtResource("95_bush")]
 
 [node name="BushLightLow04" parent="Bushes" unique_id=694266146 instance=ExtResource("15_dava0")]
 position = Vector2(200, 372)
 
-[node name="Harvestable" parent="Bushes/BushLightLow04" instance=ExtResource("95_bush")]
+[node name="Harvestable" parent="Bushes/BushLightLow04" unique_id=264212637 instance=ExtResource("95_bush")]
 
 [node name="BushLightLow05" parent="Bushes" unique_id=401111147 instance=ExtResource("15_dava0")]
 position = Vector2(574, 416)
@@ -729,500 +736,500 @@ position = Vector2(394, 132)
 [node name="BushBlossomLow" parent="Bushes" unique_id=1339416419 instance=ExtResource("20_tqi32")]
 position = Vector2(384, 150)
 
-[node name="HamletBush01" parent="Bushes" instance=ExtResource("14_na4vg")]
+[node name="HamletBush01" parent="Bushes" unique_id=1124323495 instance=ExtResource("14_na4vg")]
 position = Vector2(488, 172)
 
-[node name="HamletBush02" parent="Bushes" instance=ExtResource("19_vxvbb")]
+[node name="HamletBush02" parent="Bushes" unique_id=1254692270 instance=ExtResource("19_vxvbb")]
 position = Vector2(590, 172)
 
-[node name="HamletBush03" parent="Bushes" instance=ExtResource("13_h0ig7")]
+[node name="HamletBush03" parent="Bushes" unique_id=723517102 instance=ExtResource("13_h0ig7")]
 position = Vector2(618, 174)
 
-[node name="HamletBush04" parent="Bushes" instance=ExtResource("17_7n14p")]
+[node name="HamletBush04" parent="Bushes" unique_id=1455609536 instance=ExtResource("17_7n14p")]
 position = Vector2(742, 176)
 
-[node name="HamletBush05" parent="Bushes" instance=ExtResource("sl_3")]
+[node name="HamletBush05" parent="Bushes" unique_id=1614176455 instance=ExtResource("sl_3")]
 position = Vector2(800, 160)
 
-[node name="HamletBush06" parent="Bushes" instance=ExtResource("14_na4vg")]
+[node name="HamletBush06" parent="Bushes" unique_id=255836259 instance=ExtResource("14_na4vg")]
 position = Vector2(838, 186)
 
-[node name="HamletBush07" parent="Bushes" instance=ExtResource("13_h0ig7")]
+[node name="HamletBush07" parent="Bushes" unique_id=1430856755 instance=ExtResource("13_h0ig7")]
 position = Vector2(650, 318)
 
-[node name="HamletBush08" parent="Bushes" instance=ExtResource("19_vxvbb")]
+[node name="HamletBush08" parent="Bushes" unique_id=597252704 instance=ExtResource("19_vxvbb")]
 position = Vector2(676, 330)
 
-[node name="HamletBush09" parent="Bushes" instance=ExtResource("14_na4vg")]
+[node name="HamletBush09" parent="Bushes" unique_id=390109960 instance=ExtResource("14_na4vg")]
 position = Vector2(846, 322)
 
-[node name="HamletBush10" parent="Bushes" instance=ExtResource("17_7n14p")]
+[node name="HamletBush10" parent="Bushes" unique_id=36759806 instance=ExtResource("17_7n14p")]
 position = Vector2(941, 146)
 
-[node name="HamletBush11" parent="Bushes" instance=ExtResource("13_h0ig7")]
+[node name="HamletBush11" parent="Bushes" unique_id=1683664493 instance=ExtResource("13_h0ig7")]
 position = Vector2(955, 151)
 
-[node name="HamletBush12" parent="Bushes" instance=ExtResource("16_ynb8c")]
+[node name="HamletBush12" parent="Bushes" unique_id=1834799124 instance=ExtResource("16_ynb8c")]
 position = Vector2(950, 166)
 
-[node name="HamletBush13" parent="Bushes" instance=ExtResource("20_tqi32")]
+[node name="HamletBush13" parent="Bushes" unique_id=1293263313 instance=ExtResource("20_tqi32")]
 position = Vector2(890, 340)
 
-[node name="HamletBush14" parent="Bushes" instance=ExtResource("17_7n14p")]
+[node name="HamletBush14" parent="Bushes" unique_id=1291538191 instance=ExtResource("17_7n14p")]
 position = Vector2(740, 430)
 
-[node name="HamletBush15" parent="Bushes" instance=ExtResource("13_h0ig7")]
+[node name="HamletBush15" parent="Bushes" unique_id=1147603207 instance=ExtResource("13_h0ig7")]
 position = Vector2(862, 428)
 
-[node name="HamletBush16" parent="Bushes" instance=ExtResource("16_ynb8c")]
+[node name="HamletBush16" parent="Bushes" unique_id=790160777 instance=ExtResource("16_ynb8c")]
 position = Vector2(930, 250)
 
-[node name="HamletBush17" parent="Bushes" instance=ExtResource("15_dava0")]
+[node name="HamletBush17" parent="Bushes" unique_id=826578209 instance=ExtResource("15_dava0")]
 position = Vector2(700, 62)
 
-[node name="HamletBush18" parent="Bushes" instance=ExtResource("17_7n14p")]
+[node name="HamletBush18" parent="Bushes" unique_id=786245557 instance=ExtResource("17_7n14p")]
 position = Vector2(906, 56)
 
-[node name="BushTamer01" parent="Bushes" instance=ExtResource("tamer_bush")]
+[node name="BushTamer01" parent="Bushes" unique_id=1603291373 instance=ExtResource("tamer_bush")]
 position = Vector2(336, 62)
 
-[node name="BushTamer02" parent="Bushes" instance=ExtResource("tamer_bush")]
+[node name="BushTamer02" parent="Bushes" unique_id=542073950 instance=ExtResource("tamer_bush")]
 position = Vector2(792, 98)
 
-[node name="BushTamer03" parent="Bushes" instance=ExtResource("tamer_bush")]
+[node name="BushTamer03" parent="Bushes" unique_id=682786125 instance=ExtResource("tamer_bush")]
 position = Vector2(535, 99)
 
-[node name="BushTamer04" parent="Bushes" instance=ExtResource("tamer_bush")]
+[node name="BushTamer04" parent="Bushes" unique_id=212412965 instance=ExtResource("tamer_bush")]
 position = Vector2(231, 116)
 
-[node name="BushTamer05" parent="Bushes" instance=ExtResource("tamer_bush")]
+[node name="BushTamer05" parent="Bushes" unique_id=897780243 instance=ExtResource("tamer_bush")]
 position = Vector2(430, 149)
 
-[node name="BushTamer06" parent="Bushes" instance=ExtResource("tamer_bush")]
+[node name="BushTamer06" parent="Bushes" unique_id=1324720934 instance=ExtResource("tamer_bush")]
 position = Vector2(613, 153)
 
-[node name="BushTamer07" parent="Bushes" instance=ExtResource("tamer_bush")]
+[node name="BushTamer07" parent="Bushes" unique_id=56833660 instance=ExtResource("tamer_bush")]
 position = Vector2(815, 183)
 
-[node name="BushTamer08" parent="Bushes" instance=ExtResource("tamer_bush")]
+[node name="BushTamer08" parent="Bushes" unique_id=1304168323 instance=ExtResource("tamer_bush")]
 position = Vector2(678, 255)
 
-[node name="BushTamer09" parent="Bushes" instance=ExtResource("tamer_bush")]
+[node name="BushTamer09" parent="Bushes" unique_id=728078555 instance=ExtResource("tamer_bush")]
 position = Vector2(803, 303)
 
-[node name="BushTamer10" parent="Bushes" instance=ExtResource("tamer_bush")]
+[node name="BushTamer10" parent="Bushes" unique_id=1022688691 instance=ExtResource("tamer_bush")]
 position = Vector2(870, 352)
 
-[node name="BushTamer11" parent="Bushes" instance=ExtResource("tamer_bush")]
+[node name="BushTamer11" parent="Bushes" unique_id=471569091 instance=ExtResource("tamer_bush")]
 position = Vector2(575, 366)
 
-[node name="BushTamer12" parent="Bushes" instance=ExtResource("tamer_bush")]
+[node name="BushTamer12" parent="Bushes" unique_id=790218894 instance=ExtResource("tamer_bush")]
 position = Vector2(430, 386)
 
-[node name="BushTamer13" parent="Bushes" instance=ExtResource("tamer_bush")]
+[node name="BushTamer13" parent="Bushes" unique_id=1840021013 instance=ExtResource("tamer_bush")]
 position = Vector2(308, 404)
 
-[node name="BushTamer14" parent="Bushes" instance=ExtResource("tamer_bush")]
+[node name="BushTamer14" parent="Bushes" unique_id=704646738 instance=ExtResource("tamer_bush")]
 position = Vector2(341, 410)
 
-[node name="GrassTufts" type="Node2D" parent="."]
+[node name="GrassTufts" type="Node2D" parent="." unique_id=947251681]
 z_index = -8
 
-[node name="GrassTuft001" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_b")]
+[node name="GrassTuft001" parent="GrassTufts" unique_id=1502021239 instance=ExtResource("tamer_grass_tuft_b")]
 position = Vector2(307, 26)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft002" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_d")]
+[node name="GrassTuft002" parent="GrassTufts" unique_id=1372858623 instance=ExtResource("tamer_grass_tuft_d")]
 position = Vector2(321, 46)
 
-[node name="GrassTuft003" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_c")]
+[node name="GrassTuft003" parent="GrassTufts" unique_id=321886829 instance=ExtResource("tamer_grass_tuft_c")]
 position = Vector2(280, 54)
 
-[node name="GrassTuft004" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_b")]
+[node name="GrassTuft004" parent="GrassTufts" unique_id=500248660 instance=ExtResource("tamer_grass_tuft_b")]
 position = Vector2(815, 56)
 
-[node name="GrassTuft005" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_d")]
+[node name="GrassTuft005" parent="GrassTufts" unique_id=2033416672 instance=ExtResource("tamer_grass_tuft_d")]
 position = Vector2(224, 59)
 
-[node name="GrassTuft006" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_d")]
+[node name="GrassTuft006" parent="GrassTufts" unique_id=443374353 instance=ExtResource("tamer_grass_tuft_d")]
 position = Vector2(423, 59)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft007" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_a")]
+[node name="GrassTuft007" parent="GrassTufts" unique_id=1110993129 instance=ExtResource("tamer_grass_tuft_a")]
 position = Vector2(402, 64)
 
-[node name="GrassTuft008" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_b")]
+[node name="GrassTuft008" parent="GrassTufts" unique_id=1128626089 instance=ExtResource("tamer_grass_tuft_b")]
 position = Vector2(517, 69)
 
-[node name="GrassTuft009" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_b")]
+[node name="GrassTuft009" parent="GrassTufts" unique_id=34182500 instance=ExtResource("tamer_grass_tuft_b")]
 position = Vector2(659, 71)
 
-[node name="GrassTuft010" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_b")]
+[node name="GrassTuft010" parent="GrassTufts" unique_id=1192955475 instance=ExtResource("tamer_grass_tuft_b")]
 position = Vector2(745, 76)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft011" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_d")]
+[node name="GrassTuft011" parent="GrassTufts" unique_id=1962755619 instance=ExtResource("tamer_grass_tuft_d")]
 position = Vector2(773, 77)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft012" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_c")]
+[node name="GrassTuft012" parent="GrassTufts" unique_id=1621811213 instance=ExtResource("tamer_grass_tuft_c")]
 position = Vector2(824, 79)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft013" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_c")]
+[node name="GrassTuft013" parent="GrassTufts" unique_id=799615785 instance=ExtResource("tamer_grass_tuft_c")]
 position = Vector2(472, 80)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft014" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_c")]
+[node name="GrassTuft014" parent="GrassTufts" unique_id=555893243 instance=ExtResource("tamer_grass_tuft_c")]
 position = Vector2(638, 87)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft015" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_d")]
+[node name="GrassTuft015" parent="GrassTufts" unique_id=311547785 instance=ExtResource("tamer_grass_tuft_d")]
 position = Vector2(616, 95)
 
-[node name="GrassTuft016" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_a")]
+[node name="GrassTuft016" parent="GrassTufts" unique_id=699709081 instance=ExtResource("tamer_grass_tuft_a")]
 position = Vector2(246, 101)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft017" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_d")]
+[node name="GrassTuft017" parent="GrassTufts" unique_id=889546783 instance=ExtResource("tamer_grass_tuft_d")]
 position = Vector2(514, 103)
 
-[node name="GrassTuft018" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_b")]
+[node name="GrassTuft018" parent="GrassTufts" unique_id=109186598 instance=ExtResource("tamer_grass_tuft_b")]
 position = Vector2(410, 109)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft019" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_a")]
+[node name="GrassTuft019" parent="GrassTufts" unique_id=219959822 instance=ExtResource("tamer_grass_tuft_a")]
 position = Vector2(793, 109)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft020" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_a")]
+[node name="GrassTuft020" parent="GrassTufts" unique_id=720252141 instance=ExtResource("tamer_grass_tuft_a")]
 position = Vector2(586, 125)
 
-[node name="GrassTuft021" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_d")]
+[node name="GrassTuft021" parent="GrassTufts" unique_id=436350299 instance=ExtResource("tamer_grass_tuft_d")]
 position = Vector2(423, 126)
 
-[node name="GrassTuft022" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_c")]
+[node name="GrassTuft022" parent="GrassTufts" unique_id=382951777 instance=ExtResource("tamer_grass_tuft_c")]
 position = Vector2(794, 130)
 
-[node name="GrassTuft023" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_b")]
+[node name="GrassTuft023" parent="GrassTufts" unique_id=133021718 instance=ExtResource("tamer_grass_tuft_b")]
 position = Vector2(480, 131)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft024" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_b")]
+[node name="GrassTuft024" parent="GrassTufts" unique_id=841197915 instance=ExtResource("tamer_grass_tuft_b")]
 position = Vector2(588, 148)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft025" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_d")]
+[node name="GrassTuft025" parent="GrassTufts" unique_id=1608847986 instance=ExtResource("tamer_grass_tuft_d")]
 position = Vector2(832, 150)
 
-[node name="GrassTuft026" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_b")]
+[node name="GrassTuft026" parent="GrassTufts" unique_id=440862809 instance=ExtResource("tamer_grass_tuft_b")]
 position = Vector2(777, 155)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft027" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_c")]
+[node name="GrassTuft027" parent="GrassTufts" unique_id=744860756 instance=ExtResource("tamer_grass_tuft_c")]
 position = Vector2(408, 158)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft028" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_a")]
+[node name="GrassTuft028" parent="GrassTufts" unique_id=861785182 instance=ExtResource("tamer_grass_tuft_a")]
 position = Vector2(446, 163)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft029" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_c")]
+[node name="GrassTuft029" parent="GrassTufts" unique_id=633997712 instance=ExtResource("tamer_grass_tuft_c")]
 position = Vector2(787, 172)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft030" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_b")]
+[node name="GrassTuft030" parent="GrassTufts" unique_id=1045238196 instance=ExtResource("tamer_grass_tuft_b")]
 position = Vector2(857, 174)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft031" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_d")]
+[node name="GrassTuft031" parent="GrassTufts" unique_id=634545356 instance=ExtResource("tamer_grass_tuft_d")]
 position = Vector2(481, 185)
 
-[node name="GrassTuft032" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_b")]
+[node name="GrassTuft032" parent="GrassTufts" unique_id=616772020 instance=ExtResource("tamer_grass_tuft_b")]
 position = Vector2(299, 216)
 
-[node name="GrassTuft033" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_d")]
+[node name="GrassTuft033" parent="GrassTufts" unique_id=150275944 instance=ExtResource("tamer_grass_tuft_d")]
 position = Vector2(333, 231)
 
-[node name="GrassTuft034" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_c")]
+[node name="GrassTuft034" parent="GrassTufts" unique_id=1090482510 instance=ExtResource("tamer_grass_tuft_c")]
 position = Vector2(198, 242)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft035" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_b")]
+[node name="GrassTuft035" parent="GrassTufts" unique_id=958491529 instance=ExtResource("tamer_grass_tuft_b")]
 position = Vector2(571, 252)
 
-[node name="GrassTuft036" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_a")]
+[node name="GrassTuft036" parent="GrassTufts" unique_id=1480516898 instance=ExtResource("tamer_grass_tuft_a")]
 position = Vector2(471, 258)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft037" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_a")]
+[node name="GrassTuft037" parent="GrassTufts" unique_id=245695108 instance=ExtResource("tamer_grass_tuft_a")]
 position = Vector2(591, 264)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft038" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_c")]
+[node name="GrassTuft038" parent="GrassTufts" unique_id=1998728624 instance=ExtResource("tamer_grass_tuft_c")]
 position = Vector2(645, 265)
 
-[node name="GrassTuft039" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_b")]
+[node name="GrassTuft039" parent="GrassTufts" unique_id=1667775093 instance=ExtResource("tamer_grass_tuft_b")]
 position = Vector2(504, 267)
 
-[node name="GrassTuft040" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_d")]
+[node name="GrassTuft040" parent="GrassTufts" unique_id=1627797937 instance=ExtResource("tamer_grass_tuft_d")]
 position = Vector2(539, 273)
 
-[node name="GrassTuft041" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_c")]
+[node name="GrassTuft041" parent="GrassTufts" unique_id=880782735 instance=ExtResource("tamer_grass_tuft_c")]
 position = Vector2(588, 281)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft042" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_a")]
+[node name="GrassTuft042" parent="GrassTufts" unique_id=1449967966 instance=ExtResource("tamer_grass_tuft_a")]
 position = Vector2(647, 286)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft043" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_b")]
+[node name="GrassTuft043" parent="GrassTufts" unique_id=1210505395 instance=ExtResource("tamer_grass_tuft_b")]
 position = Vector2(609, 291)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft044" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_d")]
+[node name="GrassTuft044" parent="GrassTufts" unique_id=945239909 instance=ExtResource("tamer_grass_tuft_d")]
 position = Vector2(193, 294)
 
-[node name="GrassTuft045" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_c")]
+[node name="GrassTuft045" parent="GrassTufts" unique_id=1374669026 instance=ExtResource("tamer_grass_tuft_c")]
 position = Vector2(495, 296)
 
-[node name="GrassTuft046" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_d")]
+[node name="GrassTuft046" parent="GrassTufts" unique_id=1660562025 instance=ExtResource("tamer_grass_tuft_d")]
 position = Vector2(625, 301)
 
-[node name="GrassTuft047" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_b")]
+[node name="GrassTuft047" parent="GrassTufts" unique_id=1079432351 instance=ExtResource("tamer_grass_tuft_b")]
 position = Vector2(676, 305)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft048" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_a")]
+[node name="GrassTuft048" parent="GrassTufts" unique_id=1652495139 instance=ExtResource("tamer_grass_tuft_a")]
 position = Vector2(814, 310)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft049" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_a")]
+[node name="GrassTuft049" parent="GrassTufts" unique_id=1879300392 instance=ExtResource("tamer_grass_tuft_a")]
 position = Vector2(565, 318)
 
-[node name="GrassTuft050" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_c")]
+[node name="GrassTuft050" parent="GrassTufts" unique_id=898695504 instance=ExtResource("tamer_grass_tuft_c")]
 position = Vector2(739, 319)
 
-[node name="GrassTuft051" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_a")]
+[node name="GrassTuft051" parent="GrassTufts" unique_id=729626373 instance=ExtResource("tamer_grass_tuft_a")]
 position = Vector2(477, 327)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft052" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_c")]
+[node name="GrassTuft052" parent="GrassTufts" unique_id=1208871238 instance=ExtResource("tamer_grass_tuft_c")]
 position = Vector2(623, 333)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft053" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_b")]
+[node name="GrassTuft053" parent="GrassTufts" unique_id=266421217 instance=ExtResource("tamer_grass_tuft_b")]
 position = Vector2(852, 335)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft054" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_a")]
+[node name="GrassTuft054" parent="GrassTufts" unique_id=148594041 instance=ExtResource("tamer_grass_tuft_a")]
 position = Vector2(658, 344)
 
-[node name="GrassTuft055" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_d")]
+[node name="GrassTuft055" parent="GrassTufts" unique_id=1696220163 instance=ExtResource("tamer_grass_tuft_d")]
 position = Vector2(792, 355)
 
-[node name="GrassTuft056" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_b")]
+[node name="GrassTuft056" parent="GrassTufts" unique_id=1223125963 instance=ExtResource("tamer_grass_tuft_b")]
 position = Vector2(555, 357)
 
-[node name="GrassTuft057" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_d")]
+[node name="GrassTuft057" parent="GrassTufts" unique_id=547441123 instance=ExtResource("tamer_grass_tuft_d")]
 position = Vector2(638, 357)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft058" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_b")]
+[node name="GrassTuft058" parent="GrassTufts" unique_id=1082672158 instance=ExtResource("tamer_grass_tuft_b")]
 position = Vector2(282, 397)
 
-[node name="GrassTuft059" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_b")]
+[node name="GrassTuft059" parent="GrassTufts" unique_id=416727339 instance=ExtResource("tamer_grass_tuft_b")]
 position = Vector2(358, 397)
 
-[node name="GrassTuft060" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_a")]
+[node name="GrassTuft060" parent="GrassTufts" unique_id=421292501 instance=ExtResource("tamer_grass_tuft_a")]
 position = Vector2(324, 407)
 
-[node name="GrassTuft061" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_c")]
+[node name="GrassTuft061" parent="GrassTufts" unique_id=515975499 instance=ExtResource("tamer_grass_tuft_c")]
 position = Vector2(155, 412)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft062" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_c")]
+[node name="GrassTuft062" parent="GrassTufts" unique_id=313508064 instance=ExtResource("tamer_grass_tuft_c")]
 position = Vector2(289, 412)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft063" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_d")]
+[node name="GrassTuft063" parent="GrassTufts" unique_id=750221457 instance=ExtResource("tamer_grass_tuft_d")]
 position = Vector2(465, 417)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft064" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_d")]
+[node name="GrassTuft064" parent="GrassTufts" unique_id=1749169030 instance=ExtResource("tamer_grass_tuft_d")]
 position = Vector2(376, 422)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft065" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_c")]
+[node name="GrassTuft065" parent="GrassTufts" unique_id=1072739991 instance=ExtResource("tamer_grass_tuft_c")]
 position = Vector2(511, 427)
 scale = Vector2(-1, 1)
 
-[node name="GrassTuft066" parent="GrassTufts" instance=ExtResource("tamer_grass_tuft_d")]
+[node name="GrassTuft066" parent="GrassTufts" unique_id=1857386535 instance=ExtResource("tamer_grass_tuft_d")]
 position = Vector2(323, 432)
 scale = Vector2(-1, 1)
 
-[node name="Flowers" type="Node2D" parent="."]
+[node name="Flowers" type="Node2D" parent="." unique_id=1779452871]
 z_index = -8
 
-[node name="Flowers01" parent="Flowers" instance=ExtResource("tamer_flowers_meadow_a")]
+[node name="Flowers01" parent="Flowers" unique_id=868384529 instance=ExtResource("tamer_flowers_meadow_a")]
 position = Vector2(375, 40)
 
-[node name="Flowers02" parent="Flowers" instance=ExtResource("tamer_flowers_meadow_b")]
+[node name="Flowers02" parent="Flowers" unique_id=523562692 instance=ExtResource("tamer_flowers_meadow_b")]
 position = Vector2(349, 53)
 
-[node name="Flowers03" parent="Flowers" instance=ExtResource("tamer_flowers_white")]
+[node name="Flowers03" parent="Flowers" unique_id=1587171210 instance=ExtResource("tamer_flowers_white")]
 position = Vector2(366, 57)
 
-[node name="Flowers04" parent="Flowers" instance=ExtResource("tamer_flowers_meadow_b")]
+[node name="Flowers04" parent="Flowers" unique_id=1246726749 instance=ExtResource("tamer_flowers_meadow_b")]
 position = Vector2(805, 73)
 
-[node name="Flowers05" parent="Flowers" instance=ExtResource("tamer_flowers_mixed")]
+[node name="Flowers05" parent="Flowers" unique_id=1188198392 instance=ExtResource("tamer_flowers_mixed")]
 position = Vector2(207, 80)
 
-[node name="Flowers06" parent="Flowers" instance=ExtResource("tamer_flowers_meadow_a")]
+[node name="Flowers06" parent="Flowers" unique_id=1586815891 instance=ExtResource("tamer_flowers_meadow_a")]
 position = Vector2(556, 83)
 scale = Vector2(-1, 1)
 
-[node name="Flowers07" parent="Flowers" instance=ExtResource("tamer_flowers_white")]
+[node name="Flowers07" parent="Flowers" unique_id=1127854617 instance=ExtResource("tamer_flowers_white")]
 position = Vector2(681, 84)
 
-[node name="Flowers08" parent="Flowers" instance=ExtResource("tamer_flowers_mixed")]
+[node name="Flowers08" parent="Flowers" unique_id=596268556 instance=ExtResource("tamer_flowers_mixed")]
 position = Vector2(699, 88)
 
-[node name="Flowers09" parent="Flowers" instance=ExtResource("tamer_flowers_meadow_a")]
+[node name="Flowers09" parent="Flowers" unique_id=918406039 instance=ExtResource("tamer_flowers_meadow_a")]
 position = Vector2(227, 89)
 
-[node name="Flowers10" parent="Flowers" instance=ExtResource("tamer_flowers_meadow_a")]
+[node name="Flowers10" parent="Flowers" unique_id=1004569975 instance=ExtResource("tamer_flowers_meadow_a")]
 position = Vector2(808, 93)
 scale = Vector2(-1, 1)
 
-[node name="Flowers11" parent="Flowers" instance=ExtResource("tamer_flowers_red")]
+[node name="Flowers11" parent="Flowers" unique_id=889646483 instance=ExtResource("tamer_flowers_red")]
 position = Vector2(575, 94)
 scale = Vector2(-1, 1)
 
-[node name="Flowers12" parent="Flowers" instance=ExtResource("tamer_flowers_mixed")]
+[node name="Flowers12" parent="Flowers" unique_id=2050315939 instance=ExtResource("tamer_flowers_mixed")]
 position = Vector2(560, 99)
 scale = Vector2(-1, 1)
 
-[node name="Flowers13" parent="Flowers" instance=ExtResource("tamer_flowers_meadow_b")]
+[node name="Flowers13" parent="Flowers" unique_id=424468691 instance=ExtResource("tamer_flowers_meadow_b")]
 position = Vector2(461, 138)
 scale = Vector2(-1, 1)
 
-[node name="Flowers14" parent="Flowers" instance=ExtResource("tamer_flowers_red")]
+[node name="Flowers14" parent="Flowers" unique_id=757255253 instance=ExtResource("tamer_flowers_red")]
 position = Vector2(399, 143)
 
-[node name="Flowers15" parent="Flowers" instance=ExtResource("tamer_flowers_mixed")]
+[node name="Flowers15" parent="Flowers" unique_id=658830053 instance=ExtResource("tamer_flowers_mixed")]
 position = Vector2(380, 148)
 
-[node name="Flowers16" parent="Flowers" instance=ExtResource("tamer_flowers_meadow_a")]
+[node name="Flowers16" parent="Flowers" unique_id=1024765631 instance=ExtResource("tamer_flowers_meadow_a")]
 position = Vector2(467, 154)
 scale = Vector2(-1, 1)
 
-[node name="Flowers17" parent="Flowers" instance=ExtResource("tamer_flowers_white")]
+[node name="Flowers17" parent="Flowers" unique_id=1413815887 instance=ExtResource("tamer_flowers_white")]
 position = Vector2(468, 169)
 
-[node name="Flowers18" parent="Flowers" instance=ExtResource("tamer_flowers_red")]
+[node name="Flowers18" parent="Flowers" unique_id=370395593 instance=ExtResource("tamer_flowers_red")]
 position = Vector2(763, 174)
 scale = Vector2(-1, 1)
 
-[node name="Flowers19" parent="Flowers" instance=ExtResource("tamer_flowers_white")]
+[node name="Flowers19" parent="Flowers" unique_id=1709029955 instance=ExtResource("tamer_flowers_white")]
 position = Vector2(777, 189)
 
-[node name="Flowers20" parent="Flowers" instance=ExtResource("tamer_flowers_meadow_b")]
+[node name="Flowers20" parent="Flowers" unique_id=2020449999 instance=ExtResource("tamer_flowers_meadow_b")]
 position = Vector2(589, 193)
 
-[node name="Flowers21" parent="Flowers" instance=ExtResource("tamer_flowers_mixed")]
+[node name="Flowers21" parent="Flowers" unique_id=1094383230 instance=ExtResource("tamer_flowers_mixed")]
 position = Vector2(760, 193)
 scale = Vector2(-1, 1)
 
-[node name="Flowers22" parent="Flowers" instance=ExtResource("tamer_flowers_meadow_a")]
+[node name="Flowers22" parent="Flowers" unique_id=709897387 instance=ExtResource("tamer_flowers_meadow_a")]
 position = Vector2(859, 196)
 scale = Vector2(-1, 1)
 
-[node name="Flowers23" parent="Flowers" instance=ExtResource("tamer_flowers_white")]
+[node name="Flowers23" parent="Flowers" unique_id=2104989247 instance=ExtResource("tamer_flowers_white")]
 position = Vector2(252, 211)
 
-[node name="Flowers24" parent="Flowers" instance=ExtResource("tamer_flowers_red")]
+[node name="Flowers24" parent="Flowers" unique_id=842667868 instance=ExtResource("tamer_flowers_red")]
 position = Vector2(236, 216)
 scale = Vector2(-1, 1)
 
-[node name="Flowers25" parent="Flowers" instance=ExtResource("tamer_flowers_meadow_b")]
+[node name="Flowers25" parent="Flowers" unique_id=633406454 instance=ExtResource("tamer_flowers_meadow_b")]
 position = Vector2(175, 250)
 scale = Vector2(-1, 1)
 
-[node name="Flowers26" parent="Flowers" instance=ExtResource("tamer_flowers_white")]
+[node name="Flowers26" parent="Flowers" unique_id=563735692 instance=ExtResource("tamer_flowers_white")]
 position = Vector2(525, 250)
 scale = Vector2(-1, 1)
 
-[node name="Flowers27" parent="Flowers" instance=ExtResource("tamer_flowers_meadow_b")]
+[node name="Flowers27" parent="Flowers" unique_id=925100003 instance=ExtResource("tamer_flowers_meadow_b")]
 position = Vector2(686, 264)
 
-[node name="Flowers28" parent="Flowers" instance=ExtResource("tamer_flowers_mixed")]
+[node name="Flowers28" parent="Flowers" unique_id=839792504 instance=ExtResource("tamer_flowers_mixed")]
 position = Vector2(427, 267)
 
-[node name="Flowers29" parent="Flowers" instance=ExtResource("tamer_flowers_red")]
+[node name="Flowers29" parent="Flowers" unique_id=808203479 instance=ExtResource("tamer_flowers_red")]
 position = Vector2(443, 272)
 
-[node name="Flowers30" parent="Flowers" instance=ExtResource("tamer_flowers_mixed")]
+[node name="Flowers30" parent="Flowers" unique_id=1609495580 instance=ExtResource("tamer_flowers_mixed")]
 position = Vector2(688, 280)
 scale = Vector2(-1, 1)
 
-[node name="Flowers31" parent="Flowers" instance=ExtResource("tamer_flowers_meadow_b")]
+[node name="Flowers31" parent="Flowers" unique_id=999847044 instance=ExtResource("tamer_flowers_meadow_b")]
 position = Vector2(591, 302)
 scale = Vector2(-1, 1)
 
-[node name="Flowers32" parent="Flowers" instance=ExtResource("tamer_flowers_meadow_a")]
+[node name="Flowers32" parent="Flowers" unique_id=62884714 instance=ExtResource("tamer_flowers_meadow_a")]
 position = Vector2(589, 321)
 scale = Vector2(-1, 1)
 
-[node name="Flowers33" parent="Flowers" instance=ExtResource("tamer_flowers_mixed")]
+[node name="Flowers33" parent="Flowers" unique_id=1656374285 instance=ExtResource("tamer_flowers_mixed")]
 position = Vector2(807, 328)
 scale = Vector2(-1, 1)
 
-[node name="Flowers34" parent="Flowers" instance=ExtResource("tamer_flowers_red")]
+[node name="Flowers34" parent="Flowers" unique_id=960955085 instance=ExtResource("tamer_flowers_red")]
 position = Vector2(693, 331)
 scale = Vector2(-1, 1)
 
-[node name="Flowers35" parent="Flowers" instance=ExtResource("tamer_flowers_meadow_b")]
+[node name="Flowers35" parent="Flowers" unique_id=978214641 instance=ExtResource("tamer_flowers_meadow_b")]
 position = Vector2(827, 332)
 scale = Vector2(-1, 1)
 
-[node name="Flowers36" parent="Flowers" instance=ExtResource("tamer_flowers_meadow_a")]
+[node name="Flowers36" parent="Flowers" unique_id=1953212954 instance=ExtResource("tamer_flowers_meadow_a")]
 position = Vector2(712, 345)
 
-[node name="Flowers37" parent="Flowers" instance=ExtResource("tamer_flowers_red")]
+[node name="Flowers37" parent="Flowers" unique_id=648757985 instance=ExtResource("tamer_flowers_red")]
 position = Vector2(837, 349)
 scale = Vector2(-1, 1)
 
-[node name="Flowers38" parent="Flowers" instance=ExtResource("tamer_flowers_white")]
+[node name="Flowers38" parent="Flowers" unique_id=1849761602 instance=ExtResource("tamer_flowers_white")]
 position = Vector2(693, 350)
 scale = Vector2(-1, 1)
 
-[node name="Flowers39" parent="Flowers" instance=ExtResource("tamer_flowers_meadow_a")]
+[node name="Flowers39" parent="Flowers" unique_id=745693716 instance=ExtResource("tamer_flowers_meadow_a")]
 position = Vector2(391, 355)
 
-[node name="Flowers40" parent="Flowers" instance=ExtResource("tamer_flowers_red")]
+[node name="Flowers40" parent="Flowers" unique_id=1803625430 instance=ExtResource("tamer_flowers_red")]
 position = Vector2(386, 370)
 scale = Vector2(-1, 1)
 
-[node name="Flowers41" parent="Flowers" instance=ExtResource("tamer_flowers_white")]
+[node name="Flowers41" parent="Flowers" unique_id=489440805 instance=ExtResource("tamer_flowers_white")]
 position = Vector2(451, 390)
 
-[node name="Flowers42" parent="Flowers" instance=ExtResource("tamer_flowers_meadow_b")]
+[node name="Flowers42" parent="Flowers" unique_id=590283842 instance=ExtResource("tamer_flowers_meadow_b")]
 position = Vector2(466, 394)
 
-[node name="Flowers43" parent="Flowers" instance=ExtResource("tamer_flowers_white")]
+[node name="Flowers43" parent="Flowers" unique_id=308859955 instance=ExtResource("tamer_flowers_white")]
 position = Vector2(211, 408)
 scale = Vector2(-1, 1)
 
-[node name="Flowers44" parent="Flowers" instance=ExtResource("tamer_flowers_mixed")]
+[node name="Flowers44" parent="Flowers" unique_id=478549286 instance=ExtResource("tamer_flowers_mixed")]
 position = Vector2(307, 417)
 scale = Vector2(-1, 1)
 
-[node name="Flowers45" parent="Flowers" instance=ExtResource("tamer_flowers_white")]
+[node name="Flowers45" parent="Flowers" unique_id=1912334927 instance=ExtResource("tamer_flowers_white")]
 position = Vector2(830, 420)
 
-[node name="Flowers46" parent="Flowers" instance=ExtResource("tamer_flowers_mixed")]
+[node name="Flowers46" parent="Flowers" unique_id=978742535 instance=ExtResource("tamer_flowers_mixed")]
 position = Vector2(555, 423)
 
 [node name="Rocks" type="Node2D" parent="." unique_id=1618449841]
@@ -1231,62 +1238,62 @@ y_sort_enabled = true
 [node name="RockLargeB" parent="Rocks" unique_id=776639772 instance=ExtResource("21_rujrx")]
 position = Vector2(172, 238)
 
-[node name="Harvestable" parent="Rocks/RockLargeB" instance=ExtResource("96_rock_large")]
+[node name="Harvestable" parent="Rocks/RockLargeB" unique_id=475642677 instance=ExtResource("96_rock_large")]
 
 [node name="RockLargeA" parent="Rocks" unique_id=136961285 instance=ExtResource("22_a8dkp")]
 position = Vector2(544, 334)
 
-[node name="Harvestable" parent="Rocks/RockLargeA" instance=ExtResource("96_rock_large")]
+[node name="Harvestable" parent="Rocks/RockLargeA" unique_id=489801512 instance=ExtResource("96_rock_large")]
 
 [node name="RockLargeC" parent="Rocks" unique_id=113100826 instance=ExtResource("23_qttbl")]
 position = Vector2(498, 412)
 
-[node name="Harvestable" parent="Rocks/RockLargeC" instance=ExtResource("96_rock_large")]
+[node name="Harvestable" parent="Rocks/RockLargeC" unique_id=2042219748 instance=ExtResource("96_rock_large")]
 
 [node name="RockSmallA01" parent="Rocks" unique_id=806411041 instance=ExtResource("24_sm662")]
 position = Vector2(192, 232)
 
-[node name="Harvestable" parent="Rocks/RockSmallA01" instance=ExtResource("94_rock")]
+[node name="Harvestable" parent="Rocks/RockSmallA01" unique_id=410898257 instance=ExtResource("94_rock")]
 
 [node name="RockSmallA02" parent="Rocks" unique_id=1583032793 instance=ExtResource("24_sm662")]
 position = Vector2(448, 262)
 
-[node name="Harvestable" parent="Rocks/RockSmallA02" instance=ExtResource("94_rock")]
+[node name="Harvestable" parent="Rocks/RockSmallA02" unique_id=1856060335 instance=ExtResource("94_rock")]
 
 [node name="RockSmallA03" parent="Rocks" unique_id=100697930 instance=ExtResource("24_sm662")]
 position = Vector2(566, 340)
 
-[node name="Harvestable" parent="Rocks/RockSmallA03" instance=ExtResource("94_rock")]
+[node name="Harvestable" parent="Rocks/RockSmallA03" unique_id=955796754 instance=ExtResource("94_rock")]
 
 [node name="RockSmallA04" parent="Rocks" unique_id=636239553 instance=ExtResource("24_sm662")]
 position = Vector2(164, 98)
 
-[node name="Harvestable" parent="Rocks/RockSmallA04" instance=ExtResource("94_rock")]
+[node name="Harvestable" parent="Rocks/RockSmallA04" unique_id=589319482 instance=ExtResource("94_rock")]
 
 [node name="RockSmallB01" parent="Rocks" unique_id=436342664 instance=ExtResource("25_yp8c4")]
 position = Vector2(428, 176)
 
-[node name="Harvestable" parent="Rocks/RockSmallB01" instance=ExtResource("94_rock")]
+[node name="Harvestable" parent="Rocks/RockSmallB01" unique_id=1711725416 instance=ExtResource("94_rock")]
 
 [node name="RockSmallB02" parent="Rocks" unique_id=861388706 instance=ExtResource("25_yp8c4")]
 position = Vector2(520, 404)
 
-[node name="Harvestable" parent="Rocks/RockSmallB02" instance=ExtResource("94_rock")]
+[node name="Harvestable" parent="Rocks/RockSmallB02" unique_id=1980601169 instance=ExtResource("94_rock")]
 
 [node name="RockSmallB03" parent="Rocks" unique_id=1264170999 instance=ExtResource("25_yp8c4")]
 position = Vector2(352, 432)
 
-[node name="Harvestable" parent="Rocks/RockSmallB03" instance=ExtResource("94_rock")]
+[node name="Harvestable" parent="Rocks/RockSmallB03" unique_id=1697379998 instance=ExtResource("94_rock")]
 
 [node name="RockSmallB04" parent="Rocks" unique_id=2004042462 instance=ExtResource("25_yp8c4")]
 position = Vector2(186, 282)
 
-[node name="Harvestable" parent="Rocks/RockSmallB04" instance=ExtResource("94_rock")]
+[node name="Harvestable" parent="Rocks/RockSmallB04" unique_id=339095094 instance=ExtResource("94_rock")]
 
-[node name="RockLargeD" parent="Rocks" instance=ExtResource("22_a8dkp")]
+[node name="RockLargeD" parent="Rocks" unique_id=370485214 instance=ExtResource("22_a8dkp")]
 position = Vector2(774, 420)
 
-[node name="Harvestable" parent="Rocks/RockLargeD" instance=ExtResource("96_rock_large")]
+[node name="Harvestable" parent="Rocks/RockLargeD" unique_id=2062204296 instance=ExtResource("96_rock_large")]
 
 [node name="Props" type="Node2D" parent="." unique_id=510393930]
 y_sort_enabled = true
@@ -1294,50 +1301,50 @@ y_sort_enabled = true
 [node name="StumpA" parent="Props" unique_id=2034537913 instance=ExtResource("26_vj0av")]
 position = Vector2(424, 96)
 
-[node name="Harvestable" parent="Props/StumpA" instance=ExtResource("99_stump_large")]
+[node name="Harvestable" parent="Props/StumpA" unique_id=899122888 instance=ExtResource("99_stump_large")]
 
 [node name="StumpB" parent="Props" unique_id=19416390 instance=ExtResource("27_tq40y")]
 position = Vector2(532, 304)
 
-[node name="Harvestable" parent="Props/StumpB" instance=ExtResource("99_stump_large")]
+[node name="Harvestable" parent="Props/StumpB" unique_id=495651495 instance=ExtResource("99_stump_large")]
 
 [node name="MapleStump01" parent="Props" unique_id=1353291510 instance=ExtResource("28_vhd8t")]
 position = Vector2(466, 112)
 
-[node name="Harvestable" parent="Props/MapleStump01" instance=ExtResource("98_stump")]
+[node name="Harvestable" parent="Props/MapleStump01" unique_id=1953649076 instance=ExtResource("98_stump")]
 
 [node name="MapleStump02" parent="Props" unique_id=1607127973 instance=ExtResource("28_vhd8t")]
 position = Vector2(498, 360)
 
-[node name="Harvestable" parent="Props/MapleStump02" instance=ExtResource("98_stump")]
+[node name="Harvestable" parent="Props/MapleStump02" unique_id=507007351 instance=ExtResource("98_stump")]
 
 [node name="LogA01" parent="Props" unique_id=1267598665 instance=ExtResource("29_mdoh6")]
 position = Vector2(448, 104)
 
-[node name="Harvestable" parent="Props/LogA01" instance=ExtResource("100_log")]
+[node name="Harvestable" parent="Props/LogA01" unique_id=1196228029 instance=ExtResource("100_log")]
 
 [node name="LogA02" parent="Props" unique_id=1775130454 instance=ExtResource("29_mdoh6")]
 position = Vector2(200, 196)
 
-[node name="Harvestable" parent="Props/LogA02" instance=ExtResource("100_log")]
+[node name="Harvestable" parent="Props/LogA02" unique_id=1430848096 instance=ExtResource("100_log")]
 
 [node name="LogB" parent="Props" unique_id=1967011692 instance=ExtResource("30_1b6hp")]
 position = Vector2(492, 118)
 
-[node name="Harvestable" parent="Props/LogB" instance=ExtResource("101_branch")]
+[node name="Harvestable" parent="Props/LogB" unique_id=1199302823 instance=ExtResource("101_branch")]
 
 [node name="LogC" parent="Props" unique_id=1093329115 instance=ExtResource("31_vbse4")]
 position = Vector2(556, 346)
 
-[node name="Harvestable" parent="Props/LogC" instance=ExtResource("101_branch")]
+[node name="Harvestable" parent="Props/LogC" unique_id=223822581 instance=ExtResource("101_branch")]
 
-[node name="LootBarrel1" parent="Props" instance=ExtResource("loot_barrel")]
+[node name="LootBarrel1" parent="Props" unique_id=1438284612 instance=ExtResource("loot_barrel")]
 position = Vector2(231, 150)
 
-[node name="LootBarrel2" parent="Props" instance=ExtResource("loot_barrel")]
+[node name="LootBarrel2" parent="Props" unique_id=1259108574 instance=ExtResource("loot_barrel")]
 position = Vector2(241, 142)
 
-[node name="LootBarrel3" parent="Props" instance=ExtResource("loot_barrel")]
+[node name="LootBarrel3" parent="Props" unique_id=376309792 instance=ExtResource("loot_barrel")]
 position = Vector2(251, 149)
 
 [node name="CrateBroken" parent="Props" unique_id=2005162180 instance=ExtResource("33_rhgq7")]
@@ -1346,13 +1353,13 @@ position = Vector2(212, 144)
 [node name="BarrelOpen" parent="Props" unique_id=390816315 instance=ExtResource("34_fbx64")]
 position = Vector2(272, 142)
 
-[node name="PicnicBasket" parent="Props" instance=ExtResource("sl_4")]
+[node name="PicnicBasket" parent="Props" unique_id=2122629196 instance=ExtResource("sl_4")]
 position = Vector2(700, 303)
 
-[node name="Beehive01" parent="Props" instance=ExtResource("sl_5")]
+[node name="Beehive01" parent="Props" unique_id=287047090 instance=ExtResource("sl_5")]
 position = Vector2(904, 322)
 
-[node name="Beehive02" parent="Props" instance=ExtResource("sl_5")]
+[node name="Beehive02" parent="Props" unique_id=164126336 instance=ExtResource("sl_5")]
 position = Vector2(922, 336)
 
 [node name="Player" parent="." unique_id=473958557 instance=ExtResource("35_aha3j")]
@@ -1381,31 +1388,31 @@ target_entry = &"from_farm"
 [node name="CollisionShape2D" parent="Passages/HousePassage" index="0" unique_id=342465478]
 shape = SubResource("RectangleShape2D_fwv55")
 
-[node name="SeedShopPassage" parent="Passages" instance=ExtResource("36_0adxx")]
+[node name="SeedShopPassage" parent="Passages" unique_id=1329279055 instance=ExtResource("36_0adxx")]
 position = Vector2(536, 171.5)
 target_scene_path = "res://scenes/levels/seed_shop_interior.tscn"
 target_map_id = &"seed_shop"
 target_entry = &"from_farm"
 
-[node name="CollisionShape2D" parent="Passages/SeedShopPassage" index="0"]
+[node name="CollisionShape2D" parent="Passages/SeedShopPassage" index="0" unique_id=342465478]
 shape = SubResource("RectangleShape2D_fwv55")
 
-[node name="GeneralStorePassage" parent="Passages" instance=ExtResource("36_0adxx")]
+[node name="GeneralStorePassage" parent="Passages" unique_id=703332611 instance=ExtResource("36_0adxx")]
 position = Vector2(680, 171.5)
 target_scene_path = "res://scenes/levels/general_store_interior.tscn"
 target_map_id = &"general_store"
 target_entry = &"from_farm"
 
-[node name="CollisionShape2D" parent="Passages/GeneralStorePassage" index="0"]
+[node name="CollisionShape2D" parent="Passages/GeneralStorePassage" index="0" unique_id=342465478]
 shape = SubResource("RectangleShape2D_fwv55")
 
-[node name="DungeonPassage" parent="Passages" instance=ExtResource("36_0adxx")]
+[node name="DungeonPassage" parent="Passages" unique_id=498757502 instance=ExtResource("36_0adxx")]
 position = Vector2(904, 123.5)
 target_scene_path = "res://scenes/levels/dungeon_test.tscn"
 target_map_id = &"dungeon_test"
 target_entry = &"from_farm"
 
-[node name="CollisionShape2D" parent="Passages/DungeonPassage" index="0"]
+[node name="CollisionShape2D" parent="Passages/DungeonPassage" index="0" unique_id=342465478]
 shape = SubResource("RectangleShape2D_fwv55")
 
 [node name="EntryPoints" type="Node2D" parent="." unique_id=980195287]
@@ -1430,17 +1437,17 @@ position = Vector2(312, 152)
 script = ExtResource("90_entry")
 facing = 0
 
-[node name="FromSeedShop" type="Marker2D" parent="EntryPoints"]
+[node name="FromSeedShop" type="Marker2D" parent="EntryPoints" unique_id=1927511834]
 position = Vector2(536, 198)
 script = ExtResource("90_entry")
 facing = 0
 
-[node name="FromGeneralStore" type="Marker2D" parent="EntryPoints"]
+[node name="FromGeneralStore" type="Marker2D" parent="EntryPoints" unique_id=1784957748]
 position = Vector2(680, 198)
 script = ExtResource("90_entry")
 facing = 0
 
-[node name="FromDungeon" type="Marker2D" parent="EntryPoints"]
+[node name="FromDungeon" type="Marker2D" parent="EntryPoints" unique_id=761272779]
 position = Vector2(904, 150)
 script = ExtResource("90_entry")
 facing = 0

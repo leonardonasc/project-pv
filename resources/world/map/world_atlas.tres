@@ -1,40 +1,12 @@
-[gd_resource type="Resource" script_class="WorldAtlas" format=3]
+[gd_resource type="Resource" script_class="WorldAtlas" format=3 uid="uid://h41870cmvf7v"]
 
-[ext_resource type="Script" path="res://scripts/map/world_atlas.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/map/map_region.gd" id="2"]
-[ext_resource type="Script" path="res://scripts/map/map_place.gd" id="3"]
-[ext_resource type="Texture2D" path="res://assets/generated/world_map/farm.png" id="p_farm"]
-[ext_resource type="Texture2D" path="res://assets/generated/world_map/rural_path.png" id="p_rural_path"]
-[ext_resource type="Texture2D" path="res://assets/generated/world_map/village.png" id="p_village"]
-[ext_resource type="Texture2D" path="res://assets/generated/world_map/wild_fields.png" id="p_wild_fields"]
-
-[sub_resource type="Resource" id="R_farm"]
-script = ExtResource("2")
-map_id = &"farm"
-title = "Fazenda"
-picture = ExtResource("p_farm")
-area = Rect2i(0, 0, 60, 30)
-
-[sub_resource type="Resource" id="R_rural_path"]
-script = ExtResource("2")
-map_id = &"rural_path"
-title = "Caminho rural"
-picture = ExtResource("p_rural_path")
-area = Rect2i(64, -3, 58, 34)
-
-[sub_resource type="Resource" id="R_village"]
-script = ExtResource("2")
-map_id = &"village"
-title = "Vilarejo"
-picture = ExtResource("p_village")
-area = Rect2i(126, -10, 60, 42)
-
-[sub_resource type="Resource" id="R_wild_fields"]
-script = ExtResource("2")
-map_id = &"wild_fields"
-title = "Campos silvestres"
-picture = ExtResource("p_wild_fields")
-area = Rect2i(63, 40, 68, 48)
+[ext_resource type="Script" uid="uid://ccvkyl278cyp3" path="res://scripts/map/world_atlas.gd" id="1"]
+[ext_resource type="Script" uid="uid://ssdajpj48w4d" path="res://scripts/map/map_region.gd" id="2"]
+[ext_resource type="Script" uid="uid://daklq51p16d84" path="res://scripts/map/map_place.gd" id="3"]
+[ext_resource type="Texture2D" uid="uid://cvirhlhumeh1s" path="res://assets/generated/world_map/farm.png" id="p_farm"]
+[ext_resource type="Texture2D" uid="uid://t8sk2mp8diew" path="res://assets/generated/world_map/rural_path.png" id="p_rural_path"]
+[ext_resource type="Texture2D" uid="uid://cqc1hdo1thq8w" path="res://assets/generated/world_map/village.png" id="p_village"]
+[ext_resource type="Texture2D" uid="uid://dsyeurq4bvl2i" path="res://assets/generated/world_map/wild_fields.png" id="p_wild_fields"]
 
 [sub_resource type="Resource" id="P_0"]
 script = ExtResource("3")
@@ -98,6 +70,34 @@ title = "Mina"
 region = &"farm"
 tile = Vector2(56.5, 8)
 interior_id = &"dungeon_test"
+
+[sub_resource type="Resource" id="R_farm"]
+script = ExtResource("2")
+map_id = &"farm"
+title = "Fazenda"
+picture = ExtResource("p_farm")
+area = Rect2i(0, 0, 60, 30)
+
+[sub_resource type="Resource" id="R_rural_path"]
+script = ExtResource("2")
+map_id = &"rural_path"
+title = "Caminho rural"
+picture = ExtResource("p_rural_path")
+area = Rect2i(64, -3, 58, 34)
+
+[sub_resource type="Resource" id="R_village"]
+script = ExtResource("2")
+map_id = &"village"
+title = "Vilarejo"
+picture = ExtResource("p_village")
+area = Rect2i(126, -10, 60, 42)
+
+[sub_resource type="Resource" id="R_wild_fields"]
+script = ExtResource("2")
+map_id = &"wild_fields"
+title = "Campos silvestres"
+picture = ExtResource("p_wild_fields")
+area = Rect2i(63, 40, 68, 48)
 
 [resource]
 script = ExtResource("1")
